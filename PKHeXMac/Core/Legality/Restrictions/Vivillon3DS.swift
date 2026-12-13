@@ -10,15 +10,15 @@ import Foundation
 /// Console region flags for the 3DS
 /// - remark: not to be confused with Region3DSIndex
 struct Region3DSFlags: OptionSet {
-    let rawValue: UInt8
+    let rawValue: Int
 
-    static let None = Region3DSFlags([])
-    static let Japan = Region3DSFlags(rawValue: 1 << 0)
-    static let Americas = Region3DSFlags(rawValue: 1 << 1)
-    static let Europe = Region3DSFlags(rawValue: 1 << 2)
-    static let China = Region3DSFlags(rawValue: 1 << 4)
-    static let Korea = Region3DSFlags(rawValue: 1 << 5)
-    static let Taiwan = Region3DSFlags(rawValue: 1 << 6)
+    static let none = Region3DSFlags([])
+    static let japan = Region3DSFlags(rawValue: 1 << 0)
+    static let americas = Region3DSFlags(rawValue: 1 << 1)
+    static let europe = Region3DSFlags(rawValue: 1 << 2)
+    static let china = Region3DSFlags(rawValue: 1 << 4)
+    static let korea = Region3DSFlags(rawValue: 1 << 5)
+    static let taiwan = Region3DSFlags(rawValue: 1 << 6)
 
     func hasFlag(_ flag: Region3DSFlags) -> Bool {
         return contains(flag)
@@ -27,29 +27,29 @@ struct Region3DSFlags: OptionSet {
 
 /// Provides information for Vivillon origins with respect to the 3DS game data
 enum Vivillon3DS {
-    static let maxWildFormID: UInt8 = 17
-    static let fancyFormID: UInt8 = 18
+    static let maxWildFormID: Int = 17
+    static let fancyFormID: Int = 18
 
     // List of valid regions
     private static let regionTable: [Region3DSFlags] = [
-        [.Americas, .Europe], // 0 Icy Snow
-        [.Americas, .Europe, .China], // 1 Polar
-        [.Japan, .Europe], // 2 Tundra
-        [.Japan, .Americas, .Europe, .China, .Korea, .Taiwan], // 3 Continental
-        [.Europe], // 4 Garden
-        [.Japan], // 5 Elegant
-        [.Europe], // 6 Meadow
-        [.Americas], // 7 Modern
-        [.Americas, .Europe], // 8 Marine
-        [.Americas, .Europe], // 9 Archipelago
-        [.Americas, .Europe, .China], // 10 High Plains
-        [.Americas, .Europe], // 11 Sandstorm
-        [.Europe], // 12 River
-        [.Japan, .Europe, .China, .Taiwan], // 13 Monsoon
-        [.Americas], // 14 Savanna
-        [.Americas, .Europe], // 15 Sun
-        [.Americas, .Europe], // 16 Ocean
-        [.Americas, .Europe], // 17 Jungle
+        [.americas, .europe], // 0 Icy Snow
+        [.americas, .europe, .china], // 1 Polar
+        [.japan, .europe], // 2 Tundra
+        [.japan, .americas, .europe, .china, .korea, .taiwan], // 3 Continental
+        [.europe], // 4 Garden
+        [.japan], // 5 Elegant
+        [.europe], // 6 Meadow
+        [.americas], // 7 Modern
+        [.americas, .europe], // 8 Marine
+        [.americas, .europe], // 9 Archipelago
+        [.americas, .europe, .china], // 10 High Plains
+        [.americas, .europe], // 11 Sandstorm
+        [.europe], // 12 River
+        [.japan, .europe, .china, .taiwan], // 13 Monsoon
+        [.americas], // 14 Savanna
+        [.americas, .europe], // 15 Sun
+        [.americas, .europe], // 16 Ocean
+        [.americas, .europe], // 17 Jungle
     ]
 
     /**
@@ -65,8 +65,8 @@ enum Vivillon3DS {
       This results in O(1) performance, better than O(log(n)) for the binary search approach.
       None of the these countries with same form have form 0, so we can use that as a sentinel value.
      */
-    private static let XX: UInt8 = 0
-    private static let sameCountry: [UInt8] =
+    private static let XX: Int = 0
+    private static let sameCountry: [Int] =
         [
             XX, XX, XX, XX, XX, XX, XX, XX, 09, 09, XX, 09, 09, 09, 15, 14,
             XX, 09, XX, 15, XX, XX, XX, 09, 09, 17, 15, 17, 09, 09, 15, 17,
@@ -140,7 +140,7 @@ enum Vivillon3DS {
             0xA91D, 0xA91E, 0xA91F, 0xA920, 0xA921, 0xA922, 0xA923, 0xA924, 0xA925,
         ]
 
-    private static let diffForm: [UInt8] = [
+    private static let diffForm: [Int] = [
         05, 05, 02, 02, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05,
         05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 05,
         05, 05, 05, 05, 05, 05, 05, 05, 05, 05, 03, 05, 05, 05, 05, 13,
@@ -192,12 +192,12 @@ enum Vivillon3DS {
         13, 13, 13, 13, 13, 13, 13, 03, 13,
     ]
 
-    private static func getConsoleRegionFlag(consoleRegion: UInt8) -> Region3DSFlags {
+    private static func getConsoleRegionFlag(consoleRegion: Int) -> Region3DSFlags {
         return Region3DSFlags(rawValue: 1 << consoleRegion)
     }
 
     /// Compares the Vivillon pattern against its region to determine legality.
-    static func isPatternValid(form: UInt8, consoleRegion: UInt8) -> Bool {
+    static func isPatternValid(form: Int, consoleRegion: Int) -> Bool {
         return if form >= Vivillon3DS.regionTable.count {
             false
         } else {
@@ -206,7 +206,7 @@ enum Vivillon3DS {
     }
 
     /// Compares the pattern against its country and subregion to dertermine if could have natively been obtained
-    static func isPatternNative(form: UInt8, country: UInt8, region: UInt8) -> Bool {
+    static func isPatternNative(form: Int, country: Int, region: Int) -> Bool {
         if form > Vivillon3DS.maxWildFormID {
             return false
         }
@@ -231,7 +231,7 @@ enum Vivillon3DS {
     }
 
     /// Gets a compatible Vivillon pattern based on its country and subregion
-    static func getPattern(country: UInt8, region: UInt8) -> UInt8 {
+    static func getPattern(country: Int, region: Int) -> Int {
         if country >= Vivillon3DS.sameCountry.count {
             return 0
         }

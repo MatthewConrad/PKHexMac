@@ -12,12 +12,12 @@ struct EncounterInvalid: Encounterable {
     static let instance = EncounterInvalid()
     
     let species: Species
-    let form: UInt8
-    let levelMin: UInt8
-    let levelMax: UInt8
+    let form: Int
+    let levelMin: Int
+    let levelMax: Int
     let isEgg: Bool
     
-    let generation: UInt8
+    let generation: Int
     let context: EntityContext
     let version: GameVersion
     
@@ -32,7 +32,7 @@ struct EncounterInvalid: Encounterable {
     
     var ability: AbilityPermission { .any12H }
 
-    var fixedBall: Ball { .None }
+    var fixedBall: Ball { .none }
     
     private init() {
         self.species = .None
@@ -41,8 +41,8 @@ struct EncounterInvalid: Encounterable {
         self.levelMax = 0
         self.isEgg = false
         self.generation = 0
-        self.context = .None
-        self.version = .InvalidGame
+        self.context = .none
+        self.version = .invalidGame
     }
     
     public init(pk: PKMProtocol) {

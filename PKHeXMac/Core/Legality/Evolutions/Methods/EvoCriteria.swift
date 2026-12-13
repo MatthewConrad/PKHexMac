@@ -10,11 +10,11 @@ import Foundation
 /// Evolution Info tracking how an evolution was performed, as well as the end result species and form
 struct EvoCriteria: SpeciesForm, LevelRange, CustomStringConvertible {
     var species: Species
-    var form: UInt8
+    var form: Int
 
-    var levelMin: UInt8
-    var levelMax: UInt8
-    var levelUpRequired: UInt8
+    var levelMin: Int
+    var levelMax: Int
+    var levelUpRequired: Int
 
     var method: EvolutionType
 
@@ -34,7 +34,7 @@ struct EvoCriteria: SpeciesForm, LevelRange, CustomStringConvertible {
         method = .invalid
     }
 
-    init(species: Species, form: UInt8, levelMin: UInt8, levelMax: UInt8, levelUpRequired: UInt8, method: EvolutionType) {
+    init(species: Species, form: Int, levelMin: Int, levelMax: Int, levelUpRequired: Int, method: EvolutionType) {
         self.species = species
         self.form = form
         self.levelMin = levelMin

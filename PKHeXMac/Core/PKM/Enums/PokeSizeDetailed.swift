@@ -9,36 +9,36 @@ import Foundation
 
 /// Size groupings for an entity's height and weight
 enum PokeSizeDetailed {
-    case XXXS,
-         XXS,
-         XS,
-         S,
-         AV,
-         L,
-         XL,
-         XXL,
-         XXXL
+    case xxxsmall,
+         xxsmall,
+         xsmall,
+         small,
+         avg,
+         large,
+         xlarge,
+         xxlarge,
+         xxxlarge
     
     /// Compares the sizing scalar to different thresholds to determine size rating.
     static func getSizeRating(scalar: Int) -> PokeSizeDetailed {
         return if scalar == 0 {
-            .XXXS
+            .xxxsmall
         } else if scalar < 25 {
-            .XXS
+            .xxsmall
         } else if scalar < 60 {
-            .XS
+            .xsmall
         } else if scalar < 100 {
-            .S
+            .small
         } else if scalar <= 155 {
-            .AV
+            .avg
         } else if scalar <= 195 {
-            .L
+            .large
         } else if scalar <= 230 {
-            .XL
+            .xlarge
         } else if scalar < 255 {
-            .XXL
+            .xxlarge
         } else {
-            .XXXL
+            .xxxlarge
         }
     }
 }

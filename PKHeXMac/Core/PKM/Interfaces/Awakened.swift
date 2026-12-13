@@ -10,22 +10,22 @@ import Foundation
 /// Exposes information about the stat boots gained when Awakened
 /// - remark: used only in LGP/E. Formerly `IAwakened`
 protocol Awakenable {
-    var avHP: UInt8 { get set }
-    var avATK: UInt8 { get set }
-    var avDEF: UInt8 { get set }
-    var avSPA: UInt8 { get set }
-    var avSPD: UInt8 { get set }
-    var avSPE: UInt8 { get set }
+    var avHP: Int { get set }
+    var avATK: Int { get set }
+    var avDEF: Int { get set }
+    var avSPA: Int { get set }
+    var avSPD: Int { get set }
+    var avSPE: Int { get set }
 }
 
 extension Awakenable {
-    var awakeningMax: UInt8 { 200 }
+    var awakeningMax: Int { 200 }
 
-    func getAVs() -> [UInt8] {
+    func getAVs() -> [Int] {
         [avHP, avATK, avDEF, avSPA, avSPD, avSPE]
     }
 
-    func getAV(index: Int) -> UInt8 {
+    func getAV(index: Int) -> Int {
         let all = getAVs()
 
         return if (0 ... all.count).contains(index) {
@@ -35,7 +35,7 @@ extension Awakenable {
         }
     }
 
-    mutating func setAVs(values: [UInt8]) {
+    mutating func setAVs(values: [Int]) {
         avHP = values[0]
         avATK = values[1]
         avDEF = values[2]
@@ -44,7 +44,7 @@ extension Awakenable {
         avSPE = values[5]
     }
 
-    mutating func setAV(index: Int, value: UInt8) {
+    mutating func setAV(index: Int, value: Int) {
         switch index {
         case 0:
             avHP = value
@@ -63,7 +63,7 @@ extension Awakenable {
         }
     }
 
-    mutating func awakeningSetAllTo(value: UInt8) {
+    mutating func awakeningSetAllTo(value: Int) {
         avHP = value
         avATK = value
         avDEF = value

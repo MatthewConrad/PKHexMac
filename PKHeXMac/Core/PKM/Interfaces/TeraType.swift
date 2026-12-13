@@ -8,21 +8,21 @@
 import Foundation
 
 enum TeraType {
-    static let maxType: MoveType = .Fairy
+    static let maxType: MoveType = .fairy
 
     /// Fallback for out-of-range type values
-    static let fallback: MoveType = .Normal
+    static let fallback: MoveType = .normal
 
     static let stellarTypeDisplayStringIndex: UInt8 = 18
 
     /// Indicates if Tera Type is valid (changed to anything)
     static func isOverrideValid(override: MoveType) -> Bool {
-        override <= maxType || override == .Stellar
+        override <= maxType || override == .stellar
     }
 
     /// Indicates if Tera Type is valid (changed from anything to anything)
     static func isValid(override: MoveType) -> Bool {
-        isOverrideValid(override: override) || override == .OverrideNone
+        isOverrideValid(override: override) || override == .overrideNone
     }
 
     /// Checks if Ogerpon's Tera Type is valid
@@ -30,13 +30,13 @@ enum TeraType {
         let adjusted = form & 3
         switch adjusted {
         case 0:
-            return type == MoveType.Grass || type == .OverrideNone
+            return type == MoveType.grass || type == .overrideNone
         case 1:
-            return type == MoveType.Water
+            return type == MoveType.water
         case 2:
-            return type == MoveType.Fire
+            return type == MoveType.fire
         case 3:
-            return type == MoveType.Rock
+            return type == MoveType.rock
         default:
             return false
         }
@@ -44,7 +44,7 @@ enum TeraType {
 
     /// Checks if Terapagos' Tera Type is valid
     static func isValidTerapagos(type: MoveType) -> Bool {
-        type == .OverrideNone
+        type == .overrideNone
     }
 
     /// Checks if the given species can have its Tera Type changed
@@ -56,9 +56,9 @@ enum TeraType {
     static func getTeraType(original: MoveType, override: MoveType) -> MoveType {
         return if isOverrideValid(override: override) {
             override
-        } else if override != .OverrideNone {
+        } else if override != .overrideNone {
             fallback
-        } else if original <= .Stellar {
+        } else if original <= .stellar {
             original
         } else {
             fallback
@@ -67,9 +67,9 @@ enum TeraType {
 
     /// Gets the preferred Tera Type to set for the given `PersonalType`
     static func getTeraTypeImport(type1: UInt8, type2: UInt8) -> MoveType {
-        let type = MoveType(rawValue: Int(type1)) ?? MoveType.Normal
-        let secondaryType = MoveType(rawValue: Int(type2)) ?? MoveType.Normal
-        return type != .Normal ? type : secondaryType
+        let type = MoveType(rawValue: Int(type1)) ?? MoveType.normal
+        let secondaryType = MoveType(rawValue: Int(type2)) ?? MoveType.normal
+        return type != .normal ? type : secondaryType
     }
 }
 
@@ -91,10 +91,10 @@ extension TeraTypeSettable {
     }
 
     mutating func setTeraType(type: MoveType) {
-        let typeStellarAdjusted = type > .Stellar ? TeraType.fallback : type
+        let typeStellarAdjusted = type > .stellar ? TeraType.fallback : type
 
         if teraTypeOriginal == typeStellarAdjusted {
-            teraTypeOverride = .OverrideNone
+            teraTypeOverride = .overrideNone
         } else {
             teraTypeOverride = typeStellarAdjusted
         }

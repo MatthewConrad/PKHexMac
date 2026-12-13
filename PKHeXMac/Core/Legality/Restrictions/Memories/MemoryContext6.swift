@@ -9,7 +9,7 @@ import Foundation
 
 struct MemoryContext6: MemoryContext {
     var context: EntityContext {
-        .Gen6
+        .gen6
     }
     
     private static let maxMemoryIDXY = 64
@@ -36,15 +36,15 @@ struct MemoryContext6: MemoryContext {
         let capturableY = getCanBeCaptured(species: species, flags: MemoryContext6Data.captureFlagsY)
         
         switch version {
-        case .AnyGame:
+        case .anyGame:
             return capturableAS || capturableOR || capturableX || capturableY
-        case .X:
+        case .x:
             return capturableX
-        case .Y:
+        case .y:
             return capturableY
-        case .AS:
+        case .alphaSapphire:
             return capturableAS
-        case .OR:
+        case .omegaRuby:
             return capturableOR
         default:
             return false
@@ -81,11 +81,11 @@ struct MemoryContext6: MemoryContext {
         let purchaseableAO = MemoryContext6Data.purchaseableItemAO.contains(UInt16(item))
         let purchaseableXY = MemoryContext6Data.purchaseableItemXY.contains(UInt16(item))
         
-        return if version == .AnyGame {
+        return if version == .anyGame {
             purchaseableAO || purchaseableXY
-        } else if [.X, .Y].contains(version) {
+        } else if [.x, .y].contains(version) {
             purchaseableXY
-        } else if [.AS, .OR].contains(version) {
+        } else if [.alphaSapphire, .omegaRuby].contains(version) {
             purchaseableAO
         } else {
             false
@@ -125,9 +125,9 @@ struct MemoryContext6: MemoryContext {
     }
     
     func canObtainMemoryOT(version: GameVersion, memory: UInt8) -> Bool {
-        return if [.X, .Y].contains(version) {
+        return if [.x, .y].contains(version) {
             canObtainMemoryXY(memory: memory)
-        } else if [.OR, .AS].contains(version) {
+        } else if [.omegaRuby, .alphaSapphire].contains(version) {
             canObtainMemoryAO(memory: memory)
         } else {
             false
@@ -144,8 +144,8 @@ struct MemoryContext6: MemoryContext {
     }
     
     func getHasPokeCenterLocation(version: GameVersion, loc: UInt16) -> Bool {
-        return if version == .AnyGame {
-            getHasPokeCenterLocation(version: .X, loc: loc) || getHasPokeCenterLocation(version: .AS, loc: loc)
+        return if version == .anyGame {
+            getHasPokeCenterLocation(version: .x, loc: loc) || getHasPokeCenterLocation(version: .alphaSapphire, loc: loc)
         } else if loc > UInt8.max {
             false
         } else {

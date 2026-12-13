@@ -9,5 +9,5 @@ import Foundation
 
 /// Exposes info about Dynamax potential.
 protocol DynamaxLevelable: DynamaxLevelReadable {
-    var dynamaxLevel: UInt8 { get set }
+    var dynamaxLevel: Int { get set }
 }

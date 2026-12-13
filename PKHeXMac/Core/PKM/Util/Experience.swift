@@ -8,7 +8,7 @@
 import Foundation
 
 struct Experience {
-    private static let growths: [UInt8: [UInt]] = [
+    private static let growths: [Int: [Int]] = [
         0: [
             0000000, 0000008, 0000027, 0000064, 0000125, 0000216, 0000343, 0000512, 0000729, 0001000,
             0001331, 0001728, 0002197, 0002744, 0003375, 0004096, 0004913, 0005832, 0006859, 0008000,
@@ -86,16 +86,16 @@ struct Experience {
     /// Gets the minimum experience points for all levels possible.
     /// - parameter growth Growth Rate Type
     /// - returns experience points needed to have an indexed level
-    static func getTable(growth: UInt8) -> [UInt] {
+    static func getTable(growth: Int) -> [Int] {
         self.growths[growth]!
     }
 
     /// Gets the minimum experience points for the specified level.
-    static func getEXP(level: UInt8, table: [UInt]) -> UInt {
-        table[Int(level) - 1]
+    static func getEXP(level: Int, table: [Int]) -> Int {
+        table[level - 1]
     }
 
-    static func getEXP(level: UInt8, growth: UInt8) -> UInt {
+    static func getEXP(level: Int, growth: Int) -> Int {
         return if level <= 1 {
             0
         } else {
@@ -107,24 +107,24 @@ struct Experience {
     }
 
     /// Gets the current level based on the amount of experience.
-    static func getLevel(exp: UInt, table: [UInt]) -> UInt8 {
+    static func getLevel(exp: Int, table: [Int]) -> Int {
         return if exp >= table[table.count - 1] {
             100
         } else {
-            UInt8(table.firstIndex(where: { exp >= $0 }) ?? 0)
+            table.firstIndex(where: { exp >= $0 }) ?? 0
         }
     }
 
-    static func getLevel(exp: UInt, growth: UInt8) -> UInt8 {
+    static func getLevel(exp: Int, growth: Int) -> Int {
         self.getLevel(exp: exp, table: self.getTable(growth: growth))
     }
 
     /// Gets the `Nature` for `PK1` and `PK2` objects based on experience points.
-    static func getNatureVC(exp: UInt) -> Nature {
-        Nature(fromInt: Int(exp) % 25)
+    static func getNatureVC(exp: Int) -> Nature {
+        Nature(fromInt: exp % 25)
     }
 
-    private static func getEXPThresholds(level: UInt8, growth: UInt8) -> (UInt, UInt) {
+    private static func getEXPThresholds(level: Int, growth: Int) -> (Int, Int) {
         let table = self.getTable(growth: growth)
 
         guard level < 100 else {
@@ -138,7 +138,7 @@ struct Experience {
     }
 
     /// Gets the amount of EXP needed until the next level-up.
-    static func getEXPToLevelUp(level: UInt8, growth: UInt8) -> UInt {
+    static func getEXPToLevelUp(level: Int, growth: Int) -> Int {
         let (current, next) = self.getEXPThresholds(level: level, growth: growth)
 
         guard level < 100 && next > 0 else {
@@ -148,7 +148,7 @@ struct Experience {
         return next - current
     }
 
-    static func getEXPToLevelUpPercentage(level: UInt8, exp: UInt, growth: UInt8) -> Double {
+    static func getEXPToLevelUpPercentage(level: Int, exp: Int, growth: Int) -> Double {
         let (current, next) = self.getEXPThresholds(level: level, growth: growth)
 
         guard level < 100 && next > 0 else {

@@ -12,7 +12,7 @@ struct ItemStorage3: ItemStorage {
 
     static let instanceRS = ItemStorage3(version: GameVersion.RS)
     static let instanceFRLG = ItemStorage3(version: GameVersion.FRLG)
-    static let instanceE = ItemStorage3(version: GameVersion.E)
+    static let instanceE = ItemStorage3(version: GameVersion.emerald)
 
     static let instanceColo = ItemStorage3(version: GameVersion.COLO)
     static let instanceXD = ItemStorage3(version: GameVersion.XD)
@@ -122,7 +122,7 @@ struct ItemStorage3: ItemStorage {
                 ItemStorage3.pouchKeyXD
             } else if version == GameVersion.COLO {
                 ItemStorage3.pouchKeyColo
-            } else if version == GameVersion.E {
+            } else if version == GameVersion.emerald {
                 ItemStorage3.pouchKeyE
             } else if version == GameVersion.FRLG {
                 ItemStorage3.pouchKeyFRLG
@@ -132,7 +132,7 @@ struct ItemStorage3: ItemStorage {
         case .Balls:
             return ItemStorage3.pouchBall
         case .TMHMs:
-            return if GameVersion.CXD.contains(game: version) {
+            return if GameVersion.colosseumXD.contains(game: version) {
                 ItemStorage3.pouchTM
             } else {
                 ItemStorage3.pouchTMHM
@@ -140,9 +140,9 @@ struct ItemStorage3: ItemStorage {
         case .Berries:
             return ItemStorage3.pouchBerries
         case .PCItems:
-            return if GameVersion.CXD.contains(game: version) {
+            return if GameVersion.colosseumXD.contains(game: version) {
                 []
-            } else if version == GameVersion.E {
+            } else if version == GameVersion.emerald {
                 ItemStorage3.pcItemsE
             } else if version == GameVersion.FRLG {
                 ItemStorage3.pcItemsFRLG

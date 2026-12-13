@@ -11,15 +11,15 @@ protocol PersonalInfo: BaseStat, EffortValueYield, GenderDetail, PersonalFormInf
     /// Writes entry to raw bytes
     func write() -> [UInt8]
 
-    var gender: UInt8 { get set }
-    var expGrowth: UInt8 { get set }
+    var gender: Int { get set }
+    var expGrowth: Int { get set }
 }
 
 /// Originally implemented as `abstract class PersonalInfo`
 extension PersonalInfo {
-    var ratioMagicGenderless: UInt8 { 255 }
-    var ratioMagicFemale: UInt8 { 254 }
-    var ratioMagicMale: UInt8 { 0 }
+    var ratioMagicGenderless: Int { 255 }
+    var ratioMagicFemale: Int { 254 }
+    var ratioMagicMale: Int { 0 }
 
     var dualGender: Bool { self.gender - 1 < 253 }
     var genderless: Bool { self.gender == self.ratioMagicGenderless }
@@ -60,7 +60,7 @@ extension PersonalInfo {
     }
 
     /// Gets the span of values for a given Gender
-    func getGenderMinMax(gender: UInt8, ratio: UInt8) -> ClosedRange<UInt8> {
+    func getGenderMinMax(gender: Int, ratio: Int) -> ClosedRange<Int> {
         switch ratio {
         case self.ratioMagicMale, self.ratioMagicFemale, self.ratioMagicGenderless:
             return 0 ... 255

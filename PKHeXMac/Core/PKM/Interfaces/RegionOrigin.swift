@@ -10,13 +10,13 @@ import Foundation
 /// Exposes details about the 3DS Console geolocation settings set by the trainer.
 protocol RegionOrigin {
     /// Console hardware region.
-    var consoleRegion: UInt8 { get set }
+    var consoleRegion: Int { get set }
 
     /// Console's configured country via system settings.
-    var country: UInt8 { get set }
+    var country: Int { get set }
 
     /// Consoles' configured region within `country` via system settings.
-    var region: UInt8 { get set }
+    var region: Int { get set }
 }
 
 extension RegionOrigin {

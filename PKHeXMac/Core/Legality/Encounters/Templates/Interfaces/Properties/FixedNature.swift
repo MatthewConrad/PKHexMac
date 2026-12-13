@@ -16,5 +16,5 @@ protocol FixedNature {
 
 extension FixedNature {
     /// Indicates if nature is a single value (not random).
-    var isFixedNature: Bool { self.nature != .Random }
+    var isFixedNature: Bool { self.nature != .random }
 }

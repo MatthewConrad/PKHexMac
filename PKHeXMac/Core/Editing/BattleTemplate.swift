@@ -12,13 +12,13 @@ import Foundation
 protocol BattleTemplate: SpeciesForm, GigantamaxReadable, DynamaxLevelReadable, NatureReadable, TeraTypeReadable {
     var context: EntityContext { get }
     var nickname: String { get }
-    var gender: UInt8? { get }
+    var gender: Int? { get }
 
     var heldItem: Int { get }
     var ability: Ability { get }
-    var level: UInt8 { get }
+    var level: Int { get }
     var shiny: Bool { get }
-    var friendship: UInt8 { get }
+    var friendship: Int { get }
     var formName: String { get }
 
     var hiddenPowerType: Int { get }

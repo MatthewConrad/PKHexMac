@@ -9,29 +9,29 @@ import Foundation
 
 /// Elemental type a move has; additionally, types a PKM can have.
 enum MoveType: Int, CaseIterable, Comparable {
-    case AnyMoveType = -1,
-         Normal = 0,
-         Fighting = 1,
-         Flying = 2,
-         Poison = 3,
-         Ground = 4,
-         Rock = 5,
-         Bug = 6,
-         Ghost = 7,
-         Steel = 8,
-         Fire = 9,
-         Water = 10,
-         Grass = 11,
-         Electric = 12,
-         Psychic = 13,
-         Ice = 14,
-         Dragon = 15,
-         Dark = 16,
-         Fairy = 17,
+    case anyMoveType = -1,
+         normal = 0,
+         fighting = 1,
+         flying = 2,
+         poison = 3,
+         ground = 4,
+         rock = 5,
+         bug = 6,
+         ghost = 7,
+         steel = 8,
+         fire = 9,
+         water = 10,
+         grass = 11,
+         electric = 12,
+         psychic = 13,
+         ice = 14,
+         dragon = 15,
+         dark = 16,
+         fairy = 17,
 
          /* Utility cases for Tera Types */
-         OverrideNone = 18,
-         Stellar = 99
+         overrideNone = 18,
+         stellar = 99
 
     static func < (lhs: MoveType, rhs: MoveType) -> Bool {
         return lhs.rawValue < rhs.rawValue
@@ -39,17 +39,17 @@ enum MoveType: Int, CaseIterable, Comparable {
 
     static func - (lhs: MoveType, rhs: Int) -> MoveType {
         let rawSubtract = lhs.rawValue - rhs
-        return MoveType(rawValue: rawSubtract) ?? .AnyMoveType
+        return MoveType(rawValue: rawSubtract) ?? .anyMoveType
     }
 
     func getMoveTypeFromG12() -> MoveType {
         var type = self
-        if type <= .Rock {
+        if type <= .rock {
             return type
         }
 
         type = type - 1
-        if type <= .Steel {
+        if type <= .steel {
             return type
         }
 

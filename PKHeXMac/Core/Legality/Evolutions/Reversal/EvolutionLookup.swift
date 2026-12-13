@@ -8,12 +8,12 @@
 import Foundation
 
 protocol EvolutionLookup {
-    subscript(species: Species, form: UInt8) -> EvolutionNode { get }
+    subscript(species: Species, form: Int) -> EvolutionNode { get }
 }
 
 extension EvolutionLookup {
     /// Reverse from current state to see what evolutions the `pk` may have existed as.
-    func devolve(result: inout [EvoCriteria], head: EvoCriteria, species: Species, form: UInt8, pk: PKMProtocol, levelMax: inout UInt8, levelMin: UInt8, skipChecks: Bool, stopSpecies: Species, tweak: EvolutionRuleTweak) -> Int {
+    func devolve(result: inout [EvoCriteria], head: EvoCriteria, species: Species, form: Int, pk: PKMProtocol, levelMax: inout Int, levelMin: Int, skipChecks: Bool, stopSpecies: Species, tweak: EvolutionRuleTweak) -> Int {
         let head = result.count > 0 ? result[0] : EvoCriteria(species: species, form: form, levelMin: 0, levelMax: levelMax, levelUpRequired: 0, method: .invalid)
 
         let counter = EvolutionReversal.devolve(lineage: self, result: &result, head: head, pk: pk, currentMaxLevel: levelMax, levelMin: levelMin, skipChecks: skipChecks, stopSpecies: stopSpecies, tweak: tweak)

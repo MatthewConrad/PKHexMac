@@ -17,7 +17,7 @@ protocol EvolutionNetwork {
 
 extension EvolutionNetwork {
     /// Gets all species the `species`-`form` can evolve to and from, in order of evo stage
-    func getEvolutionsAndPreEvolutions(species: Species, form: UInt8) -> AnyIterator<SpeciesForm> {
+    func getEvolutionsAndPreEvolutions(species: Species, form: Int) -> AnyIterator<SpeciesForm> {
         let hasReturnedSelf = false
 
         return AnyIterator {
@@ -38,7 +38,7 @@ extension EvolutionNetwork {
     }
 
     /// Checks if the requested `species`-`form` has any common evolutions with `otherSpecies`-`otherForm`
-    func isSpeciesDerivedFrom(species: Species, form: UInt8, otherSpecies: Species, otherForm: UInt8, ignoreForm: Bool = true) -> Bool {
+    func isSpeciesDerivedFrom(species: Species, form: Int, otherSpecies: Species, otherForm: Int, ignoreForm: Bool = true) -> Bool {
         let evos = getEvolutionsAndPreEvolutions(species: species, form: form)
 
         for evo in evos {
@@ -56,7 +56,7 @@ extension EvolutionNetwork {
     }
 
     /// Gets the base (baby) species and form of the given `species`-`form` pair.
-    func getBaseSpeciesForm(species: Species, form: UInt8) -> SpeciesForm {
+    func getBaseSpeciesForm(species: Species, form: Int) -> SpeciesForm {
         let chain = reverse.getPreEvolutions(species: species, form: form)
 
         for evo in chain {

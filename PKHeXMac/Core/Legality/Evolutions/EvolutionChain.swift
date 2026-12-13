@@ -27,7 +27,7 @@ enum EvolutionChain {
         return evolutionChainsSearch(pk: pk, origin: origin, context: context, encSpecies: encSpecies, chain: &chain)
     }
 
-    private static func getMinLevel(pk: PKMProtocol, enc: EncounterTemplate) -> UInt8 {
+    private static func getMinLevel(pk: PKMProtocol, enc: EncounterTemplate) -> Int {
         switch enc.generation {
         case 2:
             guard let caught2 = pk as? CatchableGen2 else {
@@ -58,12 +58,12 @@ enum EvolutionChain {
             EvolutionUtil.conditionBaseChainForward(result: &chain, encSpecies: encSpecies)
         }
 
-        if chainContext == .Gen2 {
+        if chainContext == .gen2 {
             // TODO: EvolutionGroup2
             // TODO: EvolutionGroup1
             if pk.format > 2 {
                 // skip forward to Gen7
-                chainContext = .Gen7
+                chainContext = .gen7
             } else {
                 // no more possible contexts, so done
                 return history

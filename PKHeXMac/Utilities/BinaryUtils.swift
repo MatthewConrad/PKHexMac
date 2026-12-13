@@ -13,4 +13,10 @@ enum BinaryUtils {
             $0.load(as: UInt16.self).littleEndian
         }
     }
+
+    static func readUInt32LittleEndian(_ data: Data) -> UInt32 {
+        data.withUnsafeBytes {
+            $0.load(as: UInt32.self).littleEndian
+        }
+    }
 }

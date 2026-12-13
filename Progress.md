@@ -1346,9 +1346,9 @@
 - [ ] SAV8LA
 - [ ] SAV8SWSH
 - [ ] SAV9SV
-- [ ] SaveFile
-- [ ] SaveFileMetadata
-- [ ] SaveFileState
+- [/] SaveFile
+- [X] SaveFileMetadata
+- [/] SaveFileState
 
 ### Abstractions
 
@@ -1883,7 +1883,7 @@
 
 ### Util
 
-- [ ] BinaryExportSetting
+- [X] BinaryExportSetting
 - [ ] BoxUtil
 - [ ] Checksums
 - [ ] DexFormUtil
@@ -1896,12 +1896,12 @@
 
 #### Recognition
 
-- [ ] ISaveHandler
+- [X] ISaveHandler
 - [ ] SaveHandlerARDS
 - [ ] SaveHandlerBizHawk
 - [ ] SaveHandlerDeSmuME
 - [ ] SaveHandlerGCI
-- [ ] SaveHandlerSplitResult
+- [X] SaveHandlerSplitResult
 
 ## Util
 

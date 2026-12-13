@@ -148,9 +148,9 @@ enum FormInfo {
         // Gen7 allows change to Form 2/3, but not to 0/1. A form-1 can be boosted to a form-0
         if species == .Zygarde {
             switch current {
-            case .Gen6:
+            case .gen6:
                 return false
-            case .Gen7:
+            case .gen7:
                 return newForm >= 2 || (oldForm == 1 && newForm == 0)
             default:
                 return true
@@ -158,7 +158,7 @@ enum FormInfo {
         }
 
         if [.Deerling, .Sawsbuck].contains(species) {
-            return if origin == .Gen5 {
+            return if origin == .gen5 {
                 true // BW, B2W2 change via seasons
             } else if current.generation() >= 8 {
                 true // SV change via in-game province on startup
@@ -192,7 +192,7 @@ enum FormInfo {
     }
 
     static func isTotemForm(species: Species, form: Int, context: EntityContext) -> Bool {
-        return context == .Gen7 && isTotemForm(species: species, form: form)
+        return context == .gen7 && isTotemForm(species: species, form: form)
     }
 
     /// Gets the base Form for the Species when the Totem form is reverted
@@ -216,7 +216,7 @@ enum FormInfo {
     }
 
     static func isLordForm(species: Species, form: Int, context: EntityContext) -> Bool {
-        return context == .Gen8a && isLordForm(species: species, form: form)
+        return context == .gen8a && isLordForm(species: species, form: form)
     }
 
     /// Checks if the form exists for the Species without having an associated PersonalInfo index

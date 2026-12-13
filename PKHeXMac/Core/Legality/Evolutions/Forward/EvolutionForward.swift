@@ -9,18 +9,18 @@ import Foundation
 
 protocol EvolutionForward {
     /// Gets the forward evolution paths for the given species and form.
-    func getForward(species: Species, form: UInt8) -> ArraySlice<EvolutionMethod>
+    func getForward(species: Species, form: Int) -> ArraySlice<EvolutionMethod>
 
     /// Gets all the species the `species` /`form` can evolve into, yielded in increasing order of evo stage.
     /// - returns sequence of species IDs (with the Form IDs included, left-shifted by 11)
-    func getEvolutions(species: Species, form: UInt8) -> AnyIterator<SpeciesForm>
+    func getEvolutions(species: Species, form: Int) -> AnyIterator<SpeciesForm>
 
     /// Tries to evolve the given `pk` to the next evolution stage.
-    func tryEvolve<T: SpeciesForm>(_ head: T, next: SpeciesForm, pk: PKMProtocol, currentMaxLevel: UInt8, levelMin: UInt8, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria)
+    func tryEvolve<T: SpeciesForm>(_ head: T, next: SpeciesForm, pk: PKMProtocol, currentMaxLevel: Int, levelMin: Int, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria)
 }
 
 extension EvolutionForward {
-    func getEvolutions(evos: ArraySlice<EvolutionMethod>, form: UInt8) -> AnyIterator<SpeciesForm> {
+    func getEvolutions(evos: ArraySlice<EvolutionMethod>, form: Int) -> AnyIterator<SpeciesForm> {
         var index = 0
         var hasReturnedRoot = false
 

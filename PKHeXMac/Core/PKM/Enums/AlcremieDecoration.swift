@@ -7,12 +7,13 @@
 
 import Foundation
 
+/// Secondary form argument to indicate whichc decoration is used for ``Species/Alcremie``.
 public enum AlcremieDecoration: Int {
-    case Strawberry = 0,
-         Berry = 1,
-         Love = 2,
-         Star = 3,
-         Clover = 4,
-         Flower = 5,
-         Ribbon = 6
+    case strawberry = 0,
+         berry = 1,
+         love = 2,
+         star = 3,
+         clover = 4,
+         flower = 5,
+         ribbon = 6
 }

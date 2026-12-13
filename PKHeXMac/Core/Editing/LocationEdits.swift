@@ -17,7 +17,7 @@ enum LocationEdits {
     /// Gets the "None" location index for a specific `EntityContext`
     static func getNoneLocation(context: EntityContext) -> UInt16 {
         switch context {
-        case .Gen8b:
+        case .gen8b:
             return UInt16(Locations.Default8bNone)
         default:
             return 0

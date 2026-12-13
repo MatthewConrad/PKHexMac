@@ -26,7 +26,7 @@ struct EvolutionNode {
     }
 
     /// - remark: originally declared in `EvolutionReversal`
-    func tryDevolve(pk: PKMProtocol, currentMaxLevel: UInt8, levelMin: UInt8, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria) {
+    func tryDevolve(pk: PKMProtocol, currentMaxLevel: Int, levelMin: Int, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria) {
         // Multiple methods can exist to devolve the same SpeciesForm
         // the first is less restrictive (no levelUp req) if two {level/other} methods exist
 

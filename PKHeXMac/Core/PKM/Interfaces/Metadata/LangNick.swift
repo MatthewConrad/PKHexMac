@@ -7,7 +7,9 @@
 
 import Foundation
 
-protocol LangNick {
+/// Exposes information about a nickname.
+/// - remark: Formerly `ILangNick`
+protocol Nicknamable {
     var nickname: String { get }
     var isNicknamed: Bool { get }
     var language: Int { get }

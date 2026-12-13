@@ -11,7 +11,7 @@ struct ItemStorage2: ItemStorage {
     private let version: GameVersion
 
     static let instanceGS = ItemStorage2(version: GameVersion.GS)
-    static let instanceC = ItemStorage2(version: GameVersion.C)
+    static let instanceC = ItemStorage2(version: GameVersion.crystal)
 
     private static let pouchItems: [UInt16] = [
         003, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019,
@@ -59,13 +59,13 @@ struct ItemStorage2: ItemStorage {
         case .Items:
             return ItemStorage2.pouchItems
         case .KeyItems:
-            return version == GameVersion.C ? ItemStorage2.pouchKeyC : ItemStorage2.pouchKeyGS
+            return version == GameVersion.crystal ? ItemStorage2.pouchKeyC : ItemStorage2.pouchKeyGS
         case InventoryType.TMHMs:
             return ItemStorage2.pouchTMHM
         case InventoryType.Balls:
             return ItemStorage2.pouchBall
         case InventoryType.PCItems:
-            return version == GameVersion.C ? ItemStorage2.pcItemsC : ItemStorage2.pcItemsGS
+            return version == GameVersion.crystal ? ItemStorage2.pcItemsC : ItemStorage2.pcItemsGS
         default:
             return []
         }

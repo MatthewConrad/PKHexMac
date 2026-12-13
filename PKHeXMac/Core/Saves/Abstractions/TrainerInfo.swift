@@ -40,7 +40,7 @@ extension TrainerInfo {
         return if self.version == pk.version {
             true
         } else if pk.GO_LGPE {
-            [.GP, .GE].contains(self.version)
+            [.letsGoPikachu, .letsGoEevee].contains(self.version)
         } else {
             false
         }

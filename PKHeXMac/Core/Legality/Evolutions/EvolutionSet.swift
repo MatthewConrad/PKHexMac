@@ -11,7 +11,7 @@ import Foundation
 enum EvolutionSet {
     static let SIZE: Int = 8
 
-    static func getArray(data: Data, levelUp: UInt8 = 1) -> [[EvolutionMethod]] {
+    static func getArray(data: Data, levelUp: Int = 1) -> [[EvolutionMethod]] {
         var result: [[EvolutionMethod]] = Array(repeating: [], count: data.count)
 
         for i in 0 ..< result.count {
@@ -21,7 +21,7 @@ enum EvolutionSet {
         return result
     }
 
-    private static func getEntry(data: Data, levelUp: UInt8) -> [EvolutionMethod] {
+    private static func getEntry(data: Data, levelUp: Int) -> [EvolutionMethod] {
         if data.count == 0 {
             return []
         }
@@ -36,15 +36,15 @@ enum EvolutionSet {
         return result
     }
 
-    private static func getMethod(entry: Data, levelUp: UInt8) -> EvolutionMethod {
+    private static func getMethod(entry: Data, levelUp: Int) -> EvolutionMethod {
         let type = EvolutionType(rawValue: entry[0]) ?? .UNUSED
         let arg = BinaryUtils.readUInt16LittleEndian(entry[2 ..< 4])
 
         let species = Species(rawValue: Int(BinaryUtils.readUInt16LittleEndian(entry[4 ..< 6]))) ?? .None
-        let form: UInt8 = Array(entry[6 ..< 7])[0]
+        let form: Int = Int(Array(entry[6 ..< 7])[0])
 
-        let level: UInt8 = Array(entry[7 ..< 8])[0]
-        let levelUp: UInt8 = type.isLevelUpRequired() ? levelUp : 0
+        let level: Int = Int(Array(entry[7 ..< 8])[0])
+        let levelUp: Int = type.isLevelUpRequired() ? levelUp : 0
 
         return EvolutionMethod(species: species, form: form, argument: arg, method: type, level: level, levelUp: levelUp)
     }

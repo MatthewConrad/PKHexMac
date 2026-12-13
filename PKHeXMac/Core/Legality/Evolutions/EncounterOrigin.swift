@@ -12,7 +12,7 @@ enum EncounterOrigin {
     /// Gets possible evolution deatils for the input `pk`.
     /// - returns: possible origin `species-form-levels` to match against encounter data.
     /// - remark: use `getOriginChain12` if the `pk` originated from Gens 1 or 2
-    static func getOriginChain(pk: PKMProtocol, generation: UInt8) -> [EvoCriteria] {
+    static func getOriginChain(pk: PKMProtocol, generation: Int) -> [EvoCriteria] {
         let (minLevel, maxLevel) = getMinMax(pk: pk, generation: generation)
         let origin = EvolutionOrigin(species: pk.species, version: pk.version, generation: generation, levelMin: minLevel, levelMax: maxLevel)
 
@@ -25,21 +25,21 @@ enum EncounterOrigin {
         let isRBY = source == .RBY
         let version = isRBY ? GameVersion.RBY : GameVersion.GSC
 
-        let gen: UInt8 = isRBY ? 1 : 2
+        let gen: Int = isRBY ? 1 : 2
         let origin = EvolutionOrigin(species: pk.species, version: version, generation: gen, levelMin: minLevel, levelMax: maxLevel)
 
         return EvolutionChain.getOriginChain(pk: pk, origin: origin)
     }
 
-    static func getMinMax(pk: PKMProtocol, generation: UInt8) -> (minLevel: UInt8, maxLevel: UInt8) {
+    static func getMinMax(pk: PKMProtocol, generation: Int) -> (minLevel: Int, maxLevel: Int) {
         return (minLevel: pk.currentLevel, maxLevel: getLevelOriginMin(pk: pk, generation: generation))
     }
 
-    static func getMinMaxGB(pk: PKMProtocol) -> (minLevel: UInt8, maxLevel: UInt8) {
+    static func getMinMaxGB(pk: PKMProtocol) -> (minLevel: Int, maxLevel: Int) {
         return (minLevel: getLevelOriginMinGB(pk: pk), maxLevel: pk.currentLevel)
     }
 
-    private static func getLevelOriginMin(pk: PKMProtocol, generation: UInt8) -> UInt8 {
+    private static func getLevelOriginMin(pk: PKMProtocol, generation: Int) -> Int {
         switch generation {
         case 3:
             return getLevelOriginMin3(pk: pk)
@@ -54,9 +54,9 @@ enum EncounterOrigin {
         pk.eggLocation != LocationEdits.getNoneLocation(pk: pk)
     }
 
-    private static func getLevelOriginMinGB(pk: PKMProtocol) -> UInt8 {
-        let eggLevel: UInt8 = 5
-        let minWildLevel: UInt8 = 2
+    private static func getLevelOriginMinGB(pk: PKMProtocol) -> Int {
+        let eggLevel: Int = 5
+        let minWildLevel: Int = 2
 
         if pk.isEgg {
             return eggLevel
@@ -69,9 +69,9 @@ enum EncounterOrigin {
         return caught2.metLevel
     }
 
-    private static func getLevelOriginMin3(pk: PKMProtocol) -> UInt8 {
-        let eggLevel: UInt8 = 5
-        let minWildLevel: UInt8 = 2
+    private static func getLevelOriginMin3(pk: PKMProtocol) -> Int {
+        let eggLevel: Int = 5
+        let minWildLevel: Int = 2
 
         return if pk.format != 3 {
             minWildLevel
@@ -82,9 +82,9 @@ enum EncounterOrigin {
         }
     }
 
-    private static func getLevelOriginMin4(pk: PKMProtocol) -> UInt8 {
-        let eggLevel: UInt8 = 1
-        let minWildLevel: UInt8 = 2
+    private static func getLevelOriginMin4(pk: PKMProtocol) -> Int {
+        let eggLevel: Int = 1
+        let minWildLevel: Int = 2
 
         let validEggLoc = isEggLocationNonZero(pk: pk)
 

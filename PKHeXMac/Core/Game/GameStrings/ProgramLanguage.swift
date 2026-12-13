@@ -12,19 +12,19 @@ enum ProgramLanguage {
     case 日本語,
 
          /// English
-         English,
+         english,
 
          /// French
-         Français,
+         français,
 
          /// Italian
-         Italiano,
+         italiano,
 
          /// German
-         Deutsch,
+         deutsch,
 
          /// Spanish
-         Español,
+         español,
 
          /// Korean
          한국어,

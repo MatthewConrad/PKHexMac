@@ -10,37 +10,37 @@ import Foundation
 enum LanguageID: Int, CaseIterable, Comparable {
     case
         /// Undefined Language ID, usually indicative of a value not being set. Gen5 Japanese In-game Trades happen to not have their Language value set, and express Language=0.
-        Hacked = 0,
+        hacked = 0,
 
         /// Japanese (日本語)
-        Japanese = 1,
+        japanese = 1,
 
         /// English (US/UK/AU)
-        English = 2,
+        english = 2,
 
         /// French (Français)
-        French = 3,
+        french = 3,
 
         /// Italian (Italiano)
-        Italian = 4,
+        italian = 4,
 
         /// German (Deutsch)
-        German = 5,
+        german = 5,
 
         /// Unused Language ID. Was reserved for Korean in Gen3 but never utilized.
         UNUSED_6 = 6,
 
         /// Spanish (Español)
-        Spanish = 7,
+        spanish = 7,
 
         /// Korean (한국어)
-        Korean = 8,
+        korean = 8,
 
         /// Chinese Simplified (简体中文)
-        ChineseS = 9,
+        chineseS = 9,
 
         /// Chinese Traditional (繁體中文)
-        ChineseT = 10
+        chineseT = 10
 
     static func < (lhs: LanguageID, rhs: LanguageID) -> Bool {
         return lhs.rawValue < rhs.rawValue
@@ -49,22 +49,22 @@ enum LanguageID: Int, CaseIterable, Comparable {
     /// Converts `LanguageID`  to `LanguageGC`.
     func toLanguageGC() -> LanguageGC {
         switch self {
-        case .Hacked:
-            return LanguageGC.Hacked
-        case .Japanese:
-            return LanguageGC.Japanese
-        case .English:
-            return LanguageGC.English
-        case .German:
-            return LanguageGC.German
-        case .French:
-            return LanguageGC.French
-        case .Spanish:
-            return LanguageGC.Spanish
-        case .Italian:
-            return LanguageGC.Italian
+        case .hacked:
+            return LanguageGC.hacked
+        case .japanese:
+            return LanguageGC.japanese
+        case .english:
+            return LanguageGC.english
+        case .german:
+            return LanguageGC.german
+        case .french:
+            return LanguageGC.french
+        case .spanish:
+            return LanguageGC.spanish
+        case .italian:
+            return LanguageGC.italian
         default:
-            return LanguageGC.English
+            return LanguageGC.english
         }
     }
 }
@@ -73,25 +73,25 @@ enum LanguageGC: Int, CaseIterable, Comparable {
     case
         /// Undefined Language ID, usually indicative of a value not being set.
         /// Gen5 Japanese In-game Trades happen to not have their Language value set, and express Language=0.
-        Hacked = 0,
+        hacked = 0,
 
         /// Japanese (日本語)
-        Japanese = 1,
+        japanese = 1,
 
         /// English (US/UK/AU)
-        English = 2,
+        english = 2,
 
         /// German (Deutsch)
-        German = 3,
+        german = 3,
 
         /// French (Français)
-        French = 4,
+        french = 4,
 
         /// Italian (Italiano)
-        Italian = 5,
+        italian = 5,
 
         /// Spanish (Español)
-        Spanish = 6,
+        spanish = 6,
 
         /// Unused Language ID. Was reserved for Korean in Gen3 but never utilized.
         UNUSED_6 = 7
@@ -103,22 +103,22 @@ enum LanguageGC: Int, CaseIterable, Comparable {
     /// Converts `LanguageGC`  to `LanguageID`.
     func toLanguageID() -> LanguageID {
         switch self {
-        case .Hacked:
-            return LanguageID.Hacked
-        case .Japanese:
-            return LanguageID.Japanese
-        case .English:
-            return LanguageID.English
-        case .German:
-            return LanguageID.German
-        case .French:
-            return LanguageID.French
-        case .Spanish:
-            return LanguageID.Spanish
-        case .Italian:
-            return LanguageID.Italian
+        case .hacked:
+            return LanguageID.hacked
+        case .japanese:
+            return LanguageID.japanese
+        case .english:
+            return LanguageID.english
+        case .german:
+            return LanguageID.german
+        case .french:
+            return LanguageID.french
+        case .spanish:
+            return LanguageID.spanish
+        case .italian:
+            return LanguageID.italian
         default:
-            return LanguageID.English
+            return LanguageID.english
         }
     }
 }

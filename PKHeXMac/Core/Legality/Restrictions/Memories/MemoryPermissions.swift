@@ -47,7 +47,7 @@ enum MemoryPermissions {
         }
     }
     
-    static func canBuyItem(context: EntityContext, item: Int, version: GameVersion = GameVersion.AnyGame) -> Bool {
+    static func canBuyItem(context: EntityContext, item: Int, version: GameVersion = GameVersion.anyGame) -> Bool {
         Memories.getContext(context: context).canBuyItem(item: item, version: version)
     }
     

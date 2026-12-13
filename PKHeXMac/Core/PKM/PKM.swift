@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, LangNick, GameValueLimit, FatefulEncounterable, NatureSettable {
+protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, Nicknamable, GameValueLimit, FatefulEncounterable, NatureSettable {
     // TODO: figure out proper way to handle readonly Extensions, Extension
 
     var sizeParty: Int { get }
@@ -40,21 +40,21 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
     var handlingTrainerTrash: [UInt8] { get }
 
     var context: EntityContext { get }
-    var format: UInt8 { get }
+    var format: Int { get }
     var version: GameVersion { get set }
     var trainerIDDisplayFormat: TrainerIDFormat { get }
 
-    var gender: UInt8 { get set }
+    var gender: Int { get set }
     var ability: Ability { get set }
     var abilityNumber: Int { get set }
 
-    var exp: UInt { get set }
+    var exp: Int { get set }
 
     var originalTrainerName: String { get set }
     var originalTrainerGender: UInt8 { get set }
 
     var ball: UInt8 { get set }
-    var metLevel: UInt8 { get set }
+    var metLevel: Int { get set }
 
     var encryptionConstant: UInt { get set }
 
@@ -117,7 +117,7 @@ extension PKMProtocol {
     var PIDAbility: Int {
         return if self.generation > 5 || self.format > 5 {
             -1
-        } else if self.version == .CXD {
+        } else if self.version == .colosseumXD {
             personalInfo.getIndex(ability: self.ability) // Can mismatch; not tied to PID
         } else {
             Int((self.Gen5 ? PID >> 16 : PID) & 1)
@@ -130,30 +130,31 @@ extension PKMProtocol {
         return UInt16(tmp ^ (tmp >> 16))
     }
 
-    var RS: Bool { [.R, .S].contains(self.version) }
-    var E: Bool { self.version == .E }
-    var FRLG: Bool { [.FR, .LG].contains(self.version) }
-    var DP: Bool { [.D, .P].contains(self.version) }
-    var Pt: Bool { self.version == .Pt }
-    var HGSS: Bool { [.HG, .SS].contains(self.version) }
-    var BW: Bool { [.B, .W].contains(self.version) }
-    var B2W2: Bool { [.B2, .W2].contains(self.version) }
-    var XY: Bool { [.X, .Y].contains(self.version) }
-    var AO: Bool { [.AS, .OR].contains(self.version) }
-    var SM: Bool { [.SN, .MN].contains(self.version) }
-    var USUM: Bool { [.US, .UM].contains(self.version) }
-    var GO: Bool { self.version == .GO }
-    var VC1: Bool { (.RD ... .YW).contains(self.version) }
-    var VC2: Bool { (.GD ... .C).contains(self.version) }
-    var LGPE: Bool { [.GP, .GE].contains(self.version) }
-    var SWSH: Bool { [.SW, .SH].contains(self.version) }
-    var BDSP: Bool { [.BD, .SP].contains(self.version) }
-    var LA: Bool { self.version == .PLA }
-    var SV: Bool { [.SL, .VL].contains(self.version) }
+    var RS: Bool { [.ruby, .sapphire].contains(self.version) }
+    var E: Bool { self.version == .emerald }
+    var FRLG: Bool { [.fireRed, .leafGreen].contains(self.version) }
+    var DP: Bool { [.diamond, .pearl].contains(self.version) }
+    var Pt: Bool { self.version == .platinum }
+    var HGSS: Bool { [.heartGold, .soulSilver].contains(self.version) }
+    var BW: Bool { [.black, .white2].contains(self.version) }
+    var B2W2: Bool { [.black2, .white2].contains(self.version) }
+    var XY: Bool { [.x, .y].contains(self.version) }
+    var AO: Bool { [.alphaSapphire, .omegaRuby].contains(self.version) }
+    var SM: Bool { [.sun, .moon].contains(self.version) }
+    var USUM: Bool { [.ultraSun, .ultraMoon].contains(self.version) }
+    var GO: Bool { self.version == .go }
+    var VC1: Bool { (.red ... .yellow).contains(self.version) }
+    var VC2: Bool { (.gold ... .crystal).contains(self.version) }
+    var LGPE: Bool { [.letsGoPikachu, .letsGoEevee].contains(self.version) }
+    var SWSH: Bool { [.sword, .shield].contains(self.version) }
+    var BDSP: Bool { [.brilliantDiamond, .shiningPearl].contains(self.version) }
+    var LA: Bool { self.version == .legendsArceus }
+    var SV: Bool { [.scarlet, .violet].contains(self.version) }
 
     var GO_LGPE: Bool { self.GO && self.metLocation == Locations.GO7 }
     var GO_HOME: Bool { self.GO && self.metLocation == Locations.GO8 }
     var VC: Bool { self.VC1 || self.VC2 }
+    var VC3: Bool { [GameVersion.fireRedSwitch, .leafGreenSwitch].contains(self.version) }
     var GG: Bool { self.LGPE || self.GO_LGPE }
 
     var Gen9: Bool { self.SV }
@@ -162,7 +163,7 @@ extension PKMProtocol {
     var Gen6: Bool { self.XY || self.AO }
     var Gen5: Bool { self.BW || self.B2W2 }
     var Gen4: Bool { self.DP || self.Pt || self.HGSS }
-    var Gen3: Bool { self.RS || self.E || self.FRLG || self.version == .CXD }
+    var Gen3: Bool { self.RS || self.E || self.FRLG || self.version == .colosseumXD }
     var Gen2: Bool { self.version == .GSC } // fixed value set by Gen2 PKM classes
     var Gen1: Bool { self.version == .RBY } // fixed value set by Gen1 PKM classes
     var GenU: Bool { self.generation <= 0 }
@@ -193,7 +194,7 @@ extension PKMProtocol {
         }
     }
 
-    var currentLevel: UInt8 {
+    var currentLevel: Int {
         get {
             Experience.getLevel(exp: self.exp, growth: self.personalInfo.expGrowth)
         }
@@ -227,7 +228,7 @@ extension PKMProtocol {
 
     /// Applies a `PID` to the `PKM` according to the specified `gender`
     /// - remark: if a `PKM` originated prior to Gen6, the `EncryptionConstant` is updated
-    mutating func setPIDGender(_ gender: UInt8) {
+    mutating func setPIDGender(_ gender: Int) {
         // TODO: write me!
     }
 

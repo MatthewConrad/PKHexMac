@@ -9,5 +9,5 @@ import Foundation
 
 /// Exposes a Generation to see which canonical generation the data originated in
 protocol Generation {
-    var generation: UInt8 { get }
+    var generation: Int { get }
 }

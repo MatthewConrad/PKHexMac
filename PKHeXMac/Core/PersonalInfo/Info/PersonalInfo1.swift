@@ -42,9 +42,9 @@ struct PersonalInfo1: PersonalInfo, PersonalTM {
         return self.data
     }
     
-    var gender: UInt8 {
-        get { self.data[0x00] }
-        set { self.data[0x00] = newValue }
+    var gender: Int {
+        get { Int(self.data[0x00]) }
+        set { self.data[0x00] = UInt8(newValue) }
     }
         
     var HP: Int {
@@ -122,9 +122,9 @@ struct PersonalInfo1: PersonalInfo, PersonalTM {
         set { self.data[0x12] = newValue }
     }
 
-    var expGrowth: UInt8 {
-        get { self.data[0x13] }
-        set { self.data[0x13] = newValue }
+    var expGrowth: Int {
+        get { Int(self.data[0x13]) }
+        set { self.data[0x13] = UInt8(newValue) }
     }
     
     // EV yields are aliases for base stats in Gen1

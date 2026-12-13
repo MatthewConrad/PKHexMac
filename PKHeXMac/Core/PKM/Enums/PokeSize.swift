@@ -8,19 +8,19 @@
 import Foundation
 
 enum PokeSize {
-    case XS, S, AV, L, XL
+    case xsmall, small, avg, large, xlarge
     
     static func getSizeRating(scalar: Int) -> PokeSize {
         return if scalar < 0x10 {
-            .XS
+            .xsmall
         } else if scalar < 0x30 {
-            .S
+            .small
         } else if scalar < 0xd0 {
-            .AV
+            .avg
         } else if scalar < 0xf0 {
-            .L
+            .large
         } else {
-            .XL
+            .xlarge
         }
     }
 
@@ -29,15 +29,15 @@ enum PokeSize {
     }
 
     static func getRandomScalar(size: PokeSize) -> Int {
-        return if size == .XS {
+        return if size == .xsmall {
             Int.random(in: 0..<0x10)
-        } else if size == .S {
+        } else if size == .small {
             Int.random(in: 0..<0x20) + 0x10
-        } else if size == .AV {
+        } else if size == .avg {
             Int.random(in: 0..<0xa0) + 0x30
-        } else if size == .L {
+        } else if size == .large {
             Int.random(in: 0..<0x20) + 0xd0
-        } else if size == .XL {
+        } else if size == .xlarge {
             Int.random(in: 0..<0x10) + 0xf0
         } else {
             PokeSize.getRandomScalar()

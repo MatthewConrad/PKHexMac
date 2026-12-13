@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum TextUtil {
+enum ResourceUtil {
     static let stringListCache: [String: [String]] = [:]
 
     static func FastSplit(s: String?) -> [String] {
@@ -47,7 +47,7 @@ enum TextUtil {
     }
 
     static func getFileTest() -> Data? {
-        guard let path2 = Bundle.main.url(forResource: "personal_b2w2", withExtension: "", subdirectory: "byte/personal") else {
+        guard let path2 = Bundle.main.url(forResource: "personal_rb", withExtension: "", subdirectory: "byte/personal") else {
             fatalError("Could not read file")
         }
 
@@ -63,6 +63,15 @@ enum TextUtil {
         
         let data = try? String(contentsOf: path)
         
+        return data
+    }
+    
+    static func getByteTest() -> Data? {
+        guard let bytePath = Bundle.main.url(forResource: "Red", withExtension: "", subdirectory: "byte/saves") else {
+            fatalError("Could not read file")
+        }
+        
+        let data = try? Data(contentsOf: bytePath)
         return data
     }
 }

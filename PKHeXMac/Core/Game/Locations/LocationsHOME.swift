@@ -19,7 +19,7 @@ enum LocationsHOME {
     static let SWSHEgg = 65534 // -2 = 8bNone-1..
 
     static func getRemapIndex(version: GameVersion) -> Int {
-        return version.rawValue - GameVersion.PLA.rawValue
+        return version.rawValue - GameVersion.legendsArceus.rawValue
     }
 
     /// Checks whether the external entity version needs to be remapped into a location for SW/SH
@@ -30,10 +30,10 @@ enum LocationsHOME {
     /// Gets the SWSH-context `GameVersion` when an external entity from the `version` resides in SWSH
     static func getVersionSWSH(version: GameVersion) -> GameVersion {
         switch version {
-        case .PLA, .BD, .SL:
-            return .SW
-        case .SP, .VL:
-            return .SH
+        case .legendsArceus, .brilliantDiamond, .scarlet:
+            return .sword
+        case .shiningPearl, .violet:
+            return .shield
         default:
             return version
         }
@@ -42,15 +42,15 @@ enum LocationsHOME {
     /// Gets the SWSH-context Met Location when an external entity from the `version` resides in SWSH
     static func getMetSWSH(location: Int, version: GameVersion) -> Int {
         switch version {
-        case .PLA:
+        case .legendsArceus:
             return SWLA
-        case .BD:
+        case .brilliantDiamond:
             return SWBD
-        case .SP:
+        case .shiningPearl:
             return SHSP
-        case .SL:
+        case .scarlet:
             return SWSL
-        case .VL:
+        case .violet:
             return SHVL
         default:
             return location
@@ -60,17 +60,17 @@ enum LocationsHOME {
     static func getVersionSWSHOriginal(location: Int) -> GameVersion {
         switch location {
         case SWLA:
-            return .PLA
+            return .legendsArceus
         case SWBD:
-            return .BD
+            return .brilliantDiamond
         case SHSP:
-            return .SP
+            return .shiningPearl
         case SWSL:
-            return .SL
+            return .scarlet
         case SHVL:
-            return .VL
+            return .violet
         default:
-            return .SW
+            return .sword
         }
     }
 
@@ -109,9 +109,9 @@ enum LocationsHOME {
     /// Checks if the met location is a valid location for the `version`.
     /// - remark: Relevant when an entity from BDSP is transferred to SWSH
     static func isValidMetBDSP(location: Int, version: GameVersion) -> Bool {
-        return if location == SHSP && version == .SH {
+        return if location == SHSP && version == .shield {
             true
-        } else if location == SWBD && version == .SW {
+        } else if location == SWBD && version == .sword {
             true
         } else {
             false
@@ -121,9 +121,9 @@ enum LocationsHOME {
     /// Checks if the met location is a valid location for the `version`.
     /// - remark: Relevant when an entity from SV is transferred to SWSH
     static func isValidMetSV(location: Int, version: GameVersion) -> Bool {
-        return if location == SHVL && version == .SH {
+        return if location == SHVL && version == .shield {
             true
-        } else if location == SWSL && version == .SW {
+        } else if location == SWSL && version == .sword {
             true
         } else {
             false
@@ -135,7 +135,7 @@ enum LocationsHOME {
     static func getRemapState(original: EntityContext, current: EntityContext) -> LocationRemapState {
         if current == original {
             return LocationRemapState.Original
-        } else if current == EntityContext.Gen8 {
+        } else if current == EntityContext.gen8 {
             return LocationRemapState.Remapped
         }
 
@@ -144,7 +144,7 @@ enum LocationsHOME {
             return LocationRemapState.Original
         } else if generation == 8 {
             return LocationRemapState.Either
-        } else if [EntityContext.Gen8a, EntityContext.Gen8b].contains(current) {
+        } else if [EntityContext.gen8a, EntityContext.gen8b].contains(current) {
             return LocationRemapState.Either
         } else {
             return LocationRemapState.Original

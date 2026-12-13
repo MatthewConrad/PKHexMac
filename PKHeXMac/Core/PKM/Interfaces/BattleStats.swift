@@ -86,7 +86,7 @@ extension IVStats {
 }
 
 protocol BattleStats: EVStats, IVStats {
-    var statLevel: UInt8 { get set }
+    var statLevel: Int { get set }
     var statHPMax: Int { get set }
     var statHPCurrent: Int { get set }
     var statATK: Int { get set }

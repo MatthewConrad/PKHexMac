@@ -10,8 +10,8 @@ import Foundation
 /// Contains information about the level range the object originates with.
 /// - remark: formerly `ILevelRange`
 protocol LevelRange {
-    var levelMin: UInt8 { get }
-    var levelMax: UInt8 { get }
+    var levelMin: Int { get }
+    var levelMax: Int { get }
 }
 
 extension LevelRange {
@@ -23,20 +23,16 @@ extension LevelRange {
         self.levelMin != self.levelMax
     }
 
-    func isLevelWithinRange(lvl: UInt8) -> Bool {
+    func isLevelWithinRange(lvl: Int) -> Bool {
         (self.levelMin ... self.levelMax).contains(lvl)
     }
 
-    func isLevelWithinRange(lvl: Int) -> Bool {
-        self.isLevelWithinRange(lvl: UInt8(lvl))
-    }
-
     func isLevelWithinRange(lvl: Int, minDecrease: Int, maxIncrease: Int) -> Bool {
-        (self.levelMin - UInt8(minDecrease) ... self.levelMax + UInt8(maxIncrease)).contains(UInt8(lvl))
+        (self.levelMin - minDecrease ... self.levelMax + maxIncrease).contains(lvl)
     }
 
     func isLevelWithinRange(min: UInt8, max: UInt8, minDecrease: Int, maxIncrease: Int) -> Bool {
-        self.levelMin - UInt8(minDecrease) <= max && min <= self.levelMax + UInt8(maxIncrease)
+        self.levelMin - minDecrease <= max && min <= self.levelMax + maxIncrease
     }
 
     static func isLevelWithinRange(lvl: Int, min: Int, max: Int) -> Bool {
@@ -45,10 +41,10 @@ extension LevelRange {
 }
 
 struct SingleLevelRange: LevelRange {
-    var levelMin: UInt8
-    var levelMax: UInt8
+    var levelMin: Int
+    var levelMax: Int
 
-    init(level: UInt8) {
+    init(level: Int) {
         self.levelMin = level
         self.levelMax = level
     }

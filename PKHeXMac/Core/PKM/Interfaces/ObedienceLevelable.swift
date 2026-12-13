@@ -8,18 +8,18 @@
 import Foundation
 
 protocol ObedienceLevelable: ObedienceLevelReadable {
-    var obedienceLevel: UInt8 { get set }
+    var obedienceLevel: Int { get set }
 }
 
 extension ObedienceLevelable {
-    func getSuggestedObedienceLevel(pk: PKMProtocol, originalMet: Int) -> UInt8 {
+    func getSuggestedObedienceLevel(pk: PKMProtocol, originalMet: Int) -> Int {
         // Box Legend ride-able is default 0;  everything else is met level
         return if [.Koraidon, .Miraidon].contains(pk.species) && pk.form != 0 {
             0
-        } else if ![.SL, .VL].contains(pk.version) {
+        } else if ![.scarlet, .violet].contains(pk.version) {
             0 // TODO: implement pk.currentLevel
         } else {
-            UInt8(originalMet) // can assume min-level
+            originalMet // can assume min-level
         }
     }
 }

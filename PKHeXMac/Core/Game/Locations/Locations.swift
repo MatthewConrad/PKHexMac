@@ -32,40 +32,40 @@ enum Locations {
     static let Ranger4 = 3001
     static let Faraway4 = 3002
 
-    /// Goldenrod City in `GameVersion.C`
+    /// Goldenrod City in ``GameVersion/crystal``
     static let HatchLocationC = 16
 
-    /// Route 117 in `GameVersion.RSE`
+    /// Route 117 in ``GameVersion/RSE``
     static let HatchLocationRSE = 32
 
-    /// Four Island in `GameVersion.FRLG`
+    /// Four Island in ``GameVersion/FRLG``
     static let HatchLocationFRLG = 146
 
-    /// Solaceon Town in `GameVersion.DPPt`
+    /// Solaceon Town in ``GameVersion/DPPt``
     static let HatchLocationDPPt = 4
 
-    /// Route 34 in `GameVersion.HGSS`
+    /// Route 34 in ``GameVersion/HGSS`
     static let HatchLocationHGSS = 182
 
-    /// Skyarrow Bridge in `GameVersion.Gen5`
+    /// Skyarrow Bridge in ``GameVersion/gen5``
     static let HatchLocation5 = 64
 
-    /// Route 7 in `GameVersion.XY`
+    /// Route 7 in ``GameVersion/XY``
     static let HatchLocation6XY = 38
 
-    /// Battle Resort in `GameVersion.ORAS`
+    /// Battle Resort in ``GameVersion/ORAS``
     static let HatchLocation6AO = 318
 
-    /// Paniola Ranch in `GameVersion.Gen7`
+    /// Paniola Ranch in ``GameVersion/Gen7``
     static let HatchLocation7 = 78
 
-    /// Route 5 in `GameVersion.SWSH`
+    /// Route 5 in ``GameVersion/SWSH``
     static let HatchLocation8 = 40
 
-    /// Solaceon Town in `GameVersion.BDSP`
+    /// Solaceon Town in ``GameVersion/BDSP``
     static let HatchLocation8b = 446
 
-    /// South Province (Area One) in `GameVersion.SV`
+    /// South Province (Area One) in ``GameVersion/SV``
     static let HatchLocation9 = 6
 
     /// Generation 1 -> Generation 7 Transfer Location (Kanto)
@@ -158,7 +158,7 @@ enum Locations {
             return true
         }
 
-        return location == Faraway4 && [GameVersion.Pt, GameVersion.HG, GameVersion.SS].contains(version)
+        return location == Faraway4 && [GameVersion.platinum, GameVersion.heartGold, GameVersion.soulSilver].contains(version)
     }
 
     static func IsEggLocationBred5(location: Int) -> Bool {
@@ -184,7 +184,7 @@ enum Locations {
             Daycare4
         } else if generation == 5 {
             Daycare5
-        } else if generation == 8 && [GameVersion.BD, GameVersion.SP].contains(version) {
+        } else if generation == 8 && [GameVersion.brilliantDiamond, GameVersion.shiningPearl].contains(version) {
             Daycare8b
         } else if generation == 9 {
             Picnic9

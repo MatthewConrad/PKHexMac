@@ -8,11 +8,11 @@
 import Foundation
 
 enum EvolutionUtil {
-    static func cleanDevolve(result: inout [EvoCriteria], levelMin: UInt8) {
+    static func cleanDevolve(result: inout [EvoCriteria], levelMin: Int) {
         // rectify minimum levels
         // trickle our two temp variables up the chain (essentially evolving from min)
-        var req: UInt8 = 0
-        var minLevel: UInt8 = levelMin
+        var req: Int = 0
+        var minLevel: Int = levelMin
         var method: EvolutionType = .none
 
         for i in stride(from: result.count - 1, to: 0, by: -1) {
@@ -125,7 +125,7 @@ enum EvolutionUtil {
     }
 
     /// Revises the `result` to account for a new maximum `level`
-    static func updateCeiling(result: inout [EvoCriteria], level: UInt8) {
+    static func updateCeiling(result: inout [EvoCriteria], level: Int) {
         for i in 0 ..< result.count {
             if result[i].species == .None {
                 break
@@ -136,7 +136,7 @@ enum EvolutionUtil {
     }
 
     /// Revises the `result` to account for a new minimum `levelMin`
-    static func updateFloor(result: inout [EvoCriteria], levelMin: UInt8, levelMax: UInt8) {
+    static func updateFloor(result: inout [EvoCriteria], levelMin: Int, levelMax: Int) {
         // reset the head to the new levelMax, then clamp every entry's minimum to the min
         result[0].levelMax = levelMax
 

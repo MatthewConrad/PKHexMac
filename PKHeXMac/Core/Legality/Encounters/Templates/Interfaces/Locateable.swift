@@ -22,7 +22,7 @@ extension Locateable {
         self.location != 0 ? self.location : self.eggLocation
     }
 
-    func getEncounterLocation(generation: Int, version: GameVersion = .AnyGame) -> String? {
+    func getEncounterLocation(generation: Int, version: GameVersion = .anyGame) -> String? {
         let loc = self.getLocation()
         if loc == 0 {
             return nil

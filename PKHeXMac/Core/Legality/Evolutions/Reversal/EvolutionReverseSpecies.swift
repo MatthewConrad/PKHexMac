@@ -19,14 +19,13 @@ struct EvolutionReverseSpecies: EvolutionReverse {
         let maxSpecies = t.maxSpecies
         var lineage = EvolutionReverseLookup(maxSpecies: maxSpecies)
 
-        for sSpeciesVal in 1 ... maxSpecies.rawValue {
-            let formCount = t[sSpeciesVal].formCount
+        for sourceSpeciesVal in 1 ... maxSpecies.rawValue {
+            let formCount = t[sourceSpeciesVal].formCount
 
-            for sFormVal in 0 ..< formCount {
-                let sourceSpecies = Species(intValue: sSpeciesVal)
-                let sourceForm = UInt8(sFormVal)
+            for sourceForm in 0 ..< formCount {
+                let sourceSpecies = Species(intValue: sourceSpeciesVal)
 
-                for evo in entries[sSpeciesVal] {
+                for evo in entries[sourceSpeciesVal] {
                     let descSpecies = evo.species
 
                     if descSpecies == .None {

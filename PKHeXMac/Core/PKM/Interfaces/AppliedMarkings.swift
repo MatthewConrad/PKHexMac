@@ -8,10 +8,10 @@
 import Foundation
 
 // TODO: relocate me maybe?
-enum MarkingColor: UInt8 {
-    case None = 0,
-         Blue,
-         Pink
+enum MarkingColor: Int {
+    case none = 0,
+         blue,
+         pink
 }
 
 /// Indicates if the entity can be marked with simple shapes by the player.

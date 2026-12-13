@@ -9,177 +9,185 @@ import Foundation
 
 /// Game Version ID enum shared between actual Version IDs and lumped version groupings.
 enum GameVersion: Int, CaseIterable, Comparable {
-    // region Indicators for method empty arguments & result indication. Not stored values.
-    case AnyGame = 0,
-         Unknown = -1,
-         InvalidGame = -2,
+    case
 
-         // The following values are IDs stored within PKM data, and can also identify individual games.
+        // MARK: Method empty arguments & result indication
 
-         // Pokémon Sapphire (GBA)
-         S = 1,
-         // Pokémon Ruby (GBA)
-         R = 2,
-         // Pokémon Emerald (GBA)
-         E = 3,
-         // Pokémon FireRed (GBA)
-         FR = 4,
-         // Pokémon LeafGreen (GBA)
-         LG = 5,
-         // Pokémon Colosseum &amp; Pokémon XD (GameCube)
-         CXD = 15,
-         // Pokémon Diamond (NDS)
-         D = 10,
-         // Pokémon Pearl (NDS)
-         P = 11,
-         // Pokémon Platinum (NDS)
-         Pt = 12,
-         // Pokémon HeartGold (NDS)
-         HG = 7,
-         // Pokémon SoulSilver (NDS)
-         SS = 8,
-         // Pokémon White (NDS)
-         W = 20,
-         // Pokémon Black (NDS)
-         B = 21,
-         // Pokémon White 2 (NDS)
-         W2 = 22,
-         // Pokémon Black 2 (NDS)
-         B2 = 23,
-         // Pokémon X (3DS)
-         X = 24,
-         // Pokémon Y (3DS)
-         Y = 25,
-         // Pokémon Alpha Sapphire (3DS)
-         AS = 26,
-         // Pokémon Omega Ruby (3DS)
-         OR = 27,
-         // Pokémon Sun (3DS)
-         SN = 30,
-         // Pokémon Moon (3DS)
-         MN = 31,
-         // Pokémon Ultra Sun (3DS)
-         US = 32,
-         // Pokémon Ultra Moon (3DS)
-         UM = 33,
-         // Pokémon GO (GO -> Let's Go/HOME transfers)
-         GO = 34,
-         // Pokémon Red (3DS Virtual Console)
-         RD = 35,
-         // Pokémon Green[JP]/Blue[INT] (3DS Virtual Console)
-         GN = 36,
-         // Pokémon Blue[JP] (3DS Virtual Console)
-         BU = 37,
-         // Pokémon Yellow (3DS Virtual Console)
-         YW = 38,
-         // Pokémon Gold (3DS Virtual Console)
-         GD = 39,
-         // Pokémon Silver (3DS Virtual Console)
-         SI = 40,
-         // Pokémon Crystal (3DS Virtual Console)
-         C = 41,
-         // Pokémon: Let's Go, Pikachu! (NX)
-         GP = 42,
-         // Pokémon: Let's Go, Eevee! (NX)
-         GE = 43,
-         // Pokémon Sword (NX)
-         SW = 44,
-         // Pokémon Shield (NX)
-         SH = 45,
-         //     HOME = 46,
-         // Pokémon Legends: Arceus (NX)
-         PLA = 47,
-         // Pokémon Brilliant Diamond (NX)
-         BD = 48,
-         // Pokémon Shining Pearl (NX)
-         SP = 49,
-         // Pokémon Scarlet (NX)
-         SL = 50,
-         // Pokémon Violet (NX)
-         VL = 51,
+        anyGame = 0,
+        unknown = -1,
+        invalidGame = -2,
 
-         /* Groups */
-         // Pokémon Red &amp; Blue [<see cref="SAV1"/>] identifier.
-         RB,
-         // Pokémon Red/Blue/Yellow [<see cref="SAV1"/>] identifier.
-         RBY,
-         // Pokémon Gold &amp; Silver [<see cref="SAV2"/>] identifier.
-         GS,
-         // Pokémon Gold/Silver/Crystal [<see cref="SAV2"/>] identifier.
-         GSC,
-         // Pokémon Ruby &amp; Sapphire [<see cref="SAV3"/>] identifier.
-         RS,
-         // Pokémon Ruby/Sapphire/Emerald [<see cref="SAV3"/>] identifier.
-         RSE,
-         // Pokémon FireRed/LeafGreen [<see cref="SAV3"/>] identifier.
-         FRLG,
-         // Pokémon Box Ruby &amp; Sapphire [<see cref="SAV3RSBox"/>] identifier.
-         RSBOX,
-         // Pokémon Colosseum [<see cref="SAV3Colosseum"/>] identifier.
-         COLO,
-         // Pokémon XD [<see cref="SAV3XD"/>] identifier.
-         XD,
-         // Pokémon Diamond &amp; Pearl [<see cref="SAV4"/>] identifier.
-         DP,
-         // Pokémon Diamond/Pearl/Platinum version group.
-         DPPt,
-         // Pokémon HeartGold &amp; SoulSilver [<see cref="SAV4"/>] identifier.
-         HGSS,
-         // Pokémon Battle Revolution [<see cref="SAV4BR"/>] identifier.
-         BATREV,
-         // Pokémon Black &amp; White version group.
-         BW,
-         // Pokémon Black 2 &amp; White 2 version group.
-         B2W2,
-         // Pokémon X &amp; Y
-         XY,
-         // Pokémon Omega Ruby &amp; Alpha Sapphire Demo
-         ORASDEMO,
-         // Pokémon Omega Ruby &amp; Alpha Sapphire version group.
-         ORAS,
-         // Pokémon Sun &amp; Moon
-         SM,
-         // Pokémon Ultra Sun &amp; Ultra Moon
-         USUM,
-         // Pokémon Let's Go Pikachu &amp; Eevee
-         GG,
-         // Pokémon Sword &amp; Shield
-         SWSH,
-         // Pokémon Brilliant Diamond &amp; Shining Pearl
-         BDSP,
-         // Pokémon Scarlet &amp; Violet
-         SV,
-         // Generation 1 Games
-         Gen1,
-         // Generation 2 Games
-         Gen2,
-         // Generation 3 Games
-         Gen3,
-         // Generation 4 Games
-         Gen4,
-         // Generation 5 Games
-         Gen5,
-         // Generation 6 Games
-         Gen6,
-         // Generation 7 Games on the Nintendo 3DS
-         Gen7,
-         // Generation 7 Games on the Nintendo Switch
-         Gen7b,
-         // Generation 8 Games
+        // The following values are IDs stored within PKM data, and can also identify individual games.
 
-         Gen8,
-         // Generation 9 Games
-         Gen9,
-         // Pocket Monsters Stadium data origin identifier
-         StadiumJ,
-         // Pokémon Stadium data origin identifier
-         Stadium,
-         // Pokémon Stadium 2 data origin identifier
-         Stadium2
+        // MARK: Gen3
+
+        sapphire = 1,
+        ruby = 2,
+        emerald = 3,
+        fireRed = 4,
+        leafGreen = 5,
+        colosseumXD = 15,
+
+        // MARK: Gen4
+
+        diamond = 10,
+        pearl = 11,
+        platinum = 12,
+        heartGold = 7,
+        soulSilver = 8,
+        battleRevolution = 16,
+
+        // MARK: Gen5
+
+        white = 20,
+        black = 21,
+        white2 = 22,
+        black2 = 23,
+
+        // MARK: Gen6
+
+        x = 24,
+        y = 25,
+        alphaSapphire = 26,
+        omegaRuby = 27,
+
+        // MARK: Gen7
+
+        sun = 30,
+        moon = 31,
+        ultraSun = 32,
+        ultraMoon = 33,
+
+        go = 34,
+
+        // MARK: 3DS Virtual Console Gen1
+
+        red = 35,
+        green = 36,
+
+        blue = 37,
+        yellow = 38,
+
+        // MARK: 3DS Virtual Console Gen2
+
+        gold = 39,
+        silver = 40,
+        crystal = 41,
+
+        // MARK: Nintendo Switch
+
+        letsGoPikachu = 42,
+        letsGoEevee = 43,
+        sword = 44,
+        shield = 45,
+        //     HOME = 46,
+        legendsArceus = 47,
+        brilliantDiamond = 48,
+        shiningPearl = 49,
+        scarlet = 50,
+        violet = 51,
+        legendsZA = 52,
+        champions = 53,
+        winds = 54,
+        waves = 55,
+        fireRedSwitch = 56,
+        leafGreenSwitch = 57,
+
+        // MARK: Game Groupings
+
+        /// Red & Blue (LINKME: Sav1 identifier); see also: ``GameVersion/red``, ``GameVersion/green``, ``GameVersion/blue``
+        RB,
+        /// Red/Blue/Yellow (LINKME: Sav1 identifier); see also: ``GameVersion/red``, ``GameVersion/green``, ``GameVersion/blue``, ``GameVersion/yellow``
+        RBY,
+        /// Gold & Silver (LINKME: Sav2 identifier); see also: ``GameVersion/gold``, ``GameVersion/silver``
+        GS,
+        /// Gold/Silver/Crystal (LINKME: Sav2 identifier); see also: ``GameVersion/gold``, ``GameVersion/silver``, ``GameVersion/crystal``
+        GSC,
+        /// Ruby & Sapphire (LINKME: Sav3 identifier); see also: ``GameVersion/ruby``, ``GameVersion/sapphire``
+        RS,
+        /// Ruby/Sapphire/Emerald (LINKME: Sav2 identifier); see also: ``GameVersion/ruby``, ``GameVersion/sapphire``, ``GameVersion/emerald``
+        RSE,
+        /// FireRed/LeafGreen (LINKME: Sav3FRLG identifier); see also: ``GameVersion/fireRed``, ``GameVersion/leafGreen``
+        FRLG,
+        /// Pokémon Box Ruby & Sapphire (LINKME: Sav3RSBox identifier)
+        RSBOX,
+        /// Colosseum (LINKME: Sav3Colosseum identifier); see also: ``GameVersion/colosseumXD``
+        /// - remark: Also used to mark XD-only origin as they share a version ID.
+        COLO,
+        /// Pokémon XD (LINKME: Sav3XD identifier); see also: ``GameVersion/colosseumXD``
+        /// - remark: Also used to mark Colosseum-only origin as they share a version ID.
+        XD,
+        /// Diamond & Pearl (LINKME: Sav4DP identifier); see also: ``GameVersion/diamond``, ``GameVersion/pearl``
+        DP,
+        /// Pokémon Diamond/Pearl/Platinum; see also: ``GameVersion/diamond``, ``GameVersion/pearl``, ``GameVersion/platinum``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        DPPt,
+        /// HeartGold & SoulSilver (LINKME: Sav4HGSS identifier); see also: ``GameVersion/heartGold``, ``GameVersion/soulSilver``
+        HGSS,
+        /// Black & White; see also: ``GameVersion/black``, ``GameVersion/white``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        BW,
+        /// Black 2 & White 2; see also: ``GameVersion/black2``, ``GameVersion/white2``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        B2W2,
+        /// X & Y; see also: ``GameVersion/x``, ``GameVersion/y``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        XY,
+        /// Omega Ruby & Alpha Sapphire Demo (LINKME: Sav6AODemo identifier); see also: ``GameVersion/ORAS`
+        ORASDEMO,
+        /// Omega Ruby & Alpha Sapphire; see also: ``GameVersion/omegaRuby``, ``GameVersion/alphaSapphire``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        ORAS,
+        /// Sun & Moon; see also: ``GameVersion/sun``, ``GameVersion/moon``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        SM,
+        /// Ultra Sun & Ultra Moon; see also: ``GameVersion/ultraSun``, ``GameVersion/ultraMoon``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        USUM,
+        /// Let's Go Pikachu & Eevee; see also: ``GameVersion/letsGoPikachu``, ``GameVersion/letsGoEevee``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        GG,
+        /// Sword & Shield; see also: ``GameVersion/sword``, ``GameVersion/shield``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        SWSH,
+        /// Brilliant Diamond & Shining Pearl; see also: ``GameVersion/brilliantDiamond``, ``GameVersion/``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        BDSP,
+        /// Scarlet & Violet; see also: ``GameVersion/scarlet``, ``GameVersion/violet``
+        /// - remark: Used to lump data from associated games as they share data assets.
+        SV,
+        /// Generation 1 Games; see also: ``GameVersion/RBY``
+        gen1,
+        /// Generation 2 Games; see also: ``GameVersion/GSC``
+        gen2,
+        /// Generation 3 Games; see also:  ``GameVersion/RSE``, ``GameVersion/FRLG``
+        gen3,
+        /// Generation 4 Games; see also: ``GameVersion/DPPt``, ``GameVersion/HGSS``
+        gen4,
+        /// Generation 5 Games; see also: ``GameVersion/BW``, ``GameVersion/B2W2``
+        gen5,
+        /// Generation 6 Games; see also: ``GameVersion/XY``, ``GameVersion/ORAS``
+        gen6,
+        /// Generation 7 Games on the Nintendo 3DS; see also: ``GameVersion/SM``, ``GameVersion/USUM``
+        gen7,
+        /// Generation 7 Games on the Nintendo Switch; see also: ``GameVersion/GG``, ``GameVersion/go``
+        gen7b,
+        /// Generation 8 Games; see also: ``GameVersion/SWSH``, ``GameVersion/BDSP``, ``GameVersion/legendsArceus``
+        gen8,
+        /// Generation 9 Games; see also: ``GameVersion/SV``
+        gen9,
+        /// Pocket Monsters Stadium data origin identifier
+        stadiumJ,
+        /// Pokémon Stadium data origin identifier
+        stadium,
+        /// Pokémon Stadium 2 data origin identifier
+        stadium2,
+        /// Emerald & FireRed & LeafGreen version group
+        EFL
 
     /// Most recent Version ID utilized by official games
     /// - remark: Originally from Game/GameUtil
-    static var HighestGameId: GameVersion = .RB
+    static var HighestGameId: GameVersion = .init(rawValue: GameVersion.RB.rawValue - 1)!
 
     static func < (lhs: GameVersion, rhs: GameVersion) -> Bool {
         return lhs.rawValue < rhs.rawValue
@@ -190,88 +198,77 @@ enum GameVersion: Int, CaseIterable, Comparable {
     ///     - game: the Game Version to check that `self` contains
     /// - remark: Originally from Game/GameUtil
     func contains(game: GameVersion) -> Bool {
-        if self == game || self == .AnyGame {
+        if self == game || self == .anyGame {
             return true
         }
 
         switch self {
         case .RB:
-            return [.RD, .BU, .GN].contains(game)
-        case .RBY, .Stadium:
-
-            return GameVersion.RB.contains(game: game) || game == .YW
-        case .Gen1:
-            return GameVersion.RBY.contains(game: game) || game == .Stadium
-
+            return [.red, .blue, .green].contains(game)
+        case .RBY, .stadium:
+            return GameVersion.RB.contains(game: game) || game == .yellow
+        case .gen1:
+            return GameVersion.RBY.contains(game: game) || game == .stadium
         case .GS:
-            return [.GD, .SI].contains(game)
-        case .GSC, .Stadium2:
-            return GameVersion.GS.contains(game: game) || game == .C
-        case .Gen2:
-            return GameVersion.GSC.contains(game: game) || game == .Stadium2
-
+            return [.gold, .silver].contains(game)
+        case .GSC, .stadium2:
+            return GameVersion.GS.contains(game: game) || game == .crystal
+        case .gen2:
+            return GameVersion.GSC.contains(game: game) || game == .stadium2
         case .RS:
-            return [.R, .S].contains(game)
+            return [.ruby, .sapphire].contains(game)
         case .RSE:
-            return GameVersion.RS.contains(game: game) || game == .E
+            return GameVersion.RS.contains(game: game) || game == .emerald
         case .FRLG:
-            return [.FR, .LG].contains(game)
+            return [.fireRed, .leafGreen].contains(game)
         case .COLO, .XD:
-            return game == .CXD
-        case .CXD:
+            return game == .colosseumXD
+        case .colosseumXD:
             return [.COLO, .XD].contains(game)
         case .RSBOX:
             return GameVersion.RSE.contains(game: game) || GameVersion.FRLG.contains(game: game)
-        case .Gen3:
-            return GameVersion.RSBOX.contains(game: game) || GameVersion.CXD.contains(game: game) || game == .RSBOX
-
+        case .gen3:
+            return GameVersion.RSBOX.contains(game: game) || GameVersion.colosseumXD.contains(game: game) || game == .RSBOX
         case .DP:
-            return [.D, .P].contains(game)
+            return [.diamond, .pearl].contains(game)
         case .HGSS:
-            return [.HG, .SS].contains(game)
+            return [.heartGold, .soulSilver].contains(game)
         case .DPPt:
-            return GameVersion.DP.contains(game: game) || game == .Pt
-        case .BATREV:
-            return GameVersion.DPPt.contains(game: game) || GameVersion.HGSS.contains(game: game)
-        case .Gen4:
-            return GameVersion.BATREV.contains(game: game) || game == .BATREV
-
+            return GameVersion.DP.contains(game: game) || game == .platinum
+        case .gen4:
+            return GameVersion.DPPt.contains(game: game) || GameVersion.HGSS.contains(game: game) || game == .battleRevolution
         case .BW:
-            return [.B, .W].contains(game)
+            return [.black, .white].contains(game)
         case .B2W2:
-            return [.B2, .W2].contains(game)
-        case .Gen5:
+            return [.black2, .white2].contains(game)
+        case .gen5:
             return GameVersion.BW.contains(game: game) || GameVersion.B2W2.contains(game: game)
-
         case .XY:
-            return [.X, .Y].contains(game)
+            return [.x, .y].contains(game)
         case .ORAS:
-            return [.OR, .AS].contains(game)
-        case .Gen6:
+            return [.omegaRuby, .alphaSapphire].contains(game)
+        case .gen6:
             return GameVersion.XY.contains(game: game) || GameVersion.ORAS.contains(game: game)
-
         case .SM:
-            return [.SN, .MN].contains(game)
+            return [.sun, .moon].contains(game)
         case .USUM:
-            return [.US, .UM].contains(game)
+            return [.ultraSun, .ultraMoon].contains(game)
         case .GG:
-            return [.GP, .GE].contains(game)
-        case .Gen7:
+            return [.letsGoPikachu, .letsGoEevee].contains(game)
+        case .gen7:
             return GameVersion.SM.contains(game: game) || GameVersion.USUM.contains(game: game)
-        case .Gen7b:
-            return GameVersion.GG.contains(game: game) || game == .GO
-
+        case .gen7b:
+            return GameVersion.GG.contains(game: game) || game == .go
         case .SWSH:
-            return [.SW, .SH].contains(game)
+            return [.sword, .shield].contains(game)
         case .BDSP:
-            return [.BD, .SP].contains(game)
-        case .Gen8:
-            return GameVersion.SWSH.contains(game: game) || GameVersion.BDSP.contains(game: game) || game == .PLA
-
+            return [.brilliantDiamond, .shiningPearl].contains(game)
+        case .gen8:
+            return GameVersion.SWSH.contains(game: game) || GameVersion.BDSP.contains(game: game) || game == .legendsArceus
         case .SV:
-            return [.SL, .VL].contains(game)
-        case .Gen9:
-            return GameVersion.SV.contains(game: game)
+            return [.scarlet, .violet].contains(game)
+        case .gen9:
+            return GameVersion.SV.contains(game: game) || game == .legendsZA || game == .champions
         default:
             return false
         }
@@ -281,7 +278,7 @@ enum GameVersion: Int, CaseIterable, Comparable {
     /// - returns: Whether the Game Version represents a valid game.
     /// - remark: Originally from Game/GameUtil
     func isValidSavedVersion() -> Bool {
-        return self > .AnyGame && self < .HighestGameId
+        return self > .anyGame && self < .HighestGameId
     }
 
     /// Coalesces group versions into a single version contained in that group.
@@ -290,11 +287,11 @@ enum GameVersion: Int, CaseIterable, Comparable {
             return self
         }
 
-        let singleVersions = GameVersion.allCases.filter { $0 >= .S && $0 < GameVersion.HighestGameId && $0 != .BU }
+        let singleVersions = GameVersion.allCases.filter { $0 >= .sapphire && $0 < GameVersion.HighestGameId && $0 != .blue }
 
         var game: GameVersion
         repeat {
-            game = singleVersions.randomElement() ?? .Unknown
+            game = singleVersions.randomElement() ?? .unknown
         } while !self.contains(game: game)
 
         return game
@@ -316,65 +313,59 @@ enum GameVersion: Int, CaseIterable, Comparable {
     func getMetLocationVersionGroup() -> GameVersion {
         switch self {
         // side games
-        case .CXD:
-            return .CXD
-        case .GO:
-            return .GO
+        case .colosseumXD:
+            return .colosseumXD
+        case .go:
+            return .go
         // Virtual Console transfers
-        case .RD, .BU, .YW, .GN, .GD, .SI, .C:
+        case .red, .blue, .yellow, .green, .gold, .silver, .crystal:
             return .USUM
         // Gen2
         case .GS, .GSC:
             return .GSC
-
         // Gen3
-        case .R, .S:
+        case .ruby, .sapphire:
             return .RS
-        case .E:
-            return .E
-        case .FR, .LG:
-            return .FR
-
+        case .emerald:
+            return .emerald
+        case .fireRed, .leafGreen:
+            return .fireRed
         // Gen4
-        case .D, .P:
+        case .diamond, .pearl:
             return .DP
-        case .Pt:
-            return .Pt
-        case .HG, .SS:
+        case .platinum:
+            return .platinum
+        case .heartGold, .soulSilver:
             return .HGSS
         // Gen5
-        case .B, .W:
+        case .black, .white:
             return .BW
-        case .B2, .W2:
+        case .black2, .white2:
             return .B2W2
-
         // Gen6
-        case .X, .Y:
+        case .x, .y:
             return .XY
-        case .OR, .AS:
+        case .omegaRuby, .alphaSapphire:
             return .ORAS
-
         // Gen7
-        case .SN, .MN:
+        case .sun, .moon:
             return .SM
-        case .US, .UM:
+        case .ultraSun, .ultraMoon:
             return .USUM
-        case .GP, .GE:
+        case .letsGoPikachu, .letsGoEevee:
             return .GG
-
         // Gen8
-        case .SW, .SH:
+        case .sword, .shield:
             return .SWSH
-        case .BD, .SP:
+        case .brilliantDiamond, .shiningPearl:
             return .BDSP
-        case .PLA:
-            return .PLA
-
+        case .legendsArceus:
+            return .legendsArceus
         // Gen9
-        case .SL, .VL:
+        case .scarlet, .violet:
             return .SV
         default:
-            return .InvalidGame
+            return .invalidGame
         }
     }
 
@@ -387,23 +378,23 @@ enum GameVersion: Int, CaseIterable, Comparable {
         case 1:
             return .RBY
         case 2:
-            return .C
+            return .crystal
         case 3:
-            return .E
+            return .emerald
         case 4:
-            return .SS
+            return .soulSilver
         case 5:
-            return .W2
+            return .white2
         case 6:
-            return .AS
+            return .alphaSapphire
         case 7:
-            return .UM
+            return .ultraMoon
         case 8:
-            return .SH
+            return .shield
         case 9:
-            return .VL
+            return .violet
         default:
-            return .InvalidGame
+            return .invalidGame
         }
     }
 
@@ -411,25 +402,25 @@ enum GameVersion: Int, CaseIterable, Comparable {
     /// - returns: An `Int` representing the Generation ID
     /// - remark: Originally from Game/GameUtil
     func getGeneration() -> Int {
-        return if GameVersion.Gen1.contains(game: self) {
+        return if GameVersion.gen1.contains(game: self) {
             1
-        } else if GameVersion.Gen2.contains(game: self) {
+        } else if GameVersion.gen2.contains(game: self) {
             2
-        } else if GameVersion.Gen3.contains(game: self) {
+        } else if GameVersion.gen3.contains(game: self) {
             3
-        } else if GameVersion.Gen4.contains(game: self) {
+        } else if GameVersion.gen4.contains(game: self) {
             4
-        } else if GameVersion.Gen5.contains(game: self) {
+        } else if GameVersion.gen5.contains(game: self) {
             5
-        } else if GameVersion.Gen6.contains(game: self) {
+        } else if GameVersion.gen6.contains(game: self) {
             6
-        } else if GameVersion.Gen7.contains(game: self) {
+        } else if GameVersion.gen7.contains(game: self) {
             7
-        } else if GameVersion.Gen7b.contains(game: self) {
+        } else if GameVersion.gen7b.contains(game: self) {
             7
-        } else if GameVersion.Gen8.contains(game: self) {
+        } else if GameVersion.gen8.contains(game: self) {
             8
-        } else if GameVersion.Gen9.contains(game: self) {
+        } else if GameVersion.gen9.contains(game: self) {
             9
         } else {
             -1
@@ -441,20 +432,20 @@ enum GameVersion: Int, CaseIterable, Comparable {
     /// - remark: Originally defined in Game/Enums/GCVersion as `GetCXDVersionID`
     func getGCGeneration() -> GCVersion {
         switch self {
-        case .S:
-            return GCVersion.S
-        case .R:
-            return GCVersion.R
-        case .E:
-            return GCVersion.E
-        case .FR:
-            return GCVersion.FR
-        case .LG:
-            return GCVersion.LG
-        case .CXD:
-            return GCVersion.CXD
+        case .sapphire:
+            return GCVersion.sapphire
+        case .ruby:
+            return GCVersion.ruby
+        case .emerald:
+            return GCVersion.emerald
+        case .fireRed:
+            return GCVersion.fireRed
+        case .leafGreen:
+            return GCVersion.leafGreen
+        case .colosseumXD:
+            return GCVersion.colosseumXD
         default:
-            return GCVersion.None
+            return GCVersion.none
         }
     }
 
@@ -472,7 +463,7 @@ enum GameVersion: Int, CaseIterable, Comparable {
         let max = limits.maxGameID
 
         if max == Legal.MaxGameID_7b {
-            return [.GO, .GP, .GE]
+            return [.go, .letsGoPikachu, .letsGoEevee]
         }
 
         var validVersions = GameVersion.allCases.filter { (limits.minGameID ... max).contains($0) }
@@ -481,7 +472,7 @@ enum GameVersion: Int, CaseIterable, Comparable {
         }
 
         if max == Legal.MaxGameID_7 && minGeneration == 7 {
-            validVersions = validVersions.filter { $0 != .GO }
+            validVersions = validVersions.filter { $0 != .go }
         }
 
         // HOME allows up-reach to gen 9
@@ -502,31 +493,31 @@ enum GameVersion: Int, CaseIterable, Comparable {
     /// - returns: The max valid `Species` for the game version.
     /// - remark: Originally from Game/GameUtil
     func getMaxSpeciesID() -> Int {
-        return if GameVersion.Gen1.contains(game: self) {
+        return if GameVersion.gen1.contains(game: self) {
             Legal.MaxSpeciesID_1.rawValue
-        } else if GameVersion.Gen2.contains(game: self) {
+        } else if GameVersion.gen2.contains(game: self) {
             Legal.MaxSpeciesID_2.rawValue
-        } else if GameVersion.Gen3.contains(game: self) {
+        } else if GameVersion.gen3.contains(game: self) {
             Legal.MaxSpeciesID_3.rawValue
-        } else if GameVersion.Gen4.contains(game: self) {
+        } else if GameVersion.gen4.contains(game: self) {
             Legal.MaxSpeciesID_4.rawValue
-        } else if GameVersion.Gen5.contains(game: self) {
+        } else if GameVersion.gen5.contains(game: self) {
             Legal.MaxSpeciesID_5.rawValue
-        } else if GameVersion.Gen6.contains(game: self) {
+        } else if GameVersion.gen6.contains(game: self) {
             Legal.MaxSpeciesID_6.rawValue
         } else if GameVersion.SM.contains(game: self) {
             Legal.MaxSpeciesID_7.rawValue
-        } else if GameVersion.Gen7.contains(game: self) {
+        } else if GameVersion.gen7.contains(game: self) {
             Legal.MaxSpeciesID_7_USUM.rawValue
-        } else if GameVersion.Gen7b.contains(game: self) {
+        } else if GameVersion.gen7b.contains(game: self) {
             Legal.MaxSpeciesID_7b.rawValue
-        } else if self == .PLA {
+        } else if self == .legendsArceus {
             Legal.MaxSpeciesID_8a.rawValue
         } else if GameVersion.BDSP.contains(game: self) {
             Legal.MaxSpeciesID_8b.rawValue
-        } else if GameVersion.Gen8.contains(game: self) {
+        } else if GameVersion.gen8.contains(game: self) {
             Legal.MaxSpeciesID_8.rawValue
-        } else if GameVersion.Gen9.contains(game: self) {
+        } else if GameVersion.gen9.contains(game: self) {
             Legal.MaxSpeciesID_9.rawValue
         } else {
             0
@@ -537,13 +528,13 @@ enum GameVersion: Int, CaseIterable, Comparable {
 /// Game version analogues used by Colosseum/XD instead of the main-series values.
 /// - remark: originally defined in Enums/GCVersion
 enum GCVersion: Int, CaseIterable, Comparable {
-    case None = 0,
-         FR = 1,
-         LG = 2,
-         S = 8,
-         R = 9,
-         E = 10,
-         CXD = 11
+    case none = 0,
+         fireRed = 1,
+         leafGreen = 2,
+         sapphire = 8,
+         ruby = 9,
+         emerald = 10,
+         colosseumXD = 11
 
     static func < (lhs: GCVersion, rhs: GCVersion) -> Bool {
         return lhs.rawValue < rhs.rawValue
@@ -554,20 +545,20 @@ enum GCVersion: Int, CaseIterable, Comparable {
     /// - remark: Originally from Game/GCVersion
     func getG3VersionID() -> GameVersion {
         switch self {
-        case .S:
-            return GameVersion.S
-        case .R:
-            return GameVersion.R
-        case .E:
-            return GameVersion.E
-        case .FR:
-            return GameVersion.FR
-        case .LG:
-            return GameVersion.LG
-        case .CXD:
-            return GameVersion.CXD
+        case .sapphire:
+            return GameVersion.sapphire
+        case .ruby:
+            return GameVersion.ruby
+        case .emerald:
+            return GameVersion.emerald
+        case .fireRed:
+            return GameVersion.fireRed
+        case .leafGreen:
+            return GameVersion.leafGreen
+        case .colosseumXD:
+            return GameVersion.colosseumXD
         default:
-            return GameVersion.InvalidGame
+            return .invalidGame
         }
     }
 }

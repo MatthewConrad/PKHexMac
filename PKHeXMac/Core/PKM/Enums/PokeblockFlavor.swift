@@ -8,17 +8,17 @@
 import Foundation
 
 enum PokeblockFlavor: Int {
-    case Spicy = 0,
-         Sour,
-         Sweet,
-         Dry,
-         Bitter
+    case spicy = 0,
+         sour,
+         sweet,
+         dry,
+         bitter
 
     private static let flavors = 5
 
-    /// Initializes a PokeblockFlavor from a raw int value, re-mapping out-of-bounds values to `.Spicy`
+    /// Initializes a PokeblockFlavor from a raw int value, re-mapping out-of-bounds values to ``spicy``
     init(fromInt: Int) {
-        self = PokeblockFlavor(rawValue: fromInt) ?? .Spicy
+        self = PokeblockFlavor(rawValue: fromInt) ?? .spicy
     }
 
     static func getLikedBlockFlavor(nature: Nature) -> PokeblockFlavor {

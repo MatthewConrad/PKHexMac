@@ -91,9 +91,9 @@ extension HyperTrainable {
     }
 
     static func getHyperTrainMinLevel(context: EntityContext) -> Int {
-        return if [.Gen7, .Gen7, .Gen8b].contains(context) {
+        return if [.gen7, .gen7, .gen8b].contains(context) {
             100
-        } else if context == .Gen9 {
+        } else if context == .gen9 {
             50
         } else {
             101

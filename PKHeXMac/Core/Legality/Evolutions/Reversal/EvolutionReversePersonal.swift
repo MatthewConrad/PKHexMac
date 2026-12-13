@@ -24,7 +24,7 @@ struct EvolutionReversePersonal: EvolutionReverse {
 
             for sFormVal in 0 ..< formCount {
                 let sourceSpecies = Species(intValue: sSpeciesVal)
-                let sourceForm = UInt8(sFormVal)
+                let sourceForm = Int(sFormVal)
                 let index = t.getFormIndex(species: sourceSpecies, form: sourceForm)
 
                 for evo in entries[index] {

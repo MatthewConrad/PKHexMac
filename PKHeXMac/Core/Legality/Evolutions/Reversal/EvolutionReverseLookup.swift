@@ -27,7 +27,7 @@ struct EvolutionReverseLookup: EvolutionLookup {
         node.add(newLink: link)
     }
 
-    public mutating func register(link: EvolutionLink, species: Species, form: UInt8) {
+    public mutating func register(link: EvolutionLink, species: Species, form: Int) {
         if form == 0 {
             register(link: link, index: species.rawValue)
         } else {
@@ -36,7 +36,7 @@ struct EvolutionReverseLookup: EvolutionLookup {
         }
     }
 
-    private mutating func getOrAppendIndex(species: Species, form: UInt8) -> Int {
+    private mutating func getOrAppendIndex(species: Species, form: Int) -> Int {
         let key = EvolutionReverseLookup.getKey(species: species, form: form)
 
         let index = keyLookup.index(forKey: key)
@@ -49,7 +49,7 @@ struct EvolutionReverseLookup: EvolutionLookup {
         return newIndex
     }
 
-    private func getIndex(species: Species, form: UInt8) -> Int {
+    private func getIndex(species: Species, form: Int) -> Int {
         if species > maxSpecies {
             return 0
         } else if form == 0 {
@@ -60,11 +60,11 @@ struct EvolutionReverseLookup: EvolutionLookup {
         return keyLookup[key] ?? 0
     }
 
-    private static func getKey(species: Species, form: UInt8) -> Int {
+    private static func getKey(species: Species, form: Int) -> Int {
         species.rawValue | Int(form) << 11
     }
 
-    subscript(species: Species, form: UInt8) -> EvolutionNode {
+    subscript(species: Species, form: Int) -> EvolutionNode {
         nodes[getIndex(species: species, form: form)]
     }
 }

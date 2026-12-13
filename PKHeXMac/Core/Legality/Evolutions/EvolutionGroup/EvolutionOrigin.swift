@@ -8,7 +8,7 @@
 import Foundation
 
 struct OriginOptions: OptionSet {
-    let rawValue: UInt8
+    let rawValue: Int
 
     static let none = OriginOptions([])
     static let skipChecks = OriginOptions(rawValue: 1 << 0)
@@ -27,12 +27,12 @@ struct OriginOptions: OptionSet {
 struct EvolutionOrigin {
     let species: Species
     let version: GameVersion
-    let generation: UInt8
-    let levelMin: UInt8
-    let levelMax: UInt8
+    let generation: Int
+    let levelMin: Int
+    let levelMax: Int
     let options: OriginOptions
 
-    init(species: Species, version: GameVersion, generation: UInt8, levelMin: UInt8, levelMax: UInt8, options: OriginOptions = .none) {
+    init(species: Species, version: GameVersion, generation: Int, levelMin: Int, levelMax: Int, options: OriginOptions = .none) {
         self.species = species
         self.version = version
         self.generation = generation
@@ -47,7 +47,7 @@ struct EvolutionOrigin {
     }
 
     /// Internally used to enforce Gen1 origin encs NOT jumpting to Gen2 to continue devolving
-    func isDiscardRequired(format: UInt8) -> Bool {
+    func isDiscardRequired(format: Int) -> Bool {
         format <= 2 && self.options.contains(.forceDiscard)
     }
 }

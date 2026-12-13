@@ -15,7 +15,7 @@ protocol GenderDetail {
 }
 
 extension GenderDetail {
-    func fixedGender() -> UInt8 {
+    func fixedGender() -> Int {
         return if self.genderless {
             2
         } else if self.onlyFemale {
@@ -28,13 +28,13 @@ extension GenderDetail {
     }
 
     /// Gets a random valid gender
-    func getRandomGender() -> UInt8 {
+    func getRandomGender() -> Int {
         let fixed = self.fixedGender()
 
         return if fixed < 255 {
             fixed
         } else {
-            UInt8.random(in: 0 ... 1)
+            Int.random(in: 0 ... 1)
         }
     }
 }

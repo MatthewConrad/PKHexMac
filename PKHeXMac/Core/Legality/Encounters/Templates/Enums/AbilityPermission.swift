@@ -7,8 +7,8 @@
 
 import Foundation
 
-/// PKM.Ability legality permissions.
-enum AbilityPermission: Int8 {
+/// ``PKMProtocol/ability`` legality permissions.
+enum AbilityPermission: Int {
     case any12H = -1,
          any12 = 0,
          onlyFirst = 1,
@@ -16,7 +16,7 @@ enum AbilityPermission: Int8 {
          onlyHidden = 4
 
     /// Returns the value for the given index.
-    func getSingleValue() -> UInt8 {
+    func getSingleValue() -> Int {
         switch self {
         case .onlyFirst:
             return 0
@@ -54,8 +54,17 @@ enum AbilityPermission: Int8 {
     }
 }
 
-enum HiddenAbilityPermission: UInt8 {
-    case never,
-         always,
-         possibel
+/// Represents the legality of hidden abilities in encounters.
+/// - remark: Only used for Encounter Slots to help indicate if the type of slot can possible originate with a hidden ability.
+enum HiddenAbilityPermission: Int {
+    case
+        /// Never originates with a hidden ability
+        /// - remark: Default, since coercing a hidden ability to appear requires special encounter conditions.
+        never,
+        /// Always appears with a hidden ability.
+        /// - remark: See LINKME: EncounterSlot5/isHiddenGrotto
+        always,
+        /// Random, but not 100% guaranteed
+        /// - remark: See LINKME: EncounterSlot6XY/isFriendSafari, EncounterSlot6XY/isHorde, EncounterSlot6AO/canDexNav, EncounterSlot6AO/isHorde, EncounterSlot7/isSOS
+        possible
 }

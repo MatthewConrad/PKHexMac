@@ -9,7 +9,7 @@ import Foundation
 
 struct MemoryContext8: MemoryContext {
     var context: EntityContext {
-        .Gen8
+        .gen8
     }
     
     private static let maxMemoryIDSWSH = 89
@@ -23,11 +23,11 @@ struct MemoryContext8: MemoryContext {
         let capturableSH = MemoryContext6.getCanBeCaptured(species: species, flags: MemoryContext8Data.captureFlagsSH)
         
         switch version {
-        case .AnyGame:
+        case .anyGame:
             return capturableSW || capturableSH
-        case .SW:
+        case .sword:
             return capturableSW
-        case .SH:
+        case .shield:
             return capturableSH
         default:
             return false
@@ -56,9 +56,9 @@ struct MemoryContext8: MemoryContext {
     func canBuyItem(item: Int, version: GameVersion) -> Bool {
         switch item {
         case 1085:
-            return [.AnyGame, .SW].contains(version)
+            return [.anyGame, .sword].contains(version)
         case 1086:
-            return [.AnyGame, .SH].contains(version)
+            return [.anyGame, .shield].contains(version)
         default:
             return ItemStorage8SWSH.isTechRecord(itemID: UInt16(item)) || MemoryContext8Data.purchaseItemsNoTR.contains(UInt16(item))
         }
@@ -94,7 +94,7 @@ struct MemoryContext8: MemoryContext {
     
     func canObtainMemoryOT(version: GameVersion, memory: UInt8) -> Bool {
         switch version {
-        case .SW, .SH:
+        case .sword, .shield:
             return canObtainMemorySWSH(memory: memory)
         default:
             return memory == 0

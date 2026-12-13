@@ -8,11 +8,11 @@
 import Foundation
 
 /// Gender a PKM can have
-enum Gender: UInt8, CaseIterable {
-    case Male = 0,
-         Female = 1,
-         Genderless = 2
+enum Gender: Int, CaseIterable {
+    case male = 0,
+         female = 1,
+         genderless = 2
 
     /// Random is provided to the function for Encounter template values.
-    static let Random: Gender = .Genderless
+    static let random: Gender = .genderless
 }

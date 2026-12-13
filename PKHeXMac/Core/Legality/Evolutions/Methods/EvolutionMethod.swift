@@ -10,14 +10,14 @@ import Foundation
 /// Criteria for evolving to this branch in the `EvolutionTree`
 struct EvolutionMethod: SpeciesForm, CustomStringConvertible {
     var species: Species
-    var form: UInt8
+    var form: Int
     var argument: UInt16
     var method: EvolutionType
-    var level: UInt8
-    var levelUp: UInt8
+    var level: Int
+    var levelUp: Int
 
     /// Is `anyForm` if evolved form isn't modified
-    private let anyForm: UInt8 = .max
+    private let anyForm: Int = .max
     private var requiresLevelUp: Bool { levelUp != 0 }
 
     var description: String {
@@ -33,7 +33,7 @@ struct EvolutionMethod: SpeciesForm, CustomStringConvertible {
         levelUp = 0
     }
 
-    init(species: Species, form: UInt8, argument: UInt16, method: EvolutionType, level: UInt8, levelUp: UInt8) {
+    init(species: Species, form: Int, argument: UInt16, method: EvolutionType, level: Int, levelUp: Int) {
         self.species = species
         self.form = form
         self.argument = argument
@@ -45,7 +45,7 @@ struct EvolutionMethod: SpeciesForm, CustomStringConvertible {
     /// Returns the form that the Pokemon will have after evolution.
     /// - parameters:
     ///     - sourceForm: un-evolved Form ID
-    func getDestinationForm(sourceForm: UInt8) -> UInt8 {
+    func getDestinationForm(sourceForm: Int) -> Int {
         return if form == anyForm {
             sourceForm
         } else {
@@ -110,7 +110,7 @@ struct EvolutionMethod: SpeciesForm, CustomStringConvertible {
     }
 
     /// Checks the `EvolutionMethod` for validity by comparing against `PKM` data
-    func check(pk: PKMProtocol, lvl: UInt8, levelMin: UInt8, skipChecks: Bool, tweak: EvolutionRuleTweak) -> EvolutionCheckResult {
+    func check(pk: PKMProtocol, lvl: Int, levelMin: Int, skipChecks: Bool, tweak: EvolutionRuleTweak) -> EvolutionCheckResult {
         guard method.isLevelUpRequired() else {
             return validNotLevelUp(pk: pk, skipChecks: skipChecks)
         }

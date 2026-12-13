@@ -15,29 +15,29 @@ enum MoveInfo {
 
     static func getPPTable(context: EntityContext) -> [UInt8] {
         switch context {
-        case .Gen1:
+        case .gen1:
             return MoveInfo1.movePP
-        case .Gen2:
+        case .gen2:
             return MoveInfo2.movePP
-        case .Gen3:
+        case .gen3:
             return MoveInfo3.movePP
-        case .Gen4:
+        case .gen4:
             return MoveInfo4.movePP
-        case .Gen5:
+        case .gen5:
             return MoveInfo5.movePP
-        case .Gen6:
+        case .gen6:
             return MoveInfo6.movePP
-        case .Gen7:
+        case .gen7:
             return MoveInfo7.movePP
-        case .Gen8:
+        case .gen8:
             return MoveInfo8.movePP
-        case .Gen9:
+        case .gen9:
             return MoveInfo9.movePP
-        case .Gen7b:
+        case .gen7b:
             return MoveInfo7b.movePP
-        case .Gen8a:
+        case .gen8a:
             return MoveInfo8a.movePP
-        case .Gen8b:
+        case .gen8b:
             return MoveInfo8.movePP
         default:
             return []
@@ -46,13 +46,13 @@ enum MoveInfo {
 
     static func getDummiedMovesHashSet(context: EntityContext) -> [UInt8] {
         switch context {
-        case .Gen8:
+        case .gen8:
             return MoveInfo8.dummiedMoves
-        case .Gen8a:
+        case .gen8a:
             return MoveInfo8a.dummiedMoves
-        case .Gen8b:
+        case .gen8b:
             return MoveInfo8b.dummiedMoves
-        case .Gen9:
+        case .gen9:
             return MoveInfo9.dummiedMoves
         default:
             return []
@@ -61,29 +61,29 @@ enum MoveInfo {
 
     static func getMaxMove(context: EntityContext) -> Move {
         switch context {
-        case .Gen1:
+        case .gen1:
             return Legal.MaxMoveID_1
-        case .Gen2:
+        case .gen2:
             return Legal.MaxMoveID_2
-        case .Gen3:
+        case .gen3:
             return Legal.MaxMoveID_3
-        case .Gen4:
+        case .gen4:
             return Legal.MaxMoveID_4
-        case .Gen5:
+        case .gen5:
             return Legal.MaxMoveID_5
-        case .Gen6:
+        case .gen6:
             return Legal.MaxMoveID_6_AO
-        case .Gen7:
+        case .gen7:
             return Legal.MaxMoveID_7_USUM
-        case .Gen7b:
+        case .gen7b:
             return Legal.MaxMoveID_7b
-        case .Gen8:
+        case .gen8:
             return Legal.MaxMoveID_8
-        case .Gen8a:
+        case .gen8a:
             return Legal.MaxMoveID_8a
-        case .Gen8b:
+        case .gen8b:
             return Legal.MaxMoveID_8b
-        case .Gen9:
+        case .gen9:
             return Legal.MaxMoveID_9
         default:
             return .None
@@ -119,9 +119,9 @@ enum MoveInfo {
     }
 
     static func getType(context: EntityContext, move: Move) -> UInt8 {
-        return if context == .Gen1 {
+        return if context == .gen1 {
             getType(move: move, types: MoveInfo1.moveType)
-        } else if (EntityContext.Gen2 ... EntityContext.Gen5).contains(context) {
+        } else if (EntityContext.gen2 ... EntityContext.gen5).contains(context) {
             getType(move: move, types: MoveInfo5.moveType)
         } else {
             getType(move: move, types: MoveInfo9.moveType)
@@ -210,11 +210,11 @@ enum MoveInfo {
         }
 
         switch context {
-        case .Gen6:
+        case .gen6:
             return ![.ThousandArrows, .ThousandWaves].contains(move)
-        case .Gen8b:
+        case .gen8b:
             return !isDummiedMove(bitflags: MoveInfo8b.dummiedMoves, move: move)
-        case .Gen9:
+        case .gen9:
             return !(isDummiedMove(bitflags: MoveInfo9.dummiedMoves, move: move) || disallowSketch9.contains(move))
         default:
             return true

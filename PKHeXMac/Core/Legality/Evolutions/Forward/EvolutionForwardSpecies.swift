@@ -12,14 +12,14 @@ struct EvolutionForwardSpecies: EvolutionForward {
     var entries: [[EvolutionMethod]]
 
     /// Short cut to initialize an `EvoCriteria` with specific logic for min & required levels.
-    private static func create(species: Species, form: UInt8, method: EvolutionMethod, currentMaxLevel: UInt8, min: UInt8) -> EvoCriteria {
+    private static func create(species: Species, form: Int, method: EvolutionMethod, currentMaxLevel: Int, min: Int) -> EvoCriteria {
         let levelMin = max(min + method.levelUp, method.level)
         let levelUpRequired = method.levelUp
 
         return EvoCriteria(species: species, form: form, levelMin: levelMin, levelMax: currentMaxLevel, levelUpRequired: levelUpRequired, method: method.method)
     }
 
-    func getForward(species: Species, form: UInt8) -> ArraySlice<EvolutionMethod> {
+    func getForward(species: Species, form: Int) -> ArraySlice<EvolutionMethod> {
         if species.rawValue >= entries.count {
             return []
         } else {
@@ -28,12 +28,12 @@ struct EvolutionForwardSpecies: EvolutionForward {
         }
     }
 
-    func getEvolutions(species: Species, form: UInt8) -> AnyIterator<SpeciesForm> {
+    func getEvolutions(species: Species, form: Int) -> AnyIterator<SpeciesForm> {
         let methods = getForward(species: species, form: form)
         return getEvolutions(evos: methods, form: form)
     }
 
-    func tryEvolve<T>(_ head: T, next: SpeciesForm, pk: PKMProtocol, currentMaxLevel: UInt8, levelMin: UInt8, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria) where T: SpeciesForm {
+    func tryEvolve<T>(_ head: T, next: SpeciesForm, pk: PKMProtocol, currentMaxLevel: Int, levelMin: Int, skipChecks: Bool, tweak: EvolutionRuleTweak) -> (success: Bool, result: EvoCriteria) where T: SpeciesForm {
         let evoMethods = getForward(species: head.species, form: head.form)
         for method in evoMethods {
             if method.species != next.species {

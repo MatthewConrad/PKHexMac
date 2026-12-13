@@ -10,8 +10,8 @@ import Foundation
 /// Exposes information about how moves are learned via breeding.
 protocol EggSourceable {
     /// Checks if the move can be learned via breeding.
-    func getIsEggMove(species: Species, form: UInt8, move: Move) -> Bool
+    func getIsEggMove(species: Species, form: Int, move: Move) -> Bool
 
     /// Gets the list of moves that can be herited as an egg through breeding.
-    func getEggMoves(species: Species, form: UInt8) -> [Move]
+    func getEggMoves(species: Species, form: Int) -> [Move]
 }

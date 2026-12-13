@@ -18,14 +18,14 @@ protocol PersonalTable {
     subscript(index: Int) -> T { get }
     
     /// Alternate way of fetching getFormEntry
-    subscript(species: Species, form: UInt8) -> T { get }
+    subscript(species: Species, form: Int) -> T { get }
     
     /// Gets the PersonalInfo entry index for a given species and form
-    func getFormIndex(species: Species, form: UInt8) -> Int
+    func getFormIndex(species: Species, form: Int) -> Int
     
     /// Gets the PersonalInfo entry for a given species and form
-    func getFormEntry(species: Species, form: UInt8) -> T
+    func getFormEntry(species: Species, form: Int) -> T
     
     func isSpeciesInGame(species: Species) -> Bool
-    func isPresentInGame(species: Species, form: UInt8) -> Bool
+    func isPresentInGame(species: Species, form: Int) -> Bool
 }

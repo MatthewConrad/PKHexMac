@@ -49,7 +49,7 @@ extension FormArgument {
         case .Yamask where form == 1, .Runerigus where form == 0:
             return 9999
         case .Alcremie:
-            return AlcremieDecoration.Ribbon.rawValue
+            return AlcremieDecoration.ribbon.rawValue
         case .Qwilfish where form == 1 && gen >= 8, .Overqwil:
             return 9999
         case .Stantler where gen >= 8, .Wyrdeer where gen >= 8:

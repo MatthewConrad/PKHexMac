@@ -21,7 +21,7 @@ extension Version {
     }
 
     func getCompatibleVersion(prefer: GameVersion) -> GameVersion {
-        return if self.canBeReceivedBy(game: prefer) || self.version == .AnyGame {
+        return if self.canBeReceivedBy(game: prefer) || self.version == .anyGame {
             prefer
         } else {
             self.getSingleVersion()

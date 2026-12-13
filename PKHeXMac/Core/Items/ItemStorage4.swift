@@ -11,7 +11,7 @@ struct ItemStorage4: ItemStorage {
     private let version: GameVersion
 
     static let instanceDP = ItemStorage4(version: GameVersion.DP)
-    static let instancePt = ItemStorage4(version: GameVersion.Pt)
+    static let instancePt = ItemStorage4(version: GameVersion.platinum)
     static let instanceHGGS = ItemStorage4(version: GameVersion.HGSS)
 
     /* Items */
@@ -138,7 +138,7 @@ struct ItemStorage4: ItemStorage {
         case .KeyItems:
             return if version == GameVersion.HGSS {
                 ItemStorage4.pouchKeyHGSS
-            } else if version == GameVersion.Pt {
+            } else if version == GameVersion.platinum {
                 ItemStorage4.pouchKeyPt
             } else {
                 ItemStorage4.pouchKey

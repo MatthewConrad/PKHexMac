@@ -12,7 +12,7 @@ import Foundation
 class EvolutionLink: SpeciesForm {
     var method: EvolutionMethod
     var species: Species
-    var form: UInt8
+    var form: Int
 
     var isEmpty: Bool {
         species == .None
@@ -24,7 +24,7 @@ class EvolutionLink: SpeciesForm {
         form = 0
     }
 
-    init(method: EvolutionMethod, species: Species, form: UInt8) {
+    init(method: EvolutionMethod, species: Species, form: Int) {
         self.method = method
         self.species = species
         self.form = form

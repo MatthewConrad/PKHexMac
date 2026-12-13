@@ -9,62 +9,62 @@ import Foundation
 
 /// Ball IDs for the corresponding English ball name.
 enum Ball: Int, CaseIterable, Comparable {
-    case None = 0,
+    case none = 0,
 
-         Master = 1,
-         Ultra = 2,
-         Great = 3,
-         Poke = 4,
+         master = 1,
+         ultra = 2,
+         great = 3,
+         poke = 4,
 
-         Safari = 5,
+         safari = 5,
 
-         Net = 6,
-         Dive = 7,
-         Nest = 8,
-         Repeat = 9,
-         Timer = 10,
-         Luxury = 11,
-         Premier = 12,
-         Dusk = 13,
-         Heal = 14,
-         Quick = 15,
+         net = 6,
+         dive = 7,
+         nest = 8,
+         `repeat` = 9,
+         timer = 10,
+         luxury = 11,
+         premier = 12,
+         dusk = 13,
+         heal = 14,
+         quick = 15,
 
-         Cherish = 16,
+         cherish = 16,
 
-         Fast = 17,
-         Level = 18,
-         Lure = 19,
-         Heavy = 20,
-         Love = 21,
-         Friend = 22,
-         Moon = 23,
+         fast = 17,
+         level = 18,
+         lure = 19,
+         heavy = 20,
+         love = 21,
+         friend = 22,
+         moon = 23,
 
-         Sport = 24,
-         Dream = 25,
-         Beast = 26,
+         sport = 24,
+         dream = 25,
+         beast = 26,
 
          // Legends: Arceus
-         Strange = 27,
-         LAPoke = 28,
-         LAGreat = 29,
-         LAUltra = 30,
-         LAFeather = 31,
-         LAWing = 32,
-         LAJet = 33,
-         LAHeavy = 34,
-         LALeaden = 35,
-         LAGigaton = 36,
-         LAOrigin = 37
+         strange = 27,
+         plaPoke = 28,
+         plaGreat = 29,
+         plaUltra = 30,
+         plaFeather = 31,
+         plaWing = 32,
+         plaJet = 33,
+         plaHeavy = 34,
+         plaLeaden = 35,
+         plaGigaton = 36,
+         plaOrigin = 37
 
     static func < (lhs: Ball, rhs: Ball) -> Bool {
         return lhs.rawValue < rhs.rawValue
     }
 
     func isApricornBall() -> Bool {
-        return self >= .Fast && self <= .Moon
+        return self >= .fast && self <= .moon
     }
 
     func isLegendBall() -> Bool {
-        return self >= .LAPoke && self <= .LAOrigin
+        return self >= .plaPoke && self <= .plaOrigin
     }
 }

@@ -9,10 +9,10 @@ import Foundation
 
 struct EncounterEgg: Encounterable {
     let species: Species
-    let form: UInt8
-    let level: UInt8
+    let form: Int
+    let level: Int
 
-    let generation: UInt8
+    let generation: Int
     let context: EntityContext
     let version: GameVersion
 
@@ -21,8 +21,8 @@ struct EncounterEgg: Encounterable {
 
     var isEgg: Bool { true }
 
-    var levelMin: UInt8 { self.level }
-    var levelMax: UInt8 { self.level }
+    var levelMin: Int { self.level }
+    var levelMax: Int { self.level }
 
     var isShiny: Bool { false }
     var shiny: Shiny { .random }
@@ -34,16 +34,16 @@ struct EncounterEgg: Encounterable {
 
     var ability: AbilityPermission { .any12H }
 
-    var fixedBall: Ball { self.generation <= 5 ? .Poke : .None }
+    var fixedBall: Ball { self.generation <= 5 ? .poke : .none }
 
     var canHaveVoltTackle: Bool {
-        self.species == .Pichu && (self.generation > 3 || self.version == .E)
+        self.species == .Pichu && (self.generation > 3 || self.version == .emerald)
     }
 
     private func setForm(pk: inout PKMProtocol, sav: TrainerInfo) {
         switch self.species {
         case .Minior:
-            pk.form = UInt8.random(in: 7 ..< 14)
+            pk.form = Int.random(in: 7 ..< 14)
             return
         case .Scatterbug, .Spewpa, .Vivillon:
             if sav.generation == 6 || sav.generation == 7 {

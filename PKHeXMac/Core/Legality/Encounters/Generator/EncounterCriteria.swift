@@ -13,11 +13,11 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     
     private static let randomIV: Int = -1
     
-    /// End result's gender. Leave as null to not restrict.
-    var gender: UInt8?
+    /// End result's gender. Leave as nil to not restrict.
+    var gender: Int?
     
-    /// End result's nature; leave as `.Random` to not restrict.
-    var nature: Nature = .Random
+    /// End result's nature; leave as ``Nature/random`` to not restrict.
+    var nature: Nature = .random
     
     /// End result's permitted ability numbers. Leave as `.any12H` to not restrict.
     var ability: AbilityPermission = .any12H
@@ -35,7 +35,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     /// If Encounter yields variable level ranges (eg, RNG corrrelation), force the minimum level instead of yielding first match.
     var forceMinLevelRange: Bool = false
     
-    var teraType: MoveType = .AnyMoveType
+    var teraType: MoveType = .anyMoveType
     
     // unused
     var hpType: Int = -1
@@ -54,7 +54,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
         [ivHP, ivATK, ivDEF, ivSPA, ivSPD, ivSPE]
     }
     
-    private func ivCanMatch(requestedIV: Int, encounterIV: Int, generation: UInt8) -> Bool {
+    private func ivCanMatch(requestedIV: Int, encounterIV: Int, generation: Int) -> Bool {
         return if requestedIV >= 30 && generation >= 6 {
             // Hyper training possible
             true
@@ -79,7 +79,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     }
     
     /// Checks if the IVs are compatible with the encounter's defined IV restrictions
-    func isIVsCompatibleSpeedLast(encounterIVs: [Int], generation: UInt8) -> Bool {
+    func isIVsCompatibleSpeedLast(encounterIVs: [Int], generation: Int) -> Bool {
         let ownIVs = getIVsSpeedLast()
         
         for (index, iv) in encounterIVs.enumerated() {
@@ -217,7 +217,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     
     /** Gender functions */
     
-    private static func getGenderPermissions(requested: UInt8?, detail: GenderDetail) -> UInt8? {
+    private static func getGenderPermissions(requested: Int?, detail: GenderDetail) -> Int? {
         guard requested! <= 1 else {
             return nil
         }
@@ -231,7 +231,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     }
     
     /// Indicates if requested gender matches criteria.
-    func isGenderSatisfied(requested: UInt8) -> Bool {
+    func isGenderSatisfied(requested: Int) -> Bool {
         guard gender != nil else {
             return false
         }
@@ -240,7 +240,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     }
     
     /// Gets the gender to generate, random if unspecified.
-    func getGender(detail: GenderDetail) -> UInt8 {
+    func getGender(detail: GenderDetail) -> Int {
         guard detail.dualGender else {
             return detail.fixedGender()
         }
@@ -256,8 +256,8 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
         return genderNonNil
     }
     
-    func getGender(requested: Gender, detail: GenderDetail) -> UInt8 {
-        return if requested == .Random {
+    func getGender(requested: Gender, detail: GenderDetail) -> Int {
+        return if requested == .random {
             getGender(detail: detail)
         } else {
             requested.rawValue
@@ -265,7 +265,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     }
     
     /// Gets the gender to generate, random if unspecified by the template or criteria.
-    func getGender(requested: UInt8, detail: GenderDetail) -> UInt8 {
+    func getGender(requested: Int, detail: GenderDetail) -> Int {
         return if requested < 3 {
             requested
         } else {
@@ -302,7 +302,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     
     /// Gets the nature to generate, random if unspecified.
     func getNature() -> Nature {
-        return if nature != .Random {
+        return if nature != .random {
             nature
         } else {
             Nature(fromInt: Int.random(in: 0 ..< 25))
@@ -311,7 +311,7 @@ struct EncounterCriteria: FixedNature, FixedAbilityNumber, ShinyPotential {
     
     /// Gets the nature to generate, random if unspecified by the template or criteria.
     func getNature(enclosed: Nature) -> Nature {
-        return if enclosed < .Random {
+        return if enclosed < .random {
             enclosed
         } else {
             getNature()

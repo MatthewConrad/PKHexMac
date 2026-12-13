@@ -17,7 +17,7 @@ extension BattleVersion {
     /// Gets the minimum Generation that the Pokemon was last reset in.
     func getMinGeneration() -> Int {
         let generation = battleVersion.getGeneration()
-        return if battleVersion == .AnyGame {
+        return if battleVersion == .anyGame {
             1
         } else if !battleVersion.isValidSavedVersion() {
             -1

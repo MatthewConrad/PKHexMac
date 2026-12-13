@@ -8,7 +8,7 @@
 import Foundation
 
 protocol DynamaxLevelReadable {
-    var dynamaxLevel: UInt8 { get }
+    var dynamaxLevel: Int { get }
 }
 
 extension DynamaxLevelReadable {
@@ -25,7 +25,7 @@ extension DynamaxLevelReadable {
         ![.Zacian, .Zamazenta, .Eternatus].contains(species)
     }
 
-    func getSuggestedDynamaxLevel(pk: PKMProtocol, requested: UInt8 = 10) -> UInt8 {
+    func getSuggestedDynamaxLevel(pk: PKMProtocol, requested: Int = 10) -> Int {
         self.canHaveDynamaxLevel(pk: pk) ? requested : 0
     }
 }

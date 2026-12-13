@@ -8,16 +8,40 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
+    enum AppArea: String, CaseIterable, Identifiable {
+        case trainer = "Trainer Info"
+        case party = "Party"
+        case boxes = "Boxes"
+        case items = "Items"
         
-        let badwords = TextUtil.getTextFileTest() ?? ""
-
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text(badwords)
-        }
-        .padding()
+        var id: AppArea { self }
     }
+    
+    @State private var selectedItem: AppArea? = AppArea.party
+    
+    var body: some View {
+        let saveFile = ResourceUtil.getFileTest()
+        
+        NavigationSplitView {
+            List(selection: $selectedItem) {
+                ForEach(AppArea.allCases) { area in
+                    NavigationLink {
+                        VStack {
+                            Text(area.rawValue)
+                            Text("\(saveFile?.span.count ?? 0)")
+                        }
+                    } label: {
+                        Text(area.rawValue)
+                    }.tag(area.rawValue)
+                }
+            }
+            
+        } detail: {
+            Text("Pick something")
+        }
+    }
+}
+
+#Preview {
+    ContentView()
 }

@@ -14,14 +14,14 @@ struct Breeding {
     func canGameGenerateEggs(game: GameVersion) -> Bool {
         return [
             .GS,
-            .R, .S, .E, .FR, .LG,
-            .D, .P, .Pt, .HG, .SS,
-            .B, .W, .B2, .W2,
-            .X, .Y, .OR, .AS,
-            .SN, .MN, .US, .UM,
-            .GD, .SI, .C,
-            .SW, .SH, .BD, .SP,
-            .SL, .SV
+            .ruby, .sapphire, .emerald, .fireRed, .leafGreen,
+            .diamond, .pearl, .platinum, .heartGold, .soulSilver,
+            .black, .white, .black2, .white2,
+            .x, .y, .omegaRuby, .alphaSapphire,
+            .sun, .moon, .ultraSun, .ultraMoon,
+            .gold, .silver, .crystal,
+            .sword, .shield, .brilliantDiamond, .shiningPearl,
+            .scarlet, .violet
         ].contains(game)
     }
 

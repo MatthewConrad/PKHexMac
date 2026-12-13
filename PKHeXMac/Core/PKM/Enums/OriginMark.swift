@@ -7,30 +7,32 @@
 
 import Foundation
 
+/// Displayed origin mark, indicating the group of games a ``PKMProtocol`` originated from.
 enum OriginMark {
-    case None, Gen6Pentagon, Gen7Clover, Gen8Galar, Gen8Trio, Gen8Arc, Gen9Paldea, GameBoy, GO, LetsGo
+    case none, gen6Pentagon, gen7Clover, gen8Galar, gen8Trio, gen8Arc, gen9Paldea, gameBoy, gameBoyAdvance, go, letsGo
 
     static func getOriginMark(pk: PKMProtocol) -> OriginMark {
         return if pk.VC {
-            .GameBoy
+            .gameBoy
         } else if pk.GO {
-            .GO
+            .go
         } else if pk.LGPE {
-            .LetsGo
+            .letsGo
         } else if pk.Gen6 {
-            .Gen6Pentagon
+            .gen6Pentagon
         } else if pk.Gen7 {
-            .Gen7Clover
+            .gen7Clover
         } else if pk.SWSH {
-            .Gen8Galar
+            .gen8Galar
         } else if pk.BDSP {
-            .Gen8Trio
+            .gen8Trio
         } else if pk.LA {
-            .Gen8Arc
+            .gen8Arc
         } else if pk.SV {
-            .Gen9Paldea
+            .gen9Paldea
         } else {
-            .None
+            .none
         }
     }
 }
+

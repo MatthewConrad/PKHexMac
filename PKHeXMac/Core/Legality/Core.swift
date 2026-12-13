@@ -25,8 +25,8 @@ enum Legal {
     static let MaxItemID_3_COLO = 547
     static let MaxItemID_3_XD = 593
     static let MaxAbilityID_3 = Ability.AirLock
-    static let MaxBallID_3 = Ball.Premier
-    static let MaxGameID_3 = GameVersion.CXD
+    static let MaxBallID_3 = Ball.premier
+    static let MaxGameID_3 = GameVersion.colosseumXD
 
     static let MaxSpeciesID_4 = Species.Arceus
     static let MaxMoveID_4 = Move.ShadowForce
@@ -34,16 +34,16 @@ enum Legal {
     static let MaxItemID_4_Pt = 467
     static let MaxItemID_4_HGSS = 536
     static let MaxAbilityID_4 = Ability.BadDreams
-    static let MaxBallID_4 = Ball.Sport
-    static let MaxGameID_4 = GameVersion.CXD
+    static let MaxBallID_4 = Ball.sport
+    static let MaxGameID_4 = GameVersion.colosseumXD
 
     static let MaxSpeciesID_5 = Species.Genesect
     static let MaxMoveID_5 = Move.FusionBolt
     static let MaxItemID_5_BW = 632
     static let MaxItemID_5_B2W2 = 638
     static let MaxAbilityID_5 = Ability.Teravolt
-    static let MaxBallID_5 = Ball.Dream
-    static let MaxGameID_5 = GameVersion.B2
+    static let MaxBallID_5 = Ball.dream
+    static let MaxGameID_5 = GameVersion.black2
 
     static let MaxSpeciesID_6 = Species.Volcanion
     static let MaxMoveID_6_XY = Move.LightOfRuin
@@ -52,15 +52,15 @@ enum Legal {
     static let MaxItemID_6_AO = 775
     static let MaxAbilityID_6_XY = Ability.AuraBreak
     static let MaxAbilityID_6_AO = Ability.DeltaStream
-    static let MaxBallID_6 = Ball.Dream
-    static let MaxGameID_6 = GameVersion.OR
+    static let MaxBallID_6 = Ball.dream
+    static let MaxGameID_6 = GameVersion.omegaRuby
 
     static let MaxSpeciesID_7 = Species.Marshadow
     static let MaxMoveID_7 = Move.TenMVoltThunderbolt
     static let MaxItemID_7 = 920
     static let MaxAbilityID_7 = Ability.PrismArmor
-    static let MaxBallID_7 = Ball.Beast
-    static let MaxGameID_7 = GameVersion.C
+    static let MaxBallID_7 = Ball.beast
+    static let MaxGameID_7 = GameVersion.crystal
 
     static let MaxSpeciesID_7_USUM = Species.Zeraora
     static let MaxMoveID_7_USUM = Move.ClangorousSoulblaze
@@ -70,8 +70,8 @@ enum Legal {
     static let MaxSpeciesID_7b = Species.Melmetal
     static let MaxMoveID_7b = Move.DoubleIronBash
     static let MaxItemID_7b = 1057 // Magmar Candy
-    static let MaxBallID_7b = Ball.Beast
-    static let MaxGameID_7b = GameVersion.GE
+    static let MaxBallID_7b = Ball.beast
+    static let MaxGameID_7b = GameVersion.letsGoEevee
     static let MaxAbilityID_7b = Ability.Neuroforce
 
     // Orion (No DLC)
@@ -100,13 +100,13 @@ enum Legal {
 
     static let MaxAbilityID_8: Ability = MaxAbilityID_8_R2
 
-    static let MaxBallID_8 = Ball.Beast // 26 Beast
-    static let MaxGameID_8 = GameVersion.SH // Shield
+    static let MaxBallID_8 = Ball.beast // 26 Beast
+    static let MaxGameID_8 = GameVersion.shield // Shield
 
     static let MaxSpeciesID_8a = Species.Enamorus
     static let MaxMoveID_8a = Move.TakeHeart
     static let MaxItemID_8a = 1828 // Legend Plate
-    static let MaxBallID_8a = Ball.LAOrigin
+    static let MaxBallID_8a = Ball.plaOrigin
     // static let  MaxGameID_8a = GameVersion.SP
     static let MaxAbilityID_8a: Ability = MaxAbilityID_8_R2
 
@@ -114,7 +114,7 @@ enum Legal {
     static let MaxMoveID_8b: Move = MaxMoveID_8_R2
 
     static let MaxItemID_8b = 1822 // DS Sounds
-    static let MaxBallID_8b = Ball.LAOrigin
+    static let MaxBallID_8b = Ball.plaOrigin
     // static let  MaxGameID_8b = GameVersion.SP
     static let MaxAbilityID_8b: Ability = MaxAbilityID_8_R2
 
@@ -133,8 +133,8 @@ enum Legal {
     static let MaxItemID_9_T2 = 2557 // Briar’s Book
     static let MaxAbilityID_9_T2 = Ability.PoisonPuppeteer
 
-    static let MaxBallID_9 = Ball.LAOrigin
-    static let MaxGameID_9 = GameVersion.VL
+    static let MaxBallID_9 = Ball.plaOrigin
+    static let MaxGameID_9 = GameVersion.violet
 
     static let MaxSpeciesID_9 = Species.Pecharunt
     static let MaxMoveID_9: Move = MaxMoveID_9_T2
@@ -166,13 +166,13 @@ enum Legal {
     static func getMaxLanguageID(generation: Int) -> LanguageID {
         switch generation {
         case 1, 3:
-            return LanguageID.Spanish
+            return LanguageID.spanish
         case 2, 4, 5, 6:
-            return LanguageID.Korean
+            return LanguageID.korean
         case 7, 8, 9:
-            return LanguageID.ChineseT
+            return LanguageID.chineseT
         default:
-            return LanguageID.Hacked
+            return LanguageID.hacked
         }
     }
 
@@ -194,9 +194,9 @@ enum Legal {
     /// - returns: the maximum length of a Trainer Name
     static func getMaxLengthOT(generation: Int, language: LanguageID) -> Int {
         switch language {
-        case LanguageID.ChineseS, LanguageID.ChineseT:
+        case LanguageID.chineseS, LanguageID.chineseT:
             return 6
-        case LanguageID.Japanese, LanguageID.Korean:
+        case LanguageID.japanese, LanguageID.korean:
             return generation >= 6 ? 6 : 5
         default:
             return generation >= 6 ? 12 : 7
@@ -210,9 +210,9 @@ enum Legal {
     /// - returns: the maximum length of a Nickname
     static func getMaxLengthNickname(generation: Int, language: LanguageID) -> Int {
         switch language {
-        case LanguageID.ChineseS, LanguageID.ChineseT:
+        case LanguageID.chineseS, LanguageID.chineseT:
             return 6
-        case LanguageID.Japanese, LanguageID.Korean:
+        case LanguageID.japanese, LanguageID.korean:
             return generation >= 6 ? 6 : 5
         default:
             return generation >= 6 ? 12 : 10

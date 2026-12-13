@@ -77,29 +77,29 @@ struct EvolutionHistory {
     
     func get(context: EntityContext) -> [EvoCriteria] {
         return switch context {
-        case .Gen1:
+        case .gen1:
             gen1
-        case .Gen2:
+        case .gen2:
             gen2
-        case .Gen3:
+        case .gen3:
             gen3
-        case .Gen4:
+        case .gen4:
             gen4
-        case .Gen5:
+        case .gen5:
             gen5
-        case .Gen6:
+        case .gen6:
             gen6
-        case .Gen7:
+        case .gen7:
             gen7
-        case .Gen8:
+        case .gen8:
             gen8
-        case .Gen9:
+        case .gen9:
             gen9
-        case .Gen7b:
+        case .gen7b:
             gen7b
-        case .Gen8a:
+        case .gen8a:
             gen8a
-        case .Gen8b:
+        case .gen8b:
             gen8b
         default:
             fatalError("Invalid EntityContext")

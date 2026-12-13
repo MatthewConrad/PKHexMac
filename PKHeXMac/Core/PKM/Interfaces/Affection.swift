@@ -8,6 +8,6 @@
 import Foundation
 
 protocol Affection {
-    var originalTrainerAffection: UInt8 { get set }
-    var handlingTrainerAffection: UInt8 { get set }
+    var originalTrainerAffection: Int { get set }
+    var handlingTrainerAffection: Int { get set }
 }
