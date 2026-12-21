@@ -7,20 +7,26 @@
 
 import Foundation
 
-// TODO: swap to enums for species, move, etc.
-protocol GameValueLimit {
-    var maxSpeciesID: Int { get }
-    var maxMoveID: Int { get }
-    var maxItemID: Int { get }
-    var maxAbilityID: Int { get }
-    var maxBallID: Int { get }
+struct GameValueLimit {
+    var maxSpecies: Species
+    var maxMove: Move
+    var maxItemID: Int
+    var maxAbility: Ability
+    var maxBall: Ball
 
-    var maxGameID: GameVersion { get }
-    var minGameID: GameVersion { get }
+    var maxIV: Int
+    var maxEV: Int
 
-    var maxIV: Int { get }
-    var maxEV: Int { get }
+    var maxMoney: Int
+    var maxCoins: Int
 
-    var maxLengthOT: Int { get }
-    var maxLengthNickname: Int { get }
+    var maxLengthOT: Int
+    var maxLengthNickname: Int
+
+    var maxGameVersion: GameVersion
+    var minGameVersion: GameVersion
+}
+
+protocol GameValueLimitable {
+    var limits: GameValueLimit { get }
 }

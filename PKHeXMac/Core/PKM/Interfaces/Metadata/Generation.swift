@@ -8,6 +8,6 @@
 import Foundation
 
 /// Exposes a Generation to see which canonical generation the data originated in
-protocol Generation {
+protocol Generational {
     var generation: Int { get }
 }

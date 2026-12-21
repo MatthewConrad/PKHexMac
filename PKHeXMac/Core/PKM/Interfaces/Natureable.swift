@@ -1,8 +1,8 @@
 //
-//  NatureReadable.swift
+//  NatureSettable.swift
 //  PKHeXMac
 //
-//  Created by Matthew Conrad on 3/4/24.
+//  Created by Matthew Conrad on 3/10/24.
 //
 
 import Foundation
@@ -12,4 +12,9 @@ protocol NatureReadable {
     
     /// The Pokemon's Nature
     var nature: Nature { get }
+}
+
+
+protocol NatureSettable: NatureReadable {
+    var nature: Nature { get set }
 }

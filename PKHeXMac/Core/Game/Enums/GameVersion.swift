@@ -460,13 +460,13 @@ enum GameVersion: Int, CaseIterable, Comparable {
     /// List of possible versions with the GameValueLimit criteria
     /// - remark: Originally from Game/GameUtil
     func getVersionsWithinRange(limits: GameValueLimit, minGeneration: Int = 0) -> [GameVersion] {
-        let max = limits.maxGameID
+        let max = limits.maxGameVersion
 
         if max == Legal.MaxGameID_7b {
             return [.go, .letsGoPikachu, .letsGoEevee]
         }
 
-        var validVersions = GameVersion.allCases.filter { (limits.minGameID ... max).contains($0) }
+        var validVersions = GameVersion.allCases.filter { (limits.minGameVersion ... max).contains($0) }
         if minGeneration == 0 {
             return validVersions
         }

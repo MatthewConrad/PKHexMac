@@ -7,11 +7,13 @@
 
 import Foundation
 
-protocol Version {
+/// Exposes a ``GameVersion`` to see where the data originated.
+protocol GameVersionable {
+    /// Game version the data originated in.
     var version: GameVersion { get }
 }
 
-extension Version {
+extension GameVersionable {
     func canBeReceivedBy(game: GameVersion) -> Bool {
         self.version.contains(game: game)
     }

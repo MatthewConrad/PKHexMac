@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol Hatchable: Meetable, Generation, Version {
+protocol Hatchable: Meetable, Generational, GameVersionable {
     var isEgg: Bool { get set }
 
     var eggLocation: UInt16 { get set }

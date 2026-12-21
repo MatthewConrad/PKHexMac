@@ -8,6 +8,11 @@
 import Foundation
 
 /// Stores scalars ranging from 0-255
+protocol ScaledSizeReadable {
+    var weightScalar: UInt8 { get }
+    var heightScalar: UInt8 { get }
+}
+
 protocol ScaledSizable: ScaledSizeReadable {
     var weightScalar: UInt8 { get set }
     var heightScalar: UInt8 { get set }

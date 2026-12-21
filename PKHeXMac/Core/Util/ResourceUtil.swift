@@ -10,7 +10,7 @@ import Foundation
 enum ResourceUtil {
     static let stringListCache: [String: [String]] = [:]
 
-    static func FastSplit(s: String?) -> [String] {
+    static func fastSplit(s: String?) -> [String] {
         if s?.count == 0 {
             return []
         }
@@ -18,7 +18,7 @@ enum ResourceUtil {
         return s?.components(separatedBy: .newlines) ?? []
     }
 
-    static func GetStringResource(name: String, path: String) -> String? {
+    static func getStringResource(name: String, path: String) -> String? {
         if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "txt", subdirectory: path) {
             return try? String(contentsOf: resourceUrl, encoding: .utf8)
         }
@@ -32,17 +32,17 @@ enum ResourceUtil {
         }
     }
 
-    static func GetStringList(fileName: String) -> [String] {
+    static func getStringList(fileName: String) -> [String] {
         let cached = getCachedStringList(fileName: fileName)
 
-        return cached != nil ? cached! : FastSplit(s: GetStringResource(name: fileName, path: ""))
+        return cached != nil ? cached! : fastSplit(s: getStringResource(name: fileName, path: ""))
     }
 
-    static func GetFileName(resource: String) -> String {
+    static func getFileName(resource: String) -> String {
         return ""
     }
 
-    static func GetFullResourceName(fileName: String, langCode: String, type: String) -> String {
+    static func getFullResourceName(fileName: String, langCode: String, type: String) -> String {
         return "\(type)_\(fileName)_\(langCode)"
     }
 

@@ -13,7 +13,7 @@ struct PersonalTable1: PersonalTable {
     private var table: [PersonalInfo1]
     var maxSpecies: Species = Legal.MaxSpeciesID_1
 
-    init(data: [UInt8]) {
+    init(data: Data) {
         table = []
         
         let size = PersonalInfo1.SIZE

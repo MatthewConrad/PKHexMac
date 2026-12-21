@@ -8,44 +8,42 @@
 import Foundation
 
 enum TrainerIDFormat {
-    case None, // don't use me
-         // 16-bit Trainer ID
-         // Generations 1-2 only. Secret ID didn't exist
-         SixteenBitSingle,
-         // 16-bit Trainer ID, 16-bit secret ID
-         // Generations 3-6, and Generation 1-2 transferred 7+
-         SixteenBit,
-         // 32-bit Trainer ID, showing the lowest 6 digits
-         // Generation 7 origin onward
-         SixDigit
+    case
+        /// Don't use me!
+        none,
+        /// 16-bit Trainer ID. Gens 1 & 2 only, Secret didn't exist.
+        sixteenBitSingle,
+        /// 16-bit Trainer ID, 16-bit secret ID. Gens 3-6, and Gen 1-2 transfers in Gen 7+.
+        sixteenBit,
+        /// 32-bit Trainer ID, showing the lowest 6 digits. Gen 7+ origin.
+        sixDigit
 }
 
 protocol TrainerID {
-    var TrainerIDDisplayFormat: TrainerIDFormat { get }
-    var TrainerIDFormatStringTID: String { get }
-    var TrainerIDFormatStringSID: String { get }
+    var trainerIDDisplayFormat: TrainerIDFormat { get }
+    var trainerIDFormatStringTID: String { get }
+    var trainerIDFormatStringSID: String { get }
 }
 
 extension TrainerID {
-    var TrainerIDFormatStringTID: String {
-        return if TrainerIDDisplayFormat == TrainerIDFormat.SixDigit {
-            "D6"
+    var tid7Format: String { "%06d" }
+    var sid7Format: String { "%04d" }
+    var tid16Format: String { "%05d" }
+    var sid16Format: String { "%05d" }
+
+    var trainerIDFormatStringTID: String {
+        return if trainerIDDisplayFormat == TrainerIDFormat.sixDigit {
+            tid7Format
         } else {
-            "D5"
+            tid16Format
         }
     }
 
-    var TrainerIDFormatStringSID: String {
-        return if TrainerIDDisplayFormat == TrainerIDFormat.SixDigit {
-            "D4"
+    var trainerIDFormatStringSID: String {
+        return if trainerIDDisplayFormat == TrainerIDFormat.sixDigit {
+            sid7Format
         } else {
-            "D5"
+            sid16Format
         }
-    }
-
-    // this should be implemented by IGeneration extension, PKM/Format/Version
-    func getTrainerIDFormat() -> TrainerIDFormat {
-        // finish me pls
-        return TrainerIDFormat.SixDigit
     }
 }

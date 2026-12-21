@@ -7,94 +7,148 @@
 
 import Foundation
 
-// 16-bit Trainer ID
-protocol TrainerID16: TrainerID {
+/// Stores a 16-bit Trainer ID.
+protocol TrainerID16Readable: TrainerID {
+    var TID16: Int { get }
+}
+
+/// Stores a 16-bit Trainer ID
+protocol TrainerID16: TrainerID16Readable {
     var TID16: Int { get set }
 }
 
-// Object stores a numerical trainer ID
-protocol TrainerID32: TrainerID16 {
+/// Stores a 32-bit Trainer ID
+protocol TrainerID32Readable: TrainerID16Readable {
+    var ID32: Int { get }
+
+    var SID16: Int { get }
+}
+
+/// Stores a 32-bit Trainer ID
+protocol TrainerID32: TrainerID32Readable, TrainerID16 {
     // 32-bit trainer ID (0-4,294,967,295)
-    var ID32: UInt { get set }
+    var ID32: Int { get set }
     // 16-bit secret id (0-65535)
     var SID16: Int { get set }
 }
 
+extension TrainerID32Readable {
+    /// The correct ``TrainerIdFormat`` to use for the ``TrainerID32Readable``.
+    var trainerIDFormat: TrainerIDFormat {
+        switch self {
+            case let pk as PKMProtocol where pk.format <= 2:
+                .sixteenBitSingle
+            case let pk as PKMProtocol where pk.version == .anyGame:
+                pk.format >= 7 ? .sixDigit : .sixteenBit
+            case let sv as Generational:
+                sv.generation >= 7 ? .sixDigit : .sixteenBit
+            default:
+                .sixteenBit
+        }
+    }
+}
+
 extension TrainerID32 {
-    func getTrainerTID7() -> UInt {
+    func getTrainerTID7() -> Int {
         return ID32 % 1000000
     }
 
-    func getTrainerSID7() -> UInt {
+    func getTrainerSID7() -> Int {
         return ID32 / 1000000
     }
 
-    mutating func setTrainerTID7(value: UInt) {
+    mutating func setTrainerTID7(value: Int) {
         ID32 = ((ID32 / 1000000) * 1000000) + value
     }
 
-    mutating func setTrainerSID7(value: UInt) {
+    mutating func setTrainerSID7(value: Int) {
         ID32 = (value * 1000000) + (ID32 % 1000000)
     }
 
-    mutating func setTrainerID16(tid16: UInt, sid16: UInt) {
+    mutating func setTrainerID16(tid16: Int, sid16: Int) {
         ID32 = (sid16 << 16) | tid16
     }
 
-    mutating func setTrainerID7(tid7: UInt, sid7: UInt) {
+    mutating func setTrainerID7(tid7: Int, sid7: Int) {
         ID32 = (sid7 * 1000000) + tid7
     }
 
-    func isValidTrainerID7(tid7: UInt, sid7: UInt) -> Bool {
+    func isValidTrainerID7(tid7: Int, sid7: Int) -> Bool {
         sid7 * 1000000 + tid7 <= UInt.max
     }
 
-    func getDisplayTID() -> UInt {
-        switch TrainerIDDisplayFormat {
-            case .SixDigit: return getTrainerTID7()
-            default: return UInt(TID16)
+    func getDisplayTID() -> Int {
+        switch trainerIDDisplayFormat {
+            case .sixDigit: return self.getTrainerTID7()
+            default: return TID16
         }
     }
 
-    func getDisplaySID() -> UInt {
-        switch TrainerIDDisplayFormat {
-            case .SixDigit: return getTrainerSID7()
-            default: return UInt(SID16)
+    func getDisplaySID() -> Int {
+        switch trainerIDDisplayFormat {
+            case .sixDigit: return self.getTrainerSID7()
+            default: return SID16
         }
     }
 
-    mutating func setDisplayTID(value: UInt) {
-        switch TrainerIDDisplayFormat {
-            case .SixDigit: setTrainerTID7(value: value)
-            default: TID16 = Int(value)
+    mutating func setDisplayTID(value: Int) {
+        switch trainerIDDisplayFormat {
+            case .sixDigit: self.setTrainerTID7(value: value)
+            default: TID16 = value
         }
     }
 
-    mutating func setDisplaySID(value: UInt) {
-        switch TrainerIDDisplayFormat {
-            case .SixDigit: setTrainerSID7(value: value)
-            default: SID16 = Int(value)
+    mutating func setDisplaySID(value: Int) {
+        switch trainerIDDisplayFormat {
+            case .sixDigit: self.setTrainerSID7(value: value)
+            default: SID16 = value
         }
     }
 
-    mutating func setDisplayID(tid: UInt, sid: UInt) {
-        switch TrainerIDDisplayFormat {
-            case .SixDigit: setTrainerID7(tid7: tid, sid7: sid)
-            default: setTrainerID16(tid16: tid, sid16: sid)
+    mutating func setDisplayID(tid: Int, sid: Int) {
+        switch trainerIDDisplayFormat {
+            case .sixDigit: self.setTrainerID7(tid7: tid, sid7: sid)
+            default: self.setTrainerID16(tid16: tid, sid16: sid)
         }
     }
 
-    func getShinyXor(pid: UInt) -> Int {
-        let pidXor = pid>>16 ^ pid&0xFFFF
-        return Int(pidXor) ^ SID16 ^ TID16
+    func getShinyXor(pid: Int) -> Int {
+        let pidXor = pid >> 16 ^ pid&0xFFFF
+        return pidXor ^ SID16 ^ TID16
     }
 
-    func isShiny(pid: UInt, gen: Int = 7) -> Bool {
-        let pidXor = pid>>16 ^ pid&0xFFFF
+    func isShiny(pid: Int, gen: Int = 7) -> Bool {
+        let pidXor = pid >> 16 ^ pid&0xFFFF
         let xor = Int(pidXor) ^ SID16 ^ TID16
 
         let threshold = gen >= 7 ? 16 : 8
 
         return xor < threshold
+    }
+
+    func getTextRepresentation() -> String {
+        if self.trainerIDDisplayFormat != .sixteenBit {
+            let tid = String(format: self.tid16Format, self.TID16)
+            let sid = String(format: self.sid16Format, self.SID16)
+            return "ID: \(tid)/\(sid)"
+        }
+
+        let mask = 1000000
+        let tid7 = String(format: self.tid7Format, self.ID32 % mask)
+        let sid7 = String(format: self.sid7Format, self.ID32 / mask)
+        return "ID: \(sid7)/\(tid7)"
+    }
+
+    func getTSV(generation: Int) -> Int {
+        if trainerIDDisplayFormat == .none {
+            return Int(UInt.max)
+        }
+
+        let xor = SID16 ^ TID16
+        if generation <= 5 {
+            return xor >> 3
+        }
+
+        return xor >> 4
     }
 }

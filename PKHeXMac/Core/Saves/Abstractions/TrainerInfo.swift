@@ -7,16 +7,24 @@
 
 import Foundation
 
-protocol TrainerInfo: TrainerID32 {
+protocol TrainerInfo: TrainerID32, GameVersionable, Generational, Contextual {
     var OT: String { get }
-    var gender: UInt8 { get }
-    var version: GameVersion { get }
+    var gender: Int { get }
     var language: Int { get }
-    var generation: UInt8 { get }
-    var context: EntityContext { get }
 }
 
 extension TrainerInfo {
+    private func isMatchVersion(pk: PKMProtocol) -> Bool {
+        return if self.version == pk.version {
+            true
+        } else if pk.GO_LGPE {
+            [.letsGoPikachu, .letsGoEevee].contains(self.version)
+        } else {
+            false
+        }
+    }
+    
+    /// Copies ``TrainerInfo`` to a ``PKMProtocol`` object.
     func applyTo(pk: inout PKMProtocol) {
         pk.originalTrainerName = self.OT
         pk.TID16 = self.TID16
@@ -35,16 +43,9 @@ extension TrainerInfo {
 
         pkOrigin.copyRegionOrigin(from: trOrigin)
     }
+    
 
-    func isMatchVersion(pk: PKMProtocol) -> Bool {
-        return if self.version == pk.version {
-            true
-        } else if pk.GO_LGPE {
-            [.letsGoPikachu, .letsGoEevee].contains(self.version)
-        } else {
-            false
-        }
-    }
+    
 
     /// Checks if matches the PKM's original trainer data, ignoring version.
     func isFromTrainerNoVersion(pk: PKMProtocol) -> Bool {
@@ -55,13 +56,11 @@ extension TrainerInfo {
         } else if pk.format == 3 {
             true // Gen3 does not check OT Gender nor Pokemon Version
         } else if self.gender != pk.originalTrainerGender {
-            // TODO: CaughtData2
-//            if pk.format == 2, let cd = pk as? CaughtData2 {
-//                cd.caughtData == 0
-//            } else {
-//                false
-//            }
-            false
+            if pk.format == 2, let cd = pk as? CatchableGen2 {
+                cd.caughtData == 0
+            } else {
+                false
+            }
         } else {
             true
         }

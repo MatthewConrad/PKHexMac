@@ -8,8 +8,8 @@
 import Foundation
 
 /// Interface for converting between byte arrays and strings.
-/// - remark Implementations vary across EntityContext for different string encodings
-/// - remark Originally IStringConverter
+/// - remark Implementations vary across ``EntityContext`` for different string encodings
+/// - remark Originally `IStringConverter`
 protocol StringConvertable {
     
     /// Reads a string from a byte array.

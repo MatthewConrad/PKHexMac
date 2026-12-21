@@ -7,6 +7,12 @@
 
 import Foundation
 
+/// Exposes information about the level the Pokemon was obtained.
+protocol ObedienceLevelReadable {
+    /// Indicates the level the Pokemon was obtained by the current handler.
+    var obedienceLevel: Int { get }
+}
+
 protocol ObedienceLevelable: ObedienceLevelReadable {
     var obedienceLevel: Int { get set }
 }

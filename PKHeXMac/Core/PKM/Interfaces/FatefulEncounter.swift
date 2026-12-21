@@ -8,6 +8,12 @@
 import Foundation
 
 /// Exposes whether tagged as a "Fateful Encounter"
+protocol FatefulEncounterReadable {
+    var fatefulEncounter: Bool { get }
+}
+
+
+/// Exposes setter to be tagged as a "Fateful Encounter"
 protocol FatefulEncounterable: FatefulEncounterReadable {
     var fatefulEncounter: Bool { get set }
 }

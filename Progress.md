@@ -1222,7 +1222,7 @@
 
 ### Strings
 
-- [ ] StringConverter
+- [x] StringConverter
 - [ ] StringConverter2KOR
 - [ ] StringConverter3
 - [ ] StringConverter3GC
@@ -1237,7 +1237,7 @@
 - [ ] StringConverter12
 - [ ] StringConverter12Transporter
 - [ ] StringConverter345
-- [ ] StringConverterOption
+- [x] StringConverterOption
 
 #### Trash
 
@@ -1249,12 +1249,12 @@
 ### Util
 
 - [ ] Conversion
-- [ ] EffortValues
+- [x] EffortValues
 - [ ] EntityBlank
 - [ ] EntityCharacteristic
 - [x] EntityContext
 - [ ] EntityDetection
-- [ ] EntityFileExtension
+- [X] EntityFileExtension
 - [ ] EntityFileNamer
 - [ ] EntityFormat
 - [ ] EntityGender
@@ -1264,7 +1264,7 @@
 - [x] GameConsole
 - [ ] Language
 - [ ] PKX
-- [ ] PokeCrypto
+- [/] PokeCrypto -- completed through `isEncrypted` functions, which need Checksum
 - [ ] RecentTrainerCache
 - [ ] SpeciesName
 
@@ -1312,7 +1312,7 @@
 
 - [ ] SAV_BEEF
 - [ ] SAV_STADIUM
-- [ ] SAV1
+- [/] SAV1 -- in progress
 - [ ] SAV1Stadium
 - [ ] SAV1StadiumJ
 - [ ] SAV2
@@ -1346,9 +1346,9 @@
 - [ ] SAV8LA
 - [ ] SAV8SWSH
 - [ ] SAV9SV
-- [/] SaveFile
+- [/] SaveFile -- in progress
 - [X] SaveFileMetadata
-- [/] SaveFileState
+- [X] SaveFileState
 
 ### Abstractions
 
@@ -1423,8 +1423,8 @@
 - [ ] Bank4
 - [ ] Bank7
 - [ ] BulkStorage
-- [ ] PKMImportSetting
-- [ ] SAV4Ranch
+- [X] EntityImportSettings
+- [X] EntityWriteChanges
 - [ ] SlotPointerUtil
 - [ ] StorageSlotSource
 
@@ -1798,7 +1798,7 @@
 #### Gen12
 
 - [ ] G1OverworldSpawner
-- [ ] SAV1Offsets
+- [X] SAV1Offsets
 - [ ] SAV2Offsets
 
 #### Inventory
@@ -1807,12 +1807,12 @@
 - [ ] IItemFreeSpace
 - [ ] IItemFreeSpaceIndex
 - [ ] IItemNewFlag
-- [ ] InventoryType
+- [X] InventoryType
 - [ ] MyItem
 
 ##### Item
 
-- [ ] InventoryItem
+- [X] InventoryItem
 - [ ] InventoryItem7
 - [ ] InventoryItem7b
 - [ ] InventoryItem8
@@ -1822,7 +1822,7 @@
 
 ##### Pouch
 
-- [ ] InventoryPouch
+- [X] InventoryPouch
 - [ ] InventoryPouch3
 - [ ] InventoryPouch3GC
 - [ ] InventoryPouch4
@@ -1888,10 +1888,10 @@
 - [ ] Checksums
 - [ ] DexFormUtil
 - [ ] IGCSaveFile
-- [ ] ILangDeviantSave
+- [X] ILangDeviantSave
 - [ ] SaveExtensions
 - [ ] SaveFinder
-- [ ] SaveUtil
+- [/] SaveUtil -- split sizes into separate `SaveSize`
 - [ ] StadiumUtil
 
 #### Recognition
@@ -1906,17 +1906,17 @@
 ## Util
 
 - [ ] ArrayUtil
-- [ ] BinaryCodedDecimal
+- [X] BinaryCodedDecimal
 - [ ] ComboItemUtil
 - [ ] DateUtil
 - [ ] FileUtil
-- [ ] FlagUtil
+- [X] FlagUtil
 - [ ] MessageStrings
 - [ ] NetUtil
-- [ ] PathUtil
+- [X] PathUtil
 - [x] RandUtil
 - [ ] ReflectUtil
-- [ ] ResourceUtil
+- [/] ResourceUtil
 - [ ] StringUtil
 - [ ] UpdateUtil
 - [ ] Util

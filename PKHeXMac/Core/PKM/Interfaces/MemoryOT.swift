@@ -7,6 +7,13 @@
 
 import Foundation
 
+protocol MemoryOTReadable {
+    var originalTrainerMemory: UInt8 { get }
+    var originalTrainerMemoryIntensity: UInt8 { get }
+    var originalTrainerMemoryFeeling: UInt8 { get }
+    var originalTrainerMemoryVariable: UInt16 { get }
+}
+
 protocol MemoryOTSettable: MemoryOTReadable {
     var originalTrainerMemory: UInt8 { get set }
     var originalTrainerMemoryIntensity: UInt8 { get set }

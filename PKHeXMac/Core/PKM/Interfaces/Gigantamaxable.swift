@@ -7,6 +7,11 @@
 
 import Foundation
 
+protocol GigantamaxReadable {
+    var canGigantamax: Bool { get }
+}
+
+
 protocol Gigantamaxable: GigantamaxReadable {
     var canGigantamax: Bool { get set }
 }

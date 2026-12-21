@@ -89,10 +89,13 @@ enum PokeCrypto {
         }
     }
 
-    private static func shuffle(data: inout Data, sv: UInt, blockSizeBytes: Int) {
+    private static func shuffle<T>(data: inout Data, sv: UInt, blockSizeBytes: Int, ofType: T.Type) {
         guard sv != 0 else {
             return
         }
+
+        let size = MemoryLayout<T>.size
+        let count = blockSizeBytes / size
 
         var perm = Array(0 ..< blockCount)
         var slotOf = Array(0 ..< blockCount)
@@ -109,7 +112,7 @@ enum PokeCrypto {
                 continue
             }
 
-            swapBlocks(data: &data, a: index * blockSizeBytes, b: j * blockSizeBytes, count: blockSizeBytes)
+            swapBlocks(data: &data, a: index * blockSizeBytes, b: j * blockSizeBytes, count: count)
 
             // reflect permutation & update reverse map
             // no need to update processed indexes since they won't be used in future logs
@@ -121,14 +124,311 @@ enum PokeCrypto {
         }
     }
 
-//    private static func decrypt3(data: Data) -> Data {
-//        let pid = BinaryUtils.readUInt32LittleEndian(data)
-//        let oid = BinaryUtils.readUInt32LittleEndian(data[4...])
-//
-//        let seed = pid ^ oid
-//        let sv = pid % 24
-//
-//        let shuffle = data[SIZE_3HEADER ..< SIZE_3STORED]
-//        return shuffle
-//    }
+    private static func shuffle3(data: inout Data, sv: UInt) {
+        shuffle(data: &data, sv: sv, blockSizeBytes: SIZE_3BLOCK, ofType: UInt.self)
+    }
+
+    private static func shuffle45(data: inout Data, sv: UInt) {
+        shuffle(data: &data, sv: sv, blockSizeBytes: SIZE_4BLOCK, ofType: UInt64.self)
+    }
+
+    private static func shuffle67(data: inout Data, sv: UInt) {
+        shuffle(data: &data, sv: sv, blockSizeBytes: SIZE_6BLOCK, ofType: UInt64.self)
+    }
+
+    private static func shuffle8(data: inout Data, sv: UInt) {
+        shuffle(data: &data, sv: sv, blockSizeBytes: SIZE_8BLOCK, ofType: UInt64.self)
+    }
+
+    private static func shuffle8A(data: inout Data, sv: UInt) {
+        shuffle(data: &data, sv: sv, blockSizeBytes: SIZE_8ABLOCK, ofType: UInt64.self)
+    }
+
+    /// Encrypts or decrypts the input `data` using the provided `seed`.
+    /// For Gen 4/5 entities, this is the checksum for the main data, and the Personality Value for the party stats data.
+    /// For Gen 6+ entities, the Personality value is used for both main data and party stats.
+    private static func cryptArray(data: inout Data, seed: UInt) {
+        data.withUnsafeMutableBytes { buffer in
+            let uInt16s = buffer.bindMemory(to: UInt16.self)
+            for i in uInt16s.indices {
+                let finalSeed = (0x41c64e6d * seed) + 0x00006073
+
+                uInt16s[i] ^= UInt16(finalSeed >> 16)
+            }
+        }
+    }
+
+    /// Specialized de/encryption method for Gen 3 entities, which use the XOR of `PID` and `OID` as a `seed`.
+    private static func cryptArray3(data: inout Data, seed: UInt) {
+        data.withUnsafeMutableBytes { buffer in
+            let uInts = buffer.bindMemory(to: UInt.self)
+            for i in uInts.indices {
+                uInts[i] ^= seed
+            }
+        }
+    }
+
+    /// Decrypts an 80-byte format Gen 3 Pokemon byte array
+    static func decrypt3(data: inout Data) {
+        let pid = BinaryUtils.readUInt32LittleEndian(data)
+        let oid = BinaryUtils.readUInt32LittleEndian(data[4...])
+
+        let seed = pid ^ oid
+        let sv = pid % 24
+
+        let range = SIZE_3HEADER ..< SIZE_3STORED
+
+        var shuffled = data[range]
+        cryptArray3(data: &shuffled, seed: UInt(seed))
+        shuffle3(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts an 80-byte format Gen 3 Pokemon byte array
+    static func encrypt3(data: inout Data) {
+        let pid = BinaryUtils.readUInt32LittleEndian(data)
+        let oid = BinaryUtils.readUInt32LittleEndian(data[4...])
+
+        let seed = pid ^ oid
+        let sv = blockPositionInvert[Int(pid % 24)]
+
+        let range = SIZE_3HEADER ..< SIZE_3STORED
+
+        var shuffled = data[range]
+        shuffle3(data: &shuffled, sv: UInt(sv))
+        cryptArray3(data: &shuffled, seed: UInt(seed))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Decrypts a 136-byte array from Battle Revolution
+    static func decrypt4BE(data: inout Data) {
+        assert(data.count == SIZE_4STORED, "Data length must match Gen 4 stored size")
+
+        let pv = BinaryUtils.readUInt32BigEndian(data)
+        let sv = (pv >> 13) & 31
+
+        let range = 8 ..< SIZE_4STORED
+
+        var shuffled = data[range]
+        shuffle45(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts a 136-byte array from Battle Revolution
+    static func encrypt4BE(data: inout Data) {
+        assert(data.count == SIZE_4STORED, "Data length must match Gen 4 stored size")
+
+        let pv = BinaryUtils.readUInt32BigEndian(data)
+        let sv = blockPositionInvert[Int((pv >> 13) & 31)]
+
+        let range = 8 ..< SIZE_4STORED
+
+        var shuffled = data[range]
+        shuffle45(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Decrypts a 136-byte + party stat byte array
+    static func decrypt45(data: inout Data) {
+        assert([SIZE_4STORED, SIZE_4PARTY, SIZE_5STORED].contains(data.count), "Data length must match one of Gen 4 stored, Gen 4 party, or Gen 5 stored size")
+
+        let pv = BinaryUtils.readUInt32LittleEndian(data)
+        let checksum = BinaryUtils.readUInt32LittleEndian(data[6...])
+
+        let sv = (pv >> 13) & 31
+
+        let range = 8 ..< SIZE_4STORED
+
+        var shuffled = data[range]
+        cryptArray(data: &shuffled, seed: UInt(checksum))
+
+        if data.count > SIZE_4STORED {
+            let partyRange = SIZE_4STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: UInt(pv))
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        shuffle45(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts a 136-byte + party stat byte array
+    static func encrypt45(data: inout Data) {
+        assert([SIZE_4STORED, SIZE_4PARTY, SIZE_5STORED].contains(data.count), "Data length must match one of Gen 4 stored, Gen 4 party, or Gen 5 stored size")
+
+        let pv = BinaryUtils.readUInt32LittleEndian(data)
+        let checksum = BinaryUtils.readUInt32LittleEndian(data[6...])
+
+        let sv = blockPositionInvert[Int((pv >> 13) & 31)]
+
+        let range = 8 ..< SIZE_4STORED
+
+        var shuffled = data[range]
+        shuffle45(data: &shuffled, sv: UInt(sv))
+        cryptArray(data: &shuffled, seed: UInt(checksum))
+
+        if data.count > SIZE_4STORED {
+            let partyRange = SIZE_4STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: UInt(pv))
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Decrypts a 232-byte + party stat byte array
+    static func decrypt67(data: inout Data) {
+        assert([SIZE_6STORED, SIZE_6PARTY].contains(data.count), "Data length must match either Gen 6 stored or Gen 6 party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = (pv >> 13) & 31
+
+        let range = 8 ..< SIZE_6STORED
+
+        var shuffled = data[range]
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_6STORED {
+            let partyRange = SIZE_6STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        shuffle67(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts a 232-byte + party stat byte array
+    static func encrypt67(data: inout Data) {
+        assert([SIZE_6STORED, SIZE_6PARTY].contains(data.count), "Data length must match either Gen 6 stored or Gen 6 party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = blockPositionInvert[Int((pv >> 13) & 31)]
+
+        let range = 8 ..< SIZE_6STORED
+
+        var shuffled = data[range]
+        shuffle67(data: &shuffled, sv: UInt(sv))
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_6STORED {
+            let partyRange = SIZE_6STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Decrypts a Gen 8 PKM byte array
+    static func decrypt8(data: inout Data) {
+        assert([SIZE_8STORED, SIZE_8PARTY].contains(data.count), "Data length must match either Gen 8 stored or Gen 8 party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = (pv >> 13) & 31
+
+        let range = 8 ..< SIZE_8STORED
+
+        var shuffled = data[range]
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_8STORED {
+            let partyRange = SIZE_8STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        shuffle8(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts a Gen 8 PKM byte array
+    static func encrypt8(data: inout Data) {
+        assert([SIZE_8STORED, SIZE_8PARTY].contains(data.count), "Data length must match either Gen 8 stored or Gen 8 party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = blockPositionInvert[Int((pv >> 13) & 31)]
+
+        let range = 8 ..< SIZE_8STORED
+
+        var shuffled = data[range]
+        shuffle8(data: &shuffled, sv: UInt(sv))
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_8STORED {
+            let partyRange = SIZE_8STORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Decrypts a Gen 8A PKM byte array
+    static func decrypt8A(data: inout Data) {
+        assert([SIZE_8ASTORED, SIZE_8APARTY].contains(data.count), "Data length must match either Gen 8A stored or Gen 8A party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = (pv >> 13) & 31
+
+        let range = 8 ..< SIZE_8ASTORED
+
+        var shuffled = data[range]
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_8ASTORED {
+            let partyRange = SIZE_8ASTORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        shuffle8(data: &shuffled, sv: UInt(sv))
+
+        data.replaceSubrange(range, with: shuffled)
+    }
+
+    /// Encrypts a Gen 8A PKM byte array
+    static func encrypt8A(data: inout Data) {
+        assert([SIZE_8ASTORED, SIZE_8APARTY].contains(data.count), "Data length must match either Gen 8A stored or Gen 8A party size")
+
+        let pv = UInt(BinaryUtils.readUInt32LittleEndian(data))
+        let sv = blockPositionInvert[Int((pv >> 13) & 31)]
+
+        let range = 8 ..< SIZE_8ASTORED
+
+        var shuffled = data[range]
+        shuffle8(data: &shuffled, sv: UInt(sv))
+        cryptArray(data: &shuffled, seed: pv)
+
+        if data.count > SIZE_8ASTORED {
+            let partyRange = SIZE_8ASTORED...
+            var party = data[partyRange]
+
+            cryptArray(data: &party, seed: pv)
+            data.replaceSubrange(partyRange, with: party)
+        }
+
+        data.replaceSubrange(range, with: shuffled)
+    }
 }

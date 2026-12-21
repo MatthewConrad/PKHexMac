@@ -1,17 +1,12 @@
 //
-//  GigantamaxReadable.swift
+//  Gigantamax.swift
 //  PKHeXMac
 //
-//  Created by Matthew Conrad on 3/4/24.
+//  Created by Matthew Conrad on 12/13/26.
 //
 
 import Foundation
 
-protocol GigantamaxReadable {
-    var canGigantamax: Bool { get }
-}
-
-// TODO: relocate me!!
 enum Gigantamax {
     static func canToggle(species: Species) -> Bool {
         [

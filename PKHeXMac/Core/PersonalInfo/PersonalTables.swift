@@ -8,11 +8,16 @@
 import Foundation
 
 struct PersonalTables {
-    private func getTable(game: String) -> Data {
+    static let yellow: PersonalTable1 = PersonalTable1(data: getTable("y"))
+    static let redBlue: PersonalTable1 = PersonalTable1(data: getTable("rb"))
+    
+    private static func getTable(_ game: String) -> Data {
         fatalError("not implemented!")
     }
     
-    private func populateGen3Tutors() {
-        
+    private func populateGen3Tutors() {}
+    
+    init() {
+        populateGen3Tutors()
     }
 }

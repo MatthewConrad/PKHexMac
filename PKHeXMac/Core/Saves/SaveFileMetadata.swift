@@ -10,7 +10,7 @@ import System
 
 /// Tracks information about where a `SaveFile` originated from, and provides logic for saving to a file.
 struct SaveFileMetadata {
-    let save: SaveFile
+    let save: any SaveFile?
     
     /// Full path where `save` originated from.
     var filePath: FilePath?
@@ -63,17 +63,17 @@ struct SaveFileMetadata {
         return "|*\(other)|\(noFilter)" // TODO: interpolate save.getType().name, other
     }
 
-    init(save: SaveFile) {
+    init(save: any SaveFile?) {
         self.save = save
     }
     
     /// Creates final save file data from the input `data` with `header` and `footer` appended  if requested.
     func finalize(data: Data, setting: BinaryExportSetting) -> Data {
-        if hasFooter && setting != BinaryExportSetting.ExcludeFooter {
+        if hasFooter && setting != BinaryExportSetting.excludeFooter {
             return data + footer
-        } else if hasHeader && setting != BinaryExportSetting.ExcludeHeader {
+        } else if hasHeader && setting != BinaryExportSetting.excludeHeader {
             return header + data
-        } else if setting != BinaryExportSetting.ExcludeFinalize {
+        } else if setting != BinaryExportSetting.excludeFinalize {
             handler?.finalize(input: data)
         }
         
@@ -152,10 +152,40 @@ struct SaveFileMetadata {
             return filePath?.extension ?? ""
         }
         
-        if hasFooter && [4, 5].contains(save.generation) {
+        if hasFooter && [4, 5].contains(save?.generation ?? 0) {
             return ".dsv"
         }
         
-        return save.fileExtension
+        return save?.fileExtension ?? ""
+    }
+    
+    /// Gets suggested export options for the save file.
+    func getSuggestedFlags(fileExtension: String) -> BinaryExportSetting {
+        var flags: BinaryExportSetting = .none
+        
+        guard let name = fileName else {
+            return flags
+        }
+        
+        if name.hasSuffix(".dsv") && fileExtension != ".dsv" {
+            flags = BinaryExportSetting(rawValue: flags.rawValue | BinaryExportSetting.excludeFooter.rawValue) ?? .none
+        } else if name.hasSuffix(".gci") && fileExtension != ".gci" {
+            flags = BinaryExportSetting(rawValue: flags.rawValue | BinaryExportSetting.excludeHeader.rawValue) ?? .none
+        }
+        
+        return flags
+    }
+    
+    func cloneInternal(saveFile: any SaveFile) -> SaveFileMetadata {
+        var clone = SaveFileMetadata(save: saveFile)
+        clone.filePath = filePath
+        clone.fileName = fileName
+        clone.fileFolder = fileFolder
+        clone.handler = handler
+        
+        clone.header = Data(header)
+        clone.footer = Data(footer)
+        
+        return clone
     }
 }

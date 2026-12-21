@@ -34,7 +34,7 @@ struct Sav1Offsets {
     var checksum: Int
     var hallOfFameCount: Int
 
-    static func getIntl() -> Sav1Offsets {
+    static var intl: Sav1Offsets {
         Sav1Offsets(
             dexCaught: 0x25A3,
             dexSeen: 0x25B6,
@@ -63,7 +63,7 @@ struct Sav1Offsets {
         )
     }
 
-    static func getJapanese() -> Sav1Offsets {
+    static var japanese: Sav1Offsets {
         Sav1Offsets(
             dexCaught: 0x259E,
             dexSeen: 0x25B1,

@@ -7,10 +7,7 @@
 
 import Foundation
 
-protocol EncounterTemplate: SpeciesForm, Version, Generation, Shinyable, LevelRange, Locateable, FixedAbilityNumber, FixedBall, ShinyPotential {
-    /// Original context
-    var context: EntityContext { get }
-
+protocol EncounterTemplate: SpeciesForm, GameVersionable, Generational, Contextual, Shinyable, LevelRange, Locateable, FixedAbilityNumber, FixedBall, ShinyPotential {
     /// Indicates if the encounter originated as an egg.
     var isEgg: Bool { get }
 }

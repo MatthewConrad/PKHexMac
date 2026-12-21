@@ -7,6 +7,10 @@
 
 import Foundation
 
+protocol AlphaReadable {
+    var isAlpha: Bool { get }
+}
+
 protocol Alpha: AlphaReadable {
     var isAlpha: Bool { get set }
 }

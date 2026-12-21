@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, Nicknamable, GameValueLimit, FatefulEncounterable, NatureSettable {
+protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, Nicknamable, GameValueLimitable, FatefulEncounterable, NatureSettable {
     // TODO: figure out proper way to handle readonly Extensions, Extension
 
     var sizeParty: Int { get }
@@ -24,6 +24,8 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
 
     func encrypt() -> [UInt8]
     func write() -> [UInt8]
+    
+    var isChecksumValid: Bool { get }
     func updateChecksum()
 
     var encryptedPartyData: [UInt8] { get }
@@ -51,14 +53,14 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
     var exp: Int { get set }
 
     var originalTrainerName: String { get set }
-    var originalTrainerGender: UInt8 { get set }
+    var originalTrainerGender: Int { get set }
 
-    var ball: UInt8 { get set }
+    var ball: Ball { get set }
     var metLevel: Int { get set }
 
     var encryptionConstant: UInt { get set }
 
-    var PID: UInt { get set }
+    var PID: Int { get set }
 
     var language: Int { get set }
 
@@ -67,6 +69,15 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
 
     var isUntraded: Bool { get }
     var isOriginValid: Bool { get }
+    
+    func writeEncryptedDataParty(to: inout Data)
+    func writeEncryptedDataPartyRaw(to: inout Data)
+    
+    func writeEncryptedDataBox(to: inout Data)
+    func writeEncryptedDataBoxRaw(to: inout Data)
+    
+    func writeEncryptedDataStored(to: inout Data)
+    func writeEncryptedDataStoredRaw(to: inout Data)
 }
 
 extension PKMProtocol {
@@ -100,8 +111,6 @@ extension PKMProtocol {
     var format: UInt8 {
         UInt8(self.context.generation())
     }
-
-    var TrainerIDDisplayFormat: TrainerIDFormat { self.getTrainerIDFormat() }
 
     var statNature: Nature {
         get {
@@ -209,7 +218,7 @@ extension PKMProtocol {
     }
 
     var isOriginValid: Bool {
-        self.species.rawValue <= maxSpeciesID
+        self.species <= self.limits.maxSpecies
     }
 
     /// Returns false if the Met Location has been overwritten via generational transfer
@@ -235,6 +244,10 @@ extension PKMProtocol {
     /// Applies a `PID` to the `PKM` according to the specified `nature`
     /// - remark: if a `PKM` originated prior to Gen6, the `EncryptionConstant` is updated
     mutating func setPIDNature(_ nature: Nature) {
+        // TODO: write me!
+    }
+    
+    mutating func healPP(){
         // TODO: write me!
     }
 }

@@ -77,7 +77,7 @@ struct EncounterEgg: Encounterable {
             pk.gender = gender
             pk.refreshAbility(pk.PIDAbility)
         } else {
-            pk.PID = UInt(RandUtil.rand32())
+            pk.PID = Int(RandUtil.rand32())
             pk.nature = nature
             pk.statNature = nature
             pk.gender = gender
