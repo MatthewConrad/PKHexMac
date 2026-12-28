@@ -33,6 +33,33 @@ enum GameLanguage {
         return languageCodes.firstIndex(of: lang) ?? defaultLanguageIndex
     }
 
+    static func getLanguage(lang: String) -> LanguageID {
+        switch lang {
+        case "ja":
+            .japanese
+        case "en":
+            .english
+        case "fr":
+            .french
+        case "it":
+            .italian
+        case "de":
+            .german
+        case "es":
+            .spanish
+        case "es-419":
+            .spanishL
+        case "ko":
+            .korean
+        case "zh-Hans":
+            .chineseS
+        case "zh-Hant":
+            .chineseT
+        default:
+            .english
+        }
+    }
+
     /// Gets the Met Location display name for the PokeTransporter
     /// - parameters:
     ///   - index: an index of LanguageCodes
@@ -54,9 +81,9 @@ enum GameLanguage {
     }
 
     /// Gets a list of strings for the specified language and file type
-    static func getStrings(id: String, lang: String, type: String = "text") -> [String] {
-        // TODO: implement after Core/Util/ResourceUtil
+    static func getStrings(id: String, lang: String, type: String = "text", path: String = "") -> [String] {
+        let data = ResourceUtil.getStringList(fileName: id, langCode: lang, type: type, path: path)
 
-        return []
+        return data.count > 0 ? data : ResourceUtil.getStringList(fileName: id, langCode: defaultLanguage, type: type, path: path)
     }
 }

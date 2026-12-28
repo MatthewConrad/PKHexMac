@@ -36,6 +36,15 @@ struct ContentView: View {
                             ForEach(0 ..< 6) { index in
                                 Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
                             }
+                            
+                            Text("Pouches: \(redSave.inventory.pouches.count)")
+                            
+                            ForEach(redSave.inventory.pouches) { pouch in
+                                Text("Pouch: \(pouch.type) (\(pouch.items.count) items)")
+                                ForEach(pouch.items) { item in
+                                    Text("Item: \(item.index) x\(item.count)")
+                                }
+                            }
                         }
                     } label: {
                         Text(area.rawValue)

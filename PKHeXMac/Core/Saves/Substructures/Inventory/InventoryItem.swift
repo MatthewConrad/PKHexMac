@@ -7,12 +7,16 @@
 
 import Foundation
 
-struct InventoryItem {
+struct InventoryItem: Identifiable {
     /// Item ID
     var index: Int
 
     /// Quantity
     var count: Int
+
+    var id: Int {
+        index
+    }
 
     mutating func clear() {
         index = 0

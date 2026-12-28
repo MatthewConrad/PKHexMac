@@ -45,14 +45,14 @@ enum MemoryContext8Data {
         89, // When {0} was in a Box, it had a weird dream in which {1} was using the move {2}. {4} that {3}.
     ]
     
-    static let keyItemMemoryArgsAnySpecies: [UInt16] = [
+    static let keyItemMemoryArgsAnySpecies: [Int] = [
         628, 629, // DNA Splicers
         943, 944, 945, 946, // N-Lunarizer / N-Solarizer
         1278, // Rotom Catalog
         1590, 1591, // Reigns of Unity
     ]
     
-    static func isKeyItemMemoryArgValid(species: Species, arg: UInt16) -> Bool {
+    static func isKeyItemMemoryArgValid(species: Species, arg: Int) -> Bool {
         switch species {
         case .Rotom:
             return arg == 1278
@@ -68,7 +68,7 @@ enum MemoryContext8Data {
     }
     
     /// Includes all purchaseable items except for TRs, which are in a separate array.
-    static let purchaseItemsNoTR: [UInt16] = [
+    static let purchaseItemsNoTR: [Int] = [
         0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0013,
         0014, 0015, 0017, 0018, 0019, 0020, 0021, 0022, 0023, 0024,
         0025, 0026, 0027, 0028, 0033, 0034, 0035, 0036, 0037, 0042,

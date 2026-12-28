@@ -106,7 +106,7 @@ enum MemoryContext6Data {
         0xB770B0, 0x881F7A, 0x839F7A, 0x839F7A, 0x839F7A, 0x53897F, 0x41BB6F, 0x0C35FF, 0x8BBF7F, 0x8BBF7F,
     ]
 
-    static let keyItemMemoryArgsAnySpecies: [UInt16] = [
+    static let keyItemMemoryArgsAnySpecies: [Int] = [
         466, // Gracidea
         628, 629, // DNA Splicers
         638, // Reveal Glass
@@ -116,9 +116,9 @@ enum MemoryContext6Data {
     ]
 
     /// Only item to show up as a memory arg that can be observed by other Pokemon in party
-    static let keyItemUsableObserveEonFlute: UInt16 = 775
+    static let keyItemUsableObserveEonFlute: Int = 775
 
-    static func isKeyItemMemoryArgValid(species: Species, arg: UInt16) -> Bool {
+    static func isKeyItemMemoryArgValid(species: Species, arg: Int) -> Bool {
         switch species {
         case .Shaymin:
             return arg == 466
@@ -133,7 +133,7 @@ enum MemoryContext6Data {
         }
     }
 
-    static let purchaseableItemXY: [UInt16] = [
+    static let purchaseableItemXY: [Int] = [
         002, 003, 004, 006, 007, 008, 009, 010, 011, 012,
         013, 014, 015, 017, 018, 019, 020, 021, 022, 023,
         024, 025, 026, 027, 028, 034, 035, 036, 037, 045,
@@ -144,7 +144,7 @@ enum MemoryContext6Data {
         365, 377, 379, 395, 402, 403, 405, 411, 618,
     ]
 
-    static let purchaseableItemAO: [UInt16] = [
+    static let purchaseableItemAO: [Int] = [
         002, 003, 004, 006, 007, 008, 009, 010, 011, 013,
         014, 015, 017, 018, 019, 020, 021, 022, 023, 024,
         025, 026, 027, 028, 034, 035, 036, 037, 045, 046,
@@ -156,7 +156,7 @@ enum MemoryContext6Data {
         694,
     ]
 
-    static let lotoPrizeXYAO: [UInt16] = [0001, 0033, 0050, 0051, 0053]
+    static let lotoPrizeXYAO: [Int] = [0001, 0033, 0050, 0051, 0053]
 
     /// Bigflag array with set bits indicating if the species ID can be captured in `GameVersion.X`
     static let captureFlagsX: [UInt8] = [

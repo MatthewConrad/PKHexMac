@@ -145,21 +145,21 @@ enum Legal {
 
     static let MaxGameID_HOME: GameVersion = MaxGameID_9
 
-    static let heldItemsGSC: [UInt16] = ItemStorage2.allHeldItems
-    static let heldItemsRS: [UInt16] = ItemStorage3.allHeldItems
-    static let heldItemsDP: [UInt16] = ItemStorage4.allHeldItems
-    static let heldItemsPt: [UInt16] = ItemStorage4.allHeldItemsPt
-    static let heldItemsHGSS: [UInt16] = heldItemsPt
-    static let heldItemsBW: [UInt16] = ItemStorage5.allHeldItems
-    static let heldItemsXY: [UInt16] = ItemStorage6.allHeldItemsXY
-    static let heldItemsAO: [UInt16] = ItemStorage6.allHeldItemsORAS
-    static let heldItemsSM: [UInt16] = ItemStorage7.allHeldItemsSM
-    static let heldItemsUSUM: [UInt16] = ItemStorage7.allHeldItemsUSUM
-    static let heldItemsGG: [UInt16] = []
-    static let heldItemsSWSH: [UInt16] = ItemStorage8SWSH.allHeldItems
-    static let heldItemsBS: [UInt16] = ItemStorage8BDSP.allHeldItems
-    static let heldItemsLA: [UInt16] = []
-    static let heldItemsSV: [UInt16] = ItemStorage9.allHeldItems
+    static let heldItemsGSC: [Int] = ItemStorage2.allHeldItems
+    static let heldItemsRS: [Int] = ItemStorage3.allHeldItems
+    static let heldItemsDP: [Int] = ItemStorage4.allHeldItems
+    static let heldItemsPt: [Int] = ItemStorage4.allHeldItemsPt
+    static let heldItemsHGSS: [Int] = heldItemsPt
+    static let heldItemsBW: [Int] = ItemStorage5.allHeldItems
+    static let heldItemsXY: [Int] = ItemStorage6.allHeldItemsXY
+    static let heldItemsAO: [Int] = ItemStorage6.allHeldItemsORAS
+    static let heldItemsSM: [Int] = ItemStorage7.allHeldItemsSM
+    static let heldItemsUSUM: [Int] = ItemStorage7.allHeldItemsUSUM
+    static let heldItemsGG: [Int] = []
+    static let heldItemsSWSH: [Int] = ItemStorage8SWSH.allHeldItems
+    static let heldItemsBS: [Int] = ItemStorage8BDSP.allHeldItems
+    static let heldItemsLA: [Int] = []
+    static let heldItemsSV: [Int] = ItemStorage9.allHeldItems
 
     /// Gets the max `LanguageID` for a generation.
     /// - returns: A maximum valid `LanguageID`

@@ -33,6 +33,8 @@ enum EntityContext: Int, CaseIterable, Comparable {
          gen8a,
          // BDSP
          gen8b,
+         // Legends ZA
+         gen9a,
          // internal separator to bounds check count
          maxInvalid
 

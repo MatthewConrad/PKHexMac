@@ -171,6 +171,7 @@
 		FFBE74302C527E580027FDE1 /* text in Resources */ = {isa = PBXBuildFile; fileRef = FFBE742E2C527E580027FDE1 /* text */; };
 		FFCFC67730D9ED3800FC80DB /* BinaryCodedDecimal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFC67630D9ED3800FC80DB /* BinaryCodedDecimal.swift */; };
 		FFCFC67B30E1E83E00FC80DB /* saves in Resources */ = {isa = PBXBuildFile; fileRef = FFCFC67A30E1E83E00FC80DB /* saves */; };
+		FFCFC68A30E3180500FC80DB /* InventoryPouchGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFC68930E3180500FC80DB /* InventoryPouchGB.swift */; };
 		FFDA55CE2B9E1DF000376E0E /* Ganbaru.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */; };
 		FFDA55D02B9E27F500376E0E /* BattleStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CF2B9E27F500376E0E /* BattleStats.swift */; };
 		FFDA55D22B9E332600376E0E /* Gigantamaxable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */; };
@@ -427,6 +428,7 @@
 		FFBE742E2C527E580027FDE1 /* text */ = {isa = PBXFileReference; lastKnownFileType = folder; path = text; sourceTree = "<group>"; };
 		FFCFC67630D9ED3800FC80DB /* BinaryCodedDecimal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryCodedDecimal.swift; sourceTree = "<group>"; };
 		FFCFC67A30E1E83E00FC80DB /* saves */ = {isa = PBXFileReference; lastKnownFileType = folder; name = saves; path = PKHeXMac/Resources/saves; sourceTree = "<group>"; };
+		FFCFC68930E3180500FC80DB /* InventoryPouchGB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryPouchGB.swift; sourceTree = "<group>"; };
 		FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ganbaru.swift; sourceTree = "<group>"; };
 		FFDA55CF2B9E27F500376E0E /* BattleStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleStats.swift; sourceTree = "<group>"; };
 		FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gigantamaxable.swift; sourceTree = "<group>"; };
@@ -815,6 +817,7 @@
 				FF31D34E2B858AD300EB420C /* InventoryType.swift */,
 				FF8250E730BA68E200C0A0D5 /* InventoryPouch.swift */,
 				FF8250E930BA696900C0A0D5 /* InventoryItem.swift */,
+				FFCFC68930E3180500FC80DB /* InventoryPouchGB.swift */,
 			);
 			path = Inventory;
 			sourceTree = "<group>";
@@ -1439,6 +1442,7 @@
 				FFDA56692BCF6A6D00376E0E /* EvolutionRuleTweak.swift in Sources */,
 				FFDA55F62BA8F66F00376E0E /* MemoryPermissions.swift in Sources */,
 				FFDA56132BA90F8A00376E0E /* Sociable.swift in Sources */,
+				FFCFC68A30E3180500FC80DB /* InventoryPouchGB.swift in Sources */,
 				FF5068682B9521E000DF64A8 /* MoveInfo.swift in Sources */,
 				FF0CAC1E2C45F9C40061F415 /* PersonalTables.swift in Sources */,
 				FF50683F2B94EE8C00DF64A8 /* PersonalMisc.swift in Sources */,
@@ -1753,6 +1757,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.PKHeXMac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1782,6 +1787,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.PKHeXMac;
 				PRODUCT_NAME = "$(TARGET_NAME)";

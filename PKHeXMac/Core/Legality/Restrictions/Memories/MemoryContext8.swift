@@ -34,7 +34,7 @@ struct MemoryContext8: MemoryContext {
         }
     }
     
-    func getMemoryItemParams() -> Set<UInt16> {
+    func getMemoryItemParams() -> Set<Int> {
         var itemSet = Set(Legal.heldItemsSWSH)
         itemSet.formUnion(Legal.heldItemsAO)
         
@@ -60,7 +60,7 @@ struct MemoryContext8: MemoryContext {
         case 1086:
             return [.anyGame, .shield].contains(version)
         default:
-            return ItemStorage8SWSH.isTechRecord(itemID: UInt16(item)) || MemoryContext8Data.purchaseItemsNoTR.contains(UInt16(item))
+            return ItemStorage8SWSH.isTechRecord(itemID: item) || MemoryContext8Data.purchaseItemsNoTR.contains(item)
         }
     }
     
@@ -73,7 +73,7 @@ struct MemoryContext8: MemoryContext {
     }
     
     func canHoldItem(item: Int) -> Bool {
-        Legal.heldItemsSWSH.contains(UInt16(item))
+        Legal.heldItemsSWSH.contains(item)
     }
     
     func isUsedKeyItemUnspecific(item: Int) -> Bool {
@@ -81,7 +81,7 @@ struct MemoryContext8: MemoryContext {
     }
     
     func isUsedKeyItemSpecific(item: Int, species: Species) -> Bool {
-        MemoryContext8Data.isKeyItemMemoryArgValid(species: species, arg: UInt16(item))
+        MemoryContext8Data.isKeyItemMemoryArgValid(species: species, arg: item)
     }
     
     func canObtainMemorySWSH(memory: UInt8) -> Bool {

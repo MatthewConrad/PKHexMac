@@ -40,7 +40,10 @@ enum LanguageID: Int, CaseIterable, Comparable {
         chineseS = 9,
 
         /// Chinese Traditional (繁體中文)
-        chineseT = 10
+        chineseT = 10,
+
+        /// Spanish (LATAM)
+        spanishL = 11
 
     static func < (lhs: LanguageID, rhs: LanguageID) -> Bool {
         return lhs.rawValue < rhs.rawValue

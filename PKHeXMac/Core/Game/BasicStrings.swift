@@ -10,9 +10,9 @@ import Foundation
 /// Protocol with minimal support for game strings.
 protocol BasicStrings {
     var species: [String] { get }
-    var item: [String] { get }
-    var move: [String] { get }
-    var ability: [String] { get }
+    var items: [String] { get }
+    var moves: [String] { get }
+    var abilities: [String] { get }
     var types: [String] { get }
     var natures: [String] { get }
 

@@ -44,7 +44,7 @@ enum Memories {
         }
     }
 
-    static func getMemoryItemParams(context: EntityContext) -> Set<UInt16> {
+    static func getMemoryItemParams(context: EntityContext) -> Set<Int> {
         getContext(context: context).getMemoryItemParams()
     }
 }

@@ -14,7 +14,7 @@ protocol ItemStorage {
     func isLegal(type: InventoryType, itemIndex: Int, itemCount: Int) -> Bool
 
     /// Gets all possible item IDs that can exist in the given pouch `type`.
-    func getItems(type: InventoryType) -> [UInt16]
+    func getItems(type: InventoryType) -> [Int]
 }
 
 struct NullItemStorage: ItemStorage {
@@ -22,7 +22,7 @@ struct NullItemStorage: ItemStorage {
         false
     }
 
-    func getItems(type: InventoryType) -> [UInt16] {
+    func getItems(type: InventoryType) -> [Int] {
         []
     }
 }

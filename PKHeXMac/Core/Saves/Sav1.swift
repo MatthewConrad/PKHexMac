@@ -71,7 +71,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         
         self.personalTable = adjustedVersion == .yellow ? PersonalTables.yellow : PersonalTables.redBlue
         
-        self.inventory = EmptyPlayerBag()
+        self.inventory = PlayerBag1(data: buffer, offsets: offsets)
         
         self.defaultImportFlags = .all
         
@@ -159,8 +159,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     
     // MARK: Trainer Info
     
-    // TODO: implement PlayerBag1
-    var inventory: EmptyPlayerBag
+    var inventory: PlayerBag1
     
     // TODO: fix
     var playTime: PlayTime {

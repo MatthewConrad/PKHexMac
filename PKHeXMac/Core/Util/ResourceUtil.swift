@@ -40,14 +40,14 @@ enum ResourceUtil {
         }
     }
 
-    static func getStringList(fileName: String) -> [String] {
+    static func getStringList(fileName: String, path: String = "") -> [String] {
         let cached = getCachedStringList(fileName: fileName)
 
-        return cached != nil ? cached! : fastSplit(s: getStringResource(name: fileName, path: ""))
+        return cached != nil ? cached! : fastSplit(s: getStringResource(name: fileName, path: path))
     }
 
-    static func getFileName(resource: String) -> String {
-        return ""
+    static func getStringList(fileName: String, langCode: String, type: String = "text", path: String = "") -> [String] {
+        getStringList(fileName: getFullResourceName(fileName: fileName, langCode: langCode, type: type), path: path)
     }
 
     static func getFullResourceName(fileName: String, langCode: String, type: String) -> String {
@@ -69,7 +69,7 @@ enum ResourceUtil {
             fatalError("could not read file")
         }
 
-        let data = try? String(contentsOf: path)
+        let data = try? String(contentsOf: path, encoding: .utf8)
 
         return data
     }

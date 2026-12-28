@@ -51,7 +51,7 @@ struct MemoryContext6: MemoryContext {
         }
     }
    
-    func getMemoryItemParams() -> Set<UInt16> {
+    func getMemoryItemParams() -> Set<Int> {
         var itemSet = Set(Legal.heldItemsAO)
         itemSet.insert(MemoryContext6Data.keyItemUsableObserveEonFlute)
         
@@ -70,7 +70,7 @@ struct MemoryContext6: MemoryContext {
         // Key item usage while in party on another species
         return if item == Int(MemoryContext6Data.keyItemUsableObserveEonFlute) {
             true
-        } else if MemoryContext6Data.keyItemMemoryArgsAnySpecies.contains(UInt16(item)) {
+        } else if MemoryContext6Data.keyItemMemoryArgsAnySpecies.contains(item) {
             true
         } else {
             true // TODO:
@@ -78,8 +78,8 @@ struct MemoryContext6: MemoryContext {
     }
     
     func canBuyItem(item: Int, version: GameVersion) -> Bool {
-        let purchaseableAO = MemoryContext6Data.purchaseableItemAO.contains(UInt16(item))
-        let purchaseableXY = MemoryContext6Data.purchaseableItemXY.contains(UInt16(item))
+        let purchaseableAO = MemoryContext6Data.purchaseableItemAO.contains(item)
+        let purchaseableXY = MemoryContext6Data.purchaseableItemXY.contains(item)
         
         return if version == .anyGame {
             purchaseableAO || purchaseableXY
@@ -93,15 +93,15 @@ struct MemoryContext6: MemoryContext {
     }
     
     func canWinLotoID(item: Int) -> Bool {
-        item < UInt8.max && MemoryContext6Data.lotoPrizeXYAO.contains(UInt16(item))
+        item < UInt8.max && MemoryContext6Data.lotoPrizeXYAO.contains(item)
     }
     
     func canPlantBerry(item: Int) -> Bool {
-        ItemStorage6.pouchBerries.contains(UInt16(item))
+        ItemStorage6.pouchBerries.contains(item)
     }
     
     func canHoldItem(item: Int) -> Bool {
-        Legal.heldItemsAO.contains(UInt16(item))
+        Legal.heldItemsAO.contains(item)
     }
     
     func isUsedKeyItemUnspecific(item: Int) -> Bool {
@@ -109,7 +109,7 @@ struct MemoryContext6: MemoryContext {
     }
     
     func isUsedKeyItemSpecific(item: Int, species: Species) -> Bool {
-        MemoryContext6Data.isKeyItemMemoryArgValid(species: species, arg: UInt16(item))
+        MemoryContext6Data.isKeyItemMemoryArgValid(species: species, arg: item)
     }
     
     func canObtainMemoryAO(memory: UInt8) -> Bool {

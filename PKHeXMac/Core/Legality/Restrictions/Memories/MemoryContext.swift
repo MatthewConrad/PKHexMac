@@ -10,7 +10,7 @@ import Foundation
 protocol MemoryContext {
     var context: EntityContext { get }
 
-    func getMemoryItemParams() -> Set<UInt16>
+    func getMemoryItemParams() -> Set<Int>
 
     func canUseItemGeneric(item: Int) -> Bool
     func canBuyItem(item: Int, version: GameVersion) -> Bool
