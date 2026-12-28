@@ -350,7 +350,7 @@ extension SaveFile {
     }
 
     func getPartySlot(data: Data) -> PKMProtocol {
-        getDecryptedPKM(data: data[...sizeParty])
+        getDecryptedPKM(data: data.prefix(sizeParty))
     }
 
     func getPartySlot(index: Int) -> PKMProtocol {

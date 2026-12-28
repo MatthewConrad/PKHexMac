@@ -15,7 +15,7 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
 
     var personalInfo: PersonalInfo { get }
 
-    var data: [UInt8] { get }
+    var buffer: Data { get set }
     var extraBytes: [UInt16] { get }
 
     init()
@@ -23,8 +23,8 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
     init(size: Int)
 
     func encrypt() -> [UInt8]
-    func write() -> [UInt8]
-    
+    func write() -> Data
+
     var isChecksumValid: Bool { get }
     func updateChecksum()
 
@@ -69,13 +69,13 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
 
     var isUntraded: Bool { get }
     var isOriginValid: Bool { get }
-    
+
     func writeEncryptedDataParty(to: inout Data)
     func writeEncryptedDataPartyRaw(to: inout Data)
-    
+
     func writeEncryptedDataBox(to: inout Data)
     func writeEncryptedDataBoxRaw(to: inout Data)
-    
+
     func writeEncryptedDataStored(to: inout Data)
     func writeEncryptedDataStoredRaw(to: inout Data)
 }
@@ -83,9 +83,9 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
 extension PKMProtocol {
     var extraBytes: [UInt16] { [] }
 
-    func write() -> [UInt8] {
+    func write() -> Data {
         self.updateChecksum()
-        return self.data
+        return self.buffer
     }
 
     var encryptedPartyData: [UInt8] {
@@ -246,8 +246,8 @@ extension PKMProtocol {
     mutating func setPIDNature(_ nature: Nature) {
         // TODO: write me!
     }
-    
-    mutating func healPP(){
+
+    mutating func healPP() {
         // TODO: write me!
     }
 }

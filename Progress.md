@@ -1278,8 +1278,8 @@
 - [ ] EntityRejuvenationSetting
 - [ ] FormConverter
 - [ ] IEntityRejuvenator
-- [ ] ItemConverter
-- [ ] SpeciesConverter
+- [x] ItemConverter
+- [x] SpeciesConverter
 - [ ] TransporterLogic
 
 ## Resources

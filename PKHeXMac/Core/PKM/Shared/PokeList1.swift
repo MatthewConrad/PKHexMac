@@ -98,7 +98,7 @@ enum PokeList1 {
         // each output entry contains:
         // 3 bytes metadata + party body + two string sections
         let outputEntryLength = 3 + partyLength + (2 * stringLength)
-        let count = min(capacity, Int(input.startIndex))
+        let count = min(capacity, Int(input[input.startIndex]))
         
 
         var output: [UInt8] = []
@@ -140,7 +140,7 @@ enum PokeList1 {
             fatalError("Index must be less than capacity.")
         }
 
-        let start = 1 + capacity + 1
+        let start = input.startIndex + 1 + capacity + 1
         let bodySize = getBodyLength(isParty: isParty)
 
         let bodyOffset = start + (bodySize * index)

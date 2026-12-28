@@ -31,8 +31,11 @@ struct ContentView: View {
                         VStack {
                             Text(area.rawValue)
                             Text("\(saveFile?.span.count ?? 0)")
-                            Text("\(redSave.starter)")
                             Text("\(redSave.OT)")
+                            
+                            ForEach(0 ..< 6) { index in
+                                Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
+                            }
                         }
                     } label: {
                         Text(area.rawValue)

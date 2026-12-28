@@ -11,7 +11,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     var buffer: Data
     
     /// Chunk of memory to store unpacked box, party, etc. data
-    let reserved: Data = .init(capacity: 0x8000)
+    let reserved: Data = .init(count: 0x8000)
     
     var state: SaveFileState
     var metadata: SaveFileMetadata
@@ -84,26 +84,29 @@ struct Sav1: SaveFile, LanguageDeviantSave {
                     continue
                 }
                 
-//                let offset = getBoxRawDataOffset(box: index)
-//                let src = buffer[offset ..< offset + sizeBoxList]
-//
-//                let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
-//
-//                boxBuffer.replaceSubrange((index * sizeBoxAsSingles)..., with: unpacked)
+                let offset = getBoxRawDataOffset(box: index)
+                let src = buffer[offset ..< offset + sizeBoxList]
+
+                let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+                let boxStartOffset = index * sizeBoxAsSingles
+                
+                boxBuffer.replaceSubrange(boxStartOffset ..< boxStartOffset + unpacked.count, with: unpacked)
             }
         }
         
         if currentBox < boxCount {
             let src = buffer[offsets.currentBox ..< offsets.currentBox + sizeBoxList]
             let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+            let currentBoxStartOffset = currentBox * sizeBoxAsSingles
             
-            boxBuffer.replaceSubrange((currentBox * sizeBoxAsSingles)..., with: unpacked)
+            boxBuffer.replaceSubrange(currentBoxStartOffset ..< currentBoxStartOffset + unpacked.count, with: unpacked)
         }
         
-//        let partySrc = buffer[offsets.party ..< offsets.party + sizePartyList]
-//        let partyUnpacked = PokeList1.unpack(partySrc, stringLength: stringLength, capacity: 6, isParty: true)
-//
-//        partyBuffer.replaceSubrange(getPartyOffset(slot: 0)..., with: partyUnpacked)
+        let partySrc = buffer[offsets.party ..< offsets.party + sizePartyList]
+        let partyUnpacked = PokeList1.unpack(partySrc, stringLength: stringLength, capacity: 6, isParty: true)
+        let partyStartOffset = getPartyOffset(slot: 0)
+        
+        partyBuffer.replaceSubrange(partyStartOffset ..< partyStartOffset + partyUnpacked.count, with: partyUnpacked)
         
         // unpack day care
     }
@@ -310,7 +313,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     }
     
     var sizePartyList: Int {
-        (((stringLength * 2) + PokeCrypto.SIZE_1STORED + 1) * maxPartyCount) + 2
+        (((stringLength * 2) + PokeCrypto.SIZE_1PARTY + 1) * maxPartyCount) + 2
     }
     
     var blankPKM: PKMProtocol {

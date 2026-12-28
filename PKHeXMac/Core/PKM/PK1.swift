@@ -7,13 +7,13 @@
 
 import Foundation
 
-struct PK1: PKMProtocol {
+struct PK1: PKMProtocol, PersonalType {
     var abilityNumber: Int
     
     let format: Int
     
     init() {
-        data = []
+        buffer = Data(count: 0)
         format = 0
         abilityNumber = 0
         sizeParty = 0
@@ -38,7 +38,6 @@ struct PK1: PKMProtocol {
         language = 0
         TSV = 0
         PSV = 0
-        species = .None
         form = 0
         statLevel = 1
         statHPMax = 1
@@ -103,25 +102,23 @@ struct PK1: PKMProtocol {
     
     let personalInfo: any PersonalInfo
     
-    var data: [UInt8]
+    var buffer: Data
     
     init(data: Data) {
         self.init()
+        buffer = Data(data)
     }
     
     init(size: Int) {
-        self.init(data: Data(capacity: size))
+        self.init(data: Data(count: size))
     }
     
     init(data: Data, trainerData: Data, nicknameData: Data) {
-        self.init()
+        self.init(data: data)
         
-        self.data.replaceSubrange(0 ..< data.count, with: data)
+        buffer.replaceSubrange(0 ..< data.count, with: data)
         // copy trainerData to originalTrainerTrash
         // copy nicknameData to nicknameTrash
-        
-        speciesInternal = Int(data[0])
-        species = Species(intValue: speciesInternal)
     }
     
     func encrypt() -> [UInt8] {
@@ -194,8 +191,6 @@ struct PK1: PKMProtocol {
     func writeEncryptedDataStoredRaw(to: inout Data) {
         // TODO:
     }
-    
-    var species: Species
     
     var form: Int
     
@@ -311,10 +306,83 @@ struct PK1: PKMProtocol {
     
     var speciesInternal: Int {
         get {
-            Int(data[0])
+            Int(buffer[0])
         }
         set {
-            data[0] = UInt8(newValue)
+            buffer[0] = UInt8(newValue)
         }
+    }
+    
+    var species: Species {
+        get {
+            Species(intValue: SpeciesConverter.getNational1(raw: speciesInternal))
+        }
+        set {
+            let internalId = SpeciesConverter.getInternal1(species: newValue.rawValue)
+            if speciesInternal == internalId {
+                return
+            }
+            
+            let personalInfo = PersonalTables.redBlue[newValue.rawValue]
+            setTypes(personalInfo)
+            
+            catchRate = personalInfo.catchRate
+        }
+    }
+    
+    var type1: Int {
+        get {
+            Int(buffer[5])
+        }
+        set {
+            buffer[5] = UInt8(newValue)
+        }
+    }
+    
+    var type2: Int {
+        get {
+            Int(buffer[6])
+        }
+        set {
+            buffer[6] = UInt8(newValue)
+        }
+    }
+    
+    var catchRate: Int {
+        get {
+            Int(buffer[7])
+        }
+        set {
+            buffer[7] = UInt8(newValue)
+        }
+    }
+    
+    mutating func setTypes(_ personalInfo: PersonalInfo1) {
+        type1 = personalInfo.type1
+        type2 = personalInfo.type2
+    }
+    
+    static func isCatchRatePreEvolutionRate(base: Species, final: Species, rate: Int) -> Bool {
+        for index in base.rawValue ... final.rawValue {
+            if rate == PersonalTables.redBlue[index].catchRate || rate == PersonalTables.yellow[index].catchRate {
+                return true
+            }
+        }
+        return false
+    }
+    
+    static func isValidCatchRateAnyPreEvo(species: Species, rate: Int) -> Bool {
+        if ItemConverter.isCatchRateHeldItem(rate: rate) {
+            return true
+        }
+        
+        if species == .Pikachu && rate == 0xA3 { // Light Ball (starter)
+            return true
+        }
+        
+        let stage = PersonalInfo1.getEvolutionState(species: species)
+        let baby = Species(intValue: species.rawValue - stage)
+        
+        return isCatchRatePreEvolutionRate(base: baby, final: species, rate: rate)
     }
 }

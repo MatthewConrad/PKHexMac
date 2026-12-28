@@ -532,6 +532,7 @@
 		FF86826030B51B62001C0877 /* Strings */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Strings; sourceTree = "<group>"; };
 		FF86826F30B527E9001C0877 /* Util */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Util; sourceTree = "<group>"; };
 		FFCFC67D30E1EB1C00FC80DB /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+		FFCFC68230E2F8FB00FC80DB /* Conversion */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Conversion; sourceTree = "<group>"; };
 		FFDE15B130BD0DD90032E71E /* saves */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (FFCFC67C30E1E84300FC80DB /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = saves; sourceTree = "<group>"; };
 		FFDE15B630BD13140032E71E /* Gen1 */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Gen1; sourceTree = "<group>"; };
 		FFDE15B930BD16000032E71E /* Misc */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Misc; sourceTree = "<group>"; };
@@ -646,6 +647,7 @@
 		FF31D2EB2B71E79400EB420C /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				FFCFC68230E2F8FB00FC80DB /* Conversion */,
 				FF31D2EC2B71E79F00EB420C /* EntityContext.swift */,
 				FF8250DE30BA4C8F00C0A0D5 /* EntityFileExtension.swift */,
 				FF31D2F22B71ED9300EB420C /* GameConsole.swift */,
@@ -1292,6 +1294,7 @@
 				FF86826030B51B62001C0877 /* Strings */,
 				FF86826F30B527E9001C0877 /* Util */,
 				FFCFC67D30E1EB1C00FC80DB /* Shared */,
+				FFCFC68230E2F8FB00FC80DB /* Conversion */,
 				FFDE15B130BD0DD90032E71E /* saves */,
 				FFDE15B630BD13140032E71E /* Gen1 */,
 				FFDE15B930BD16000032E71E /* Misc */,
