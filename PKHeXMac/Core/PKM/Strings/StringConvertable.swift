@@ -13,13 +13,13 @@ import Foundation
 protocol StringConvertable {
     
     /// Reads a string from a byte array.
-    func getString(data: [UInt8]) -> String;
+    func getString(data: Data) -> String;
     
     /// Loads a string character by character into the `text` array until a terminator is found or the end of the buffer is reached.
-    func loadString(data: [UInt8], text: [Character]) -> Int
+    func loadString(data: Data, text: inout [Character]) -> Int
     
     /// Converts a string to a byte array.
-    func setString(data: [UInt8], text: [Character], length: Int, option: StringConverterOption)
+    func setString(data: Data, text: [Character], length: Int, option: StringConverterOption)
 }
 
 

@@ -103,14 +103,25 @@ struct PK1: PKMProtocol {
     
     let personalInfo: any PersonalInfo
     
-    let data: [UInt8]
+    var data: [UInt8]
     
-    init(data: [UInt8]) {
+    init(data: Data) {
         self.init()
     }
     
     init(size: Int) {
-        self.init(data: Array(repeating: 0, count: size))
+        self.init(data: Data(capacity: size))
+    }
+    
+    init(data: Data, trainerData: Data, nicknameData: Data) {
+        self.init()
+        
+        self.data.replaceSubrange(0 ..< data.count, with: data)
+        // copy trainerData to originalTrainerTrash
+        // copy nicknameData to nicknameTrash
+        
+        speciesInternal = Int(data[0])
+        species = Species(intValue: speciesInternal)
     }
     
     func encrypt() -> [UInt8] {
@@ -295,4 +306,15 @@ struct PK1: PKMProtocol {
     var TID16: Int
     
     let generation: Int
+    
+    // MARK: Stored Attributes
+    
+    var speciesInternal: Int {
+        get {
+            Int(data[0])
+        }
+        set {
+            data[0] = UInt8(newValue)
+        }
+    }
 }

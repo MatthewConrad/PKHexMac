@@ -19,7 +19,7 @@ protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, Tr
     var extraBytes: [UInt16] { get }
 
     init()
-    init(data: [UInt8])
+    init(data: Data)
     init(size: Int)
 
     func encrypt() -> [UInt8]

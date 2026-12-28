@@ -1045,7 +1045,7 @@
 ## PersonalInfo
 
 - [x] PersonalInfo _(incorporated as extension to PersonalInfo protocol)_
-- [ ] PersonalTable
+- [/] PersonalTable
 
 ### Info
 
@@ -1101,7 +1101,7 @@
 - [ ] PA8
 - [ ] PB7
 - [ ] PB8
-- [ ] PK1
+- [/] PK1
 - [ ] PK2
 - [ ] PK3
 - [ ] PK4
@@ -1110,7 +1110,7 @@
 - [ ] PK7
 - [ ] PK8
 - [ ] PK9
-- [ ] PKM
+- [/] PKM (renamed to `PKMProtocol`)
 - [ ] RK4
 - [ ] SK2
 - [ ] XK3
@@ -1215,7 +1215,7 @@
 - [ ] G8PKM
 - [ ] GBPKM
 - [ ] GBPKML
-- [ ] PokeList1
+- [x] PokeList1
 - [ ] PokeList2
 - [ ] PokeListGB
 - [ ] PokeListType
@@ -1234,7 +1234,8 @@
 - [ ] StringConverter7
 - [ ] StringConverter7ZH
 - [ ] StringConverter8
-- [ ] StringConverter12
+- [x] StringConverter1
+- [ ] StringConverter2KOR
 - [ ] StringConverter12Transporter
 - [ ] StringConverter345
 - [x] StringConverterOption

@@ -107,6 +107,7 @@ protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
 
     // MARK: Box Data
 
+    var boxBuffer: Data { get set }
     /// - remark: Originally `box`
     var boxOffset: Int { get }
     var hasBox: Bool { get }

@@ -76,6 +76,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         self.defaultImportFlags = .all
         
         self.partyBuffer = reserved
+        self.boxBuffer = reserved
         
         if areBoxesInitialized {
             for index in 0 ..< boxCount {
@@ -83,15 +84,27 @@ struct Sav1: SaveFile, LanguageDeviantSave {
                     continue
                 }
                 
-                // unpack boxes
+//                let offset = getBoxRawDataOffset(box: index)
+//                let src = buffer[offset ..< offset + sizeBoxList]
+//
+//                let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+//
+//                boxBuffer.replaceSubrange((index * sizeBoxAsSingles)..., with: unpacked)
             }
         }
         
         if currentBox < boxCount {
-            //  unpack current box data
+            let src = buffer[offsets.currentBox ..< offsets.currentBox + sizeBoxList]
+            let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+            
+            boxBuffer.replaceSubrange((currentBox * sizeBoxAsSingles)..., with: unpacked)
         }
         
-        // unpack party
+//        let partySrc = buffer[offsets.party ..< offsets.party + sizePartyList]
+//        let partyUnpacked = PokeList1.unpack(partySrc, stringLength: stringLength, capacity: 6, isParty: true)
+//
+//        partyBuffer.replaceSubrange(getPartyOffset(slot: 0)..., with: partyUnpacked)
+        
         // unpack day care
     }
     
@@ -130,7 +143,15 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     let personalTable: PersonalTable1
     var heldItems: [Int] { [] }
     var limits: GameValueLimit {
-        GameValueLimit(maxSpecies: Legal.MaxSpeciesID_1, maxMove: Legal.MaxMoveID_1, maxItemID: Legal.MaxItemID_1, maxAbility: Legal.MaxAbilityID_1, maxBall: .none, maxIV: 15, maxEV: EffortValues.max12, maxMoney: 999999, maxCoins: 9999, maxLengthOT: japanese ? 5 : 7, maxLengthNickname: japanese ? 5 : 10, maxGameVersion: .RBY, minGameVersion: .anyGame)
+        GameValueLimit(maxSpecies: Legal.MaxSpeciesID_1, maxMove: Legal.MaxMoveID_1, maxItemID: Legal.MaxItemID_1, maxAbility: Legal.MaxAbilityID_1, maxBall: .none, maxIV: 15, maxEV: EffortValues.maxGens12, maxMoney: 999999, maxCoins: 9999, maxLengthOT: japanese ? 5 : 7, maxLengthNickname: japanese ? 5 : 10, maxGameVersion: .RBY, minGameVersion: .anyGame)
+    }
+    
+    var maxStringLengthTrainer: Int {
+        japanese ? 5 : 7
+    }
+    
+    var maxStringLengthNickname: Int {
+        japanese ? 5 : 10
     }
     
     // MARK: Trainer Info
@@ -167,8 +188,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     
     var OT: String {
         get {
-            // TODO: get string
-            return ""
+            getString(data: buffer.subdata(in: offsets.OT ..< offsets.OT + maxStringLengthTrainer))
         }
         set {
             // TODO: set string
@@ -304,13 +324,13 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     }
     
     func getPKM(data: Data) -> PKMProtocol {
-        // TODO:
-        return blankPKM
+        if data.count == sizeStored {
+            return PokeList1.readFromlist(data, stringLength: stringLength)
+        }
+        return PK1(data: data)
     }
     
-    func decryptPKM(data: Data) {
-        // TODO:
-    }
+    func decryptPKM(data: Data) {}
     
     func isPKMPresent(data: Data) -> Bool {
         // TODO:
@@ -369,6 +389,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     
     // MARK: Box Data
     
+    var boxBuffer: Data
     var boxOffset: Int { 0 }
     let hasBox: Bool = true
     
@@ -429,6 +450,14 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         }
     }
     
+    private func getBoxRawDataOffset(box: Int) -> Int {
+        if boxOffset < boxCount / 2 {
+            return 0x4000 + (boxOffset * sizeBoxList)
+        }
+        
+        return 0x6000 + ((boxOffset - (boxCount / 2)) * sizeBoxList)
+    }
+    
     // MARK: Flags
     
     func getDexFlag(region: Int, species: Species) -> Bool {
@@ -445,17 +474,18 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     
     // MARK: String Conversion
 
-    func getString(data: [UInt8]) -> String {
-        // implement me
-        return ""
+    func getString(data: Data) -> String {
+        StringConverter1.getString(data, isJapanese: japanese)
     }
     
-    func loadString(data: [UInt8], text: [Character]) -> Int {
-        // implement me
-        return 0
+    func loadString(data: Data, text: inout [Character]) -> Int {
+        let (chars, count) = StringConverter1.loadString(data, isJapanese: japanese)
+        
+        text = chars
+        return count
     }
     
-    func setString(data: [UInt8], text: [Character], length: Int, option: StringConverterOption) {
+    func setString(data: Data, text: [Character], length: Int, option: StringConverterOption) {
         // implement me
     }
 }

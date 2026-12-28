@@ -26,6 +26,14 @@ enum ResourceUtil {
         return nil
     }
 
+    static func getBinaryResource(name: String, path: String) -> Data? {
+        if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "", subdirectory: path) {
+            return try? Data(contentsOf: resourceUrl)
+        }
+
+        return nil
+    }
+
     static func getCachedStringList(fileName: String) -> [String]? {
         return lock(obj: stringListCache) {
             stringListCache[fileName]
@@ -55,22 +63,22 @@ enum ResourceUtil {
 
         return data
     }
-    
+
     static func getTextFileTest() -> String? {
         guard let path = Bundle.main.url(forResource: "badwords", withExtension: "txt", subdirectory: "text") else {
             fatalError("could not read file")
         }
-        
+
         let data = try? String(contentsOf: path)
-        
+
         return data
     }
-    
+
     static func getByteTest() -> Data? {
-        guard let bytePath = Bundle.main.url(forResource: "Red", withExtension: "", subdirectory: "byte/saves") else {
+        guard let bytePath = Bundle.main.url(forResource: "twitchplays_red", withExtension: "sav", subdirectory: "saves") else {
             fatalError("Could not read file")
         }
-        
+
         let data = try? Data(contentsOf: bytePath)
         return data
     }

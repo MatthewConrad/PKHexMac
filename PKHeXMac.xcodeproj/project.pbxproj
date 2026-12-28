@@ -170,6 +170,7 @@
 		FFBE742F2C527E580027FDE1 /* legality in Resources */ = {isa = PBXBuildFile; fileRef = FFBE742D2C527E570027FDE1 /* legality */; };
 		FFBE74302C527E580027FDE1 /* text in Resources */ = {isa = PBXBuildFile; fileRef = FFBE742E2C527E580027FDE1 /* text */; };
 		FFCFC67730D9ED3800FC80DB /* BinaryCodedDecimal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFC67630D9ED3800FC80DB /* BinaryCodedDecimal.swift */; };
+		FFCFC67B30E1E83E00FC80DB /* saves in Resources */ = {isa = PBXBuildFile; fileRef = FFCFC67A30E1E83E00FC80DB /* saves */; };
 		FFDA55CE2B9E1DF000376E0E /* Ganbaru.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */; };
 		FFDA55D02B9E27F500376E0E /* BattleStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CF2B9E27F500376E0E /* BattleStats.swift */; };
 		FFDA55D22B9E332600376E0E /* Gigantamaxable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */; };
@@ -425,6 +426,7 @@
 		FFBE742D2C527E570027FDE1 /* legality */ = {isa = PBXFileReference; lastKnownFileType = folder; path = legality; sourceTree = "<group>"; };
 		FFBE742E2C527E580027FDE1 /* text */ = {isa = PBXFileReference; lastKnownFileType = folder; path = text; sourceTree = "<group>"; };
 		FFCFC67630D9ED3800FC80DB /* BinaryCodedDecimal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryCodedDecimal.swift; sourceTree = "<group>"; };
+		FFCFC67A30E1E83E00FC80DB /* saves */ = {isa = PBXFileReference; lastKnownFileType = folder; name = saves; path = PKHeXMac/Resources/saves; sourceTree = "<group>"; };
 		FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ganbaru.swift; sourceTree = "<group>"; };
 		FFDA55CF2B9E27F500376E0E /* BattleStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleStats.swift; sourceTree = "<group>"; };
 		FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gigantamaxable.swift; sourceTree = "<group>"; };
@@ -513,12 +515,24 @@
 		FFDE15DE30CF8A370032E71E /* Sav1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sav1.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		FFCFC67C30E1E84300FC80DB /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Red,
+				twitchplays_red.sav,
+			);
+			target = FF4A9D572B71BD1E00C4B5F5 /* PKHeXMac */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FF8250E430BA68B700C0A0D5 /* Bags */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Bags; sourceTree = "<group>"; };
 		FF8250F030BA7F8A00C0A0D5 /* Storage */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Storage; sourceTree = "<group>"; };
 		FF86826030B51B62001C0877 /* Strings */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Strings; sourceTree = "<group>"; };
 		FF86826F30B527E9001C0877 /* Util */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Util; sourceTree = "<group>"; };
-		FFDE15B130BD0DD90032E71E /* saves */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = saves; sourceTree = "<group>"; };
+		FFCFC67D30E1EB1C00FC80DB /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+		FFDE15B130BD0DD90032E71E /* saves */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (FFCFC67C30E1E84300FC80DB /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = saves; sourceTree = "<group>"; };
 		FFDE15B630BD13140032E71E /* Gen1 */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Gen1; sourceTree = "<group>"; };
 		FFDE15B930BD16000032E71E /* Misc */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Misc; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -806,6 +820,7 @@
 		FF4A9D4F2B71BD1E00C4B5F5 = {
 			isa = PBXGroup;
 			children = (
+				FFCFC67A30E1E83E00FC80DB /* saves */,
 				FF31D3102B74499900EB420C /* Progress.md */,
 				FF4A9D5A2B71BD1E00C4B5F5 /* PKHeXMac */,
 				FF4A9D592B71BD1E00C4B5F5 /* Products */,
@@ -863,6 +878,7 @@
 		FF4A9D6B2B71BD4200C4B5F5 /* PKM */ = {
 			isa = PBXGroup;
 			children = (
+				FFCFC67D30E1EB1C00FC80DB /* Shared */,
 				FF86826030B51B62001C0877 /* Strings */,
 				FF31D2EB2B71E79400EB420C /* Util */,
 				FF31D2E32B71CCB500EB420C /* Interfaces */,
@@ -1275,6 +1291,7 @@
 				FF8250F030BA7F8A00C0A0D5 /* Storage */,
 				FF86826030B51B62001C0877 /* Strings */,
 				FF86826F30B527E9001C0877 /* Util */,
+				FFCFC67D30E1EB1C00FC80DB /* Shared */,
 				FFDE15B130BD0DD90032E71E /* saves */,
 				FFDE15B630BD13140032E71E /* Gen1 */,
 				FFDE15B930BD16000032E71E /* Misc */,
@@ -1322,6 +1339,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FFCFC67B30E1E83E00FC80DB /* saves in Resources */,
 				FF4A9D632B71BD1F00C4B5F5 /* Preview Assets.xcassets in Resources */,
 				FFBE74302C527E580027FDE1 /* text in Resources */,
 				FFBE742B2C527C6F0027FDE1 /* byte in Resources */,
