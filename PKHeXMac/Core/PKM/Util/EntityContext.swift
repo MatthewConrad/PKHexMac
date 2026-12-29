@@ -43,7 +43,7 @@ enum EntityContext: Int, CaseIterable, Comparable {
     }
 
     /// Gets the genration number of the context
-    func generation() -> Int {
+    var generation: Int {
         return if self < EntityContext.splitInvalid {
             self.rawValue
         } else if self == EntityContext.gen7b {
@@ -57,9 +57,33 @@ enum EntityContext: Int, CaseIterable, Comparable {
         }
     }
 
-    /// checks if the context is a defined value
-    func isValid() -> Bool {
+    /// Checks if the context is a defined value
+    var isValid: Bool {
         return self != .none && self != .splitInvalid && self < .maxInvalid
+    }
+
+    var isEraGameBoy: Bool {
+        self == .gen1 || self == .gen2
+    }
+
+    var isEraPre3DS: Bool {
+        self.generation >= 1 && self.generation <= 5
+    }
+
+    var isEraPreSwitch: Bool {
+        self.generation >= 1 && self.generation <= 7
+    }
+
+    var isEraHOME: Bool {
+        self.generation >= 8
+    }
+
+    var isSquareShinyDifferentiated: Bool {
+        self == .gen8
+    }
+
+    var isMegaContext: Bool {
+        self == .gen6 || self == .gen7 || self == .gen7b || self == .gen9a
     }
 
     /// get a pre-defined single game version associated with the context
@@ -153,14 +177,18 @@ enum EntityContext: Int, CaseIterable, Comparable {
     /// - returns: the `EntityContext`
     static func getContext(version: GameVersion) -> EntityContext {
         switch version {
-        case GameVersion.letsGoPikachu, GameVersion.letsGoEevee, GameVersion.go:
+        case .letsGoPikachu, .letsGoEevee, .GG, .gen7b, .go:
             return .gen7b
-        case GameVersion.legendsArceus:
+        case .legendsArceus:
             return .gen8a
-        case GameVersion.brilliantDiamond, GameVersion.shiningPearl:
+        case .brilliantDiamond, .shiningPearl:
             return .gen8b
+        case .legendsZA:
+            return .gen9a
         default:
             return EntityContext(rawValue: version.getGeneration()) ?? .none
         }
     }
+    
+    // TODO: possibly Generation comparison functions?
 }

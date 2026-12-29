@@ -3,59 +3,6 @@
    version = "1.0">
    <ContextStates>
       <ContextState
-         contextName = "Sav1.init(buffer:language:version:isExportable:):Sav1.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "sizePartyList">
-            </PersistentString>
-            <PersistentString
-               value = "partyBuffer">
-            </PersistentString>
-            <PersistentString
-               value = "reserved">
-            </PersistentString>
-            <PersistentString
-               value = "boxBuffer">
-            </PersistentString>
-            <PersistentString
-               value = "sizeBoxAsSingles">
-            </PersistentString>
-            <PersistentString
-               value = "stringLength">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "static PokeList1.readFromlist(_:stringLength:capacity:isParty:index:):PokeList1.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "input.startIndex">
-            </PersistentString>
-            <PersistentString
-               value = "input[bodyOffset+4]">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "ContentView.body.getter:ContentView.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "redSave.OT">
-            </PersistentString>
-            <PersistentString
-               value = "">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "Sav1.getPKM(data:):Sav1.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "sizeStored">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
          contextName = "PK1.species.getter:PK1.swift">
          <PersistentStrings>
             <PersistentString
@@ -63,6 +10,20 @@
             </PersistentString>
             <PersistentString
                value = "SpeciesConverter.getNational1(raw: self.speciesInternal)">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #2 in closure #1 in closure #1 in closure #1 in closure #1 in closure #1 in ContentView.body.getter:ContentView.swift">
+      </ContextState>
+      <ContextState
+         contextName = "SaveFile.getPartySlot(data:):SaveFile.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "sizeParty">
+            </PersistentString>
+            <PersistentString
+               value = "self.partyCount">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -77,20 +38,6 @@
             </PersistentString>
             <PersistentString
                value = "speciesInternal">
-            </PersistentString>
-         </PersistentStrings>
-      </ContextState>
-      <ContextState
-         contextName = "closure #1 in closure #1 in closure #1 in closure #1 in closure #1 in ContentView.body.getter:ContentView.swift">
-      </ContextState>
-      <ContextState
-         contextName = "SaveFile.getPartySlot(data:):SaveFile.swift">
-         <PersistentStrings>
-            <PersistentString
-               value = "sizeParty">
-            </PersistentString>
-            <PersistentString
-               value = "self.partyCount">
             </PersistentString>
          </PersistentStrings>
       </ContextState>
@@ -119,6 +66,88 @@
                value = "capacity * bodyLength">
             </PersistentString>
          </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Sav1.getPKM(data:):Sav1.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "sizeStored">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "InventoryPouchGB.getPouch(data:):InventoryPouchGB.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "items[0]">
+            </PersistentString>
+            <PersistentString
+               value = "gameStrings">
+            </PersistentString>
+            <PersistentString
+               value = "offset">
+            </PersistentString>
+            <PersistentString
+               value = "offset + (index * 2) + 1">
+            </PersistentString>
+            <PersistentString
+               value = "data[offset + 1]">
+            </PersistentString>
+            <PersistentString
+               value = "data[offset + (index * 2) + 1]">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Collection&lt;&gt;.loadAll(data:):InventoryPouch.swift">
+      </ContextState>
+      <ContextState
+         contextName = "ContentView.body.getter:ContentView.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "redSave.OT">
+            </PersistentString>
+            <PersistentString
+               value = "">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "static PokeList1.readFromlist(_:stringLength:capacity:isParty:index:):PokeList1.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "input.startIndex">
+            </PersistentString>
+            <PersistentString
+               value = "input[bodyOffset+4]">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Sav1.init(buffer:language:version:isExportable:):Sav1.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "sizePartyList">
+            </PersistentString>
+            <PersistentString
+               value = "partyBuffer">
+            </PersistentString>
+            <PersistentString
+               value = "reserved">
+            </PersistentString>
+            <PersistentString
+               value = "boxBuffer">
+            </PersistentString>
+            <PersistentString
+               value = "sizeBoxAsSingles">
+            </PersistentString>
+            <PersistentString
+               value = "stringLength">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in closure #1 in closure #1 in closure #1 in closure #1 in ContentView.body.getter:ContentView.swift">
       </ContextState>
    </ContextStates>
 </VariablesViewState>

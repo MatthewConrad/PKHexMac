@@ -23,6 +23,7 @@ struct ContentView: View {
         let saveFile = ResourceUtil.getByteTest()
         
         let redSave = Sav1(buffer: saveFile!)
+        let gameStrings = GameStrings(languagePrefix: "en")
         
         NavigationSplitView {
             List(selection: $selectedItem) {
@@ -40,9 +41,11 @@ struct ContentView: View {
                             Text("Pouches: \(redSave.inventory.pouches.count)")
                             
                             ForEach(redSave.inventory.pouches) { pouch in
-                                Text("Pouch: \(pouch.type) (\(pouch.items.count) items)")
+                                Text("Pouch: \(pouch.type) (\(pouch.count) items)")
                                 ForEach(pouch.items) { item in
-                                    Text("Item: \(item.index) x\(item.count)")
+                                    if item.count > 0 {
+                                        Text("Item: \(gameStrings.g1Items[item.index] ?? "Unknown") x\(item.count)")
+                                    }
                                 }
                             }
                         }

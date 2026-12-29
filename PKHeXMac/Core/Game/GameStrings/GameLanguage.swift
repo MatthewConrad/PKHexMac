@@ -9,16 +9,18 @@ import Foundation
 
 enum GameLanguage {
     /// Language codes supported for loading string resources
-    static let languageCodes: [String] = ["ja", "en", "fr", "it", "de", "es", "ko", "zh", "zh2"]
-
-    /// Pokétransporter location names, ordered per index of `LanguageCodes`
-    static let ptransp: [String] = ["ポケシフター", "Poké Transfer", "Poké Fret", "Pokétrasporto", "Poképorter", "Pokétransfer", "포케시프터", "宝可传送", "寶可傳送"]
+    static let languageCodes: [String] = ["ja", "en", "fr", "it", "de", "es", "es-419", "ko", "zh-Hans", "zh-Hant"]
 
     static let defaultLanguage = "en"
     static let defaultLanguageIndex = 1
 
     static var languageCount: Int {
         return languageCodes.count
+    }
+
+    /// Language codes supports for loading string resources.
+    static var allSupportedLanguages: [String] {
+        languageCodes
     }
 
     static func language2Char(lang: Int) -> String {
@@ -31,6 +33,10 @@ enum GameLanguage {
     /// - returns: the index of the language code, or `DefaultLanguageIndex` as a fallback
     static func getLanguageIndex(lang: String) -> Int {
         return languageCodes.firstIndex(of: lang) ?? defaultLanguageIndex
+    }
+
+    static func getLanguageCode(index: Int) -> String {
+        index >= languageCount ? defaultLanguage : languageCodes[index]
     }
 
     static func getLanguage(lang: String) -> LanguageID {
@@ -60,30 +66,17 @@ enum GameLanguage {
         }
     }
 
-    /// Gets the Met Location display name for the PokeTransporter
-    /// - parameters:
-    ///   - index: an index of LanguageCodes
-    /// - returns: a PokeTransporter location name
-    static func getTransporterName(index: Int) -> String {
-        return if index < 0 || index >= ptransp.count {
-            ptransp[2]
-        } else {
-            ptransp[index]
-        }
-    }
-
-    /// Gets the Met Location display name for the PokeTransporter
-    /// - parameters:
-    ///   - lang: a LanguageCode
-    /// - returns: a PokeTransporter location name
-    static func getTransporterName(lang: String) -> String {
-        return getTransporterName(index: getLanguageIndex(lang: lang))
+    /// Checks whether the language code is supported.
+    static func isLanguageValid(_ lang: String) -> Bool {
+        languageCodes.contains(lang)
     }
 
     /// Gets a list of strings for the specified language and file type
-    static func getStrings(id: String, lang: String, type: String = "text", path: String = "") -> [String] {
-        let data = ResourceUtil.getStringList(fileName: id, langCode: lang, type: type, path: path)
+    static func getStrings(id: String, lang: String, type: String = "text") -> [String] {
+        let data = ResourceUtil.getStringList(fileName: id, langCode: lang, type: type)
 
-        return data.count > 0 ? data : ResourceUtil.getStringList(fileName: id, langCode: defaultLanguage, type: type, path: path)
+        return data.count > 0 ? data : ResourceUtil.getStringList(fileName: id, langCode: defaultLanguage, type: type)
     }
 }
+
+// TODO: LanguageStorage?

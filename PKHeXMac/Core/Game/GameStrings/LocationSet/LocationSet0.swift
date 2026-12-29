@@ -10,26 +10,26 @@ import Foundation
 /// Gen 2-3 specific met location name holder
 /// - remark: Single segment, no shift bias
 struct LocationSet0: LocationSet {
-    var Met0: [String] = []
+    var met0: [String] = []
 
     func GetLocationNames(bankId: Int) -> [String] {
         switch bankId {
         case 0:
-            return Met0
+            return met0
         default:
             return []
         }
     }
 
     func GetLocationName(locationId: Int) -> String {
-        return if locationId >= Met0.count {
+        return if locationId >= met0.count {
             ""
         } else {
-            Met0[locationId]
+            met0[locationId]
         }
     }
 
     func GetAll() -> [Int: [String]] {
-        return [0: Met0]
+        return [0: met0]
     }
 }

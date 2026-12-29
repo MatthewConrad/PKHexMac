@@ -7,6 +7,7 @@
 
 import Foundation
 
+// TODO: split into separate SM and USUM
 struct ItemStorage7: ItemStorage {
     private let version: GameVersion
 
@@ -106,7 +107,7 @@ struct ItemStorage7: ItemStorage {
     ]
 
     /* Z Crystals */
-    private static let pouchZCrystals: [Int] = [
+    static let pouchZCrystals: [Int] = [
         807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819,
         820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835,
     ]
@@ -258,13 +259,12 @@ struct ItemStorage7: ItemStorage {
         if type == .KeyItems || type == .ZCrystals {
             return true
         }
-        
+
         let items = getItems(type: type)
-        if (!items.contains(Int(itemIndex))) {
+        if !items.contains(Int(itemIndex)) {
             return false
         }
-        
+
         return ItemStorage7.unreleased.contains(Int(itemIndex))
     }
 }
-

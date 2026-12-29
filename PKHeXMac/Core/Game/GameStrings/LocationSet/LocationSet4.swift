@@ -10,18 +10,18 @@ import Foundation
 /// Gen 4-specific met location name holder.
 /// - remark: Multi-segment, small gaps
 struct LocationSet4: LocationSet {
-    var Met0: [String] = []
-    var Met2: [String] = []
-    var Met3: [String] = []
+    var met0: [String] = []
+    var met2: [String] = []
+    var met3: [String] = []
 
     func GetLocationNames(bankId: Int) -> [String] {
         switch bankId {
         case 0:
-            return Met0
+            return met0
         case 2:
-            return Met2
+            return met2
         case 3:
-            return Met3
+            return met3
         default:
             return []
         }
@@ -37,15 +37,15 @@ struct LocationSet4: LocationSet {
 
     func GetLocationName(locationId: Int) -> String {
         return if locationId >= 3000 {
-            Get(names: Met3, index: locationId-3000)
+            Get(names: met3, index: locationId-3000)
         } else if locationId >= 2000 {
-            Get(names: Met2, index: locationId-2000)
+            Get(names: met2, index: locationId-2000)
         } else {
-            Get(names: Met0, index: locationId)
+            Get(names: met0, index: locationId)
         }
     }
 
     func GetAll() -> [Int: [String]] {
-        return [0: Met0, 2: Met2, 3: Met3]
+        return [0: met0, 2: met2, 3: met3]
     }
 }

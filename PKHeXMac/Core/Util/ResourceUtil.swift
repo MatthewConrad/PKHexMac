@@ -18,16 +18,17 @@ enum ResourceUtil {
         return s?.components(separatedBy: .newlines) ?? []
     }
 
-    static func getStringResource(name: String, path: String) -> String? {
-        if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "txt", subdirectory: path) {
-            return try? String(contentsOf: resourceUrl, encoding: .utf8)
+    static func getStringResource(name: String) -> String? {
+        if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "txt") {
+            var usedEncoding = String.Encoding.utf8
+            return try? String(contentsOf: resourceUrl, usedEncoding: &usedEncoding)
         }
 
         return nil
     }
 
     static func getBinaryResource(name: String, path: String) -> Data? {
-        if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "", subdirectory: path) {
+        if let resourceUrl = Bundle.main.url(forResource: name, withExtension: "") {
             return try? Data(contentsOf: resourceUrl)
         }
 
@@ -40,14 +41,18 @@ enum ResourceUtil {
         }
     }
 
-    static func getStringList(fileName: String, path: String = "") -> [String] {
+    static func getStringList(fileName: String) -> [String] {
         let cached = getCachedStringList(fileName: fileName)
 
-        return cached != nil ? cached! : fastSplit(s: getStringResource(name: fileName, path: path))
+        return cached != nil ? cached! : fastSplit(s: getStringResource(name: fileName))
     }
 
-    static func getStringList(fileName: String, langCode: String, type: String = "text", path: String = "") -> [String] {
-        getStringList(fileName: getFullResourceName(fileName: fileName, langCode: langCode, type: type), path: path)
+    static func getStringList(fileName: String, langCode: String, type: String = "text") -> [String] {
+        let name = getFullResourceName(fileName: fileName, langCode: langCode, type: type)
+
+        debugPrint(name)
+
+        return getStringList(fileName: getFullResourceName(fileName: fileName, langCode: langCode, type: type))
     }
 
     static func getFullResourceName(fileName: String, langCode: String, type: String) -> String {
@@ -55,7 +60,7 @@ enum ResourceUtil {
     }
 
     static func getFileTest() -> Data? {
-        guard let path2 = Bundle.main.url(forResource: "personal_rb", withExtension: "", subdirectory: "byte/personal") else {
+        guard let path2 = Bundle.main.url(forResource: "personal_rb", withExtension: "") else {
             fatalError("Could not read file")
         }
 
@@ -65,7 +70,7 @@ enum ResourceUtil {
     }
 
     static func getTextFileTest() -> String? {
-        guard let path = Bundle.main.url(forResource: "badwords", withExtension: "txt", subdirectory: "text") else {
+        guard let path = Bundle.main.url(forResource: "badwords", withExtension: "txt") else {
             fatalError("could not read file")
         }
 
@@ -75,7 +80,7 @@ enum ResourceUtil {
     }
 
     static func getByteTest() -> Data? {
-        guard let bytePath = Bundle.main.url(forResource: "twitchplays_red", withExtension: "sav", subdirectory: "saves") else {
+        guard let bytePath = Bundle.main.url(forResource: "twitchplays_red", withExtension: "sav") else {
             fatalError("Could not read file")
         }
 

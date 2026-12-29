@@ -5,7 +5,7 @@
 ## Editing
 
 - [ ] CommonEdits
-- [ ] HiddenPower
+- [x] HiddenPower
 - [x] IBattleTemplate
 - [ ] IPKMView
 - [ ] IPlugin
@@ -207,8 +207,8 @@
 - [ ] FilteredGameDataSource
 - [ ] GameDataSource
 - [ ] GameInfo
-- [/] GameLanguage (in progress, need to come up with better file solution)
-- [/] GameStrings (started, need to make more progress on GameLanguage)
+- [/] GameLanguage -- need to make decision on LanguageStorage
+- [x] GameStrings (started, need to make more progress on GameLanguage)
 - [ ] GeoLocation
 - [ ] MemoryStrings
 - [ ] MetDataSource
@@ -262,6 +262,33 @@
 - [x] ItemStorage8LA
 - [x] ItemStorage8SWSH
 - [x] ItemStorage9SV
+
+### Bags 
+
+- [/] PlayerBag
+- [/] PlayerBag1
+- [ ] PlayerBag2
+- [ ] PlayerBag3Colosseum
+- [ ] PlayerBag3E
+- [ ] PlayerBag3FRLG
+- [ ] PlayerBag3RS
+- [ ] PlayerBag3XD
+- [ ] PlayerBag4DP
+- [ ] PlayerBag4HGSS
+- [ ] PlayerBag4Pt
+- [ ] PlayerBag4Pt
+- [ ] PlayerBag5BW
+- [ ] PlayerBag5B2W2
+- [ ] PlayerBag6AO
+- [ ] PlayerBag6XY
+- [ ] PlayerBag7b
+- [ ] PlayerBag7SM
+- [ ] PlayerBag7USUM
+- [ ] PlayerBag8
+- [ ] PlayerBag8a
+- [ ] PlayerBag8b
+- [ ] PlayerBag9
+- [ ] PlayerBag9a
 
 ## Legality
 
@@ -987,7 +1014,7 @@
 - [ ] RibbonResult
 - [ ] RibbonResultList
 - [ ] RibbonRules
-- [ ] RibbonStrings
+- [x] RibbonStrings
 - [ ] RibbonVerifier
 - [ ] RibbonVerifierArguments
 - [ ] RibbonVerifierCommon3
@@ -1276,7 +1303,7 @@
 - [ ] EntityConverterResult
 - [ ] EntityConverterResultExtensions
 - [ ] EntityRejuvenationSetting
-- [ ] FormConverter
+- [/] FormConverter
 - [ ] IEntityRejuvenator
 - [x] ItemConverter
 - [x] SpeciesConverter
@@ -1456,7 +1483,7 @@
 
 - [ ] Decoration3
 - [ ] DecorationInventory3
-- [ ] EReaderBerrySettings
+- [x] EReaderBerrySettings
 - [ ] Gen3MysteryData
 - [ ] HallFame3
 - [ ] IGen3Hoenn
@@ -1833,7 +1860,7 @@
 - [ ] InventoryPouch8a
 - [ ] InventoryPouch8b
 - [ ] InventoryPouch9
-- [ ] InventoryPouchGB
+- [x] InventoryPouchGB
 
 #### Mail
 

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct InventoryPouchGB: InventoryPouch {
+class InventoryPouchGB: InventoryPouch {
     var type: InventoryType
     var info: ItemStorage
     var maxCount: Int
@@ -20,7 +20,7 @@ struct InventoryPouchGB: InventoryPouch {
         type
     }
 
-    init(type: InventoryType, storage: any ItemStorage, maxCount: Int, offset: Int, size: Int) {
+    required init(type: InventoryType, storage: any ItemStorage, maxCount: Int, offset: Int, size: Int) {
         self.type = type
         self.info = storage
         self.maxCount = maxCount
@@ -30,7 +30,7 @@ struct InventoryPouchGB: InventoryPouch {
         self.items = []
     }
 
-    mutating func getPouch(data: Data) {
+    func getPouch(data: Data) {
         let legal = info.getItems(type: type)
 
         var items = Array(repeating: getEmpty(), count: pouchDataSize)
@@ -57,9 +57,10 @@ struct InventoryPouchGB: InventoryPouch {
         }
 
         self.items = items
+        
     }
 
-    mutating func setPouch(data: inout Data) {
+    func setPouch(data: inout Data) {
         guard items.count == pouchDataSize else {
             fatalError("Item count must match pouch size.")
         }

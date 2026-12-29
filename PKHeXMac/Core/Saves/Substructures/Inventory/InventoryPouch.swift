@@ -8,7 +8,7 @@
 import Foundation
 
 /// Represents the data in a pouch pocket containing items of a similar type.
-protocol InventoryPouch: Identifiable {
+protocol InventoryPouch: AnyObject, Identifiable {
     var type: InventoryType { get set }
 
     /// Valid IDs that may be stored in the pouch
@@ -31,10 +31,10 @@ protocol InventoryPouch: Identifiable {
     init(type: InventoryType, storage: ItemStorage, maxCount: Int, offset: Int, size: Int)
 
     /// Reads the pouch from the backing `data`
-    mutating func getPouch(data: Data)
+    func getPouch(data: Data)
 
     /// Writes the pouch to the backing data
-    mutating func setPouch(data: inout Data)
+    func setPouch(data: inout Data)
 
     func getEmpty(itemID: Int, count: Int) -> InventoryItem
 }
@@ -92,28 +92,28 @@ extension InventoryPouch {
     }
 
     /// Orders ``items`` based on ``InventoryItem/count``.
-    mutating func sortByCount(isReverse: Bool = false) {
+    func sortByCount(isReverse: Bool = false) {
         items.sort(by: { item1, item2 in
             Self.compare(item1.count, item2.count, isReverse: isReverse)
         })
     }
 
     /// Orders ``items`` based on ``InventoryItem/index``.
-    mutating func sortByIndex(isReverse: Bool = false) {
+    func sortByIndex(isReverse: Bool = false) {
         items.sort(by: { item1, item2 in
             Self.compare(item1.index, item2.index, isReverse: isReverse)
         })
     }
 
     /// Orders ``items`` based on the mapping of ``InventoryItem/index`` to a `list` of names.
-    mutating func sortByNames(_ names: [String], isReverse: Bool = false) {
+    func sortByNames(_ names: [String], isReverse: Bool = false) {
         items.sort(by: { item1, item2 in
             Self.compare(item1.count, item2.count, list: names, isReverse: isReverse)
         })
     }
 
     /// Clears invalid items.
-    mutating func sanitize(maxItemID: Int) {
+    func sanitize(maxItemID: Int) {
         var counter = 0
         for index in 0 ..< items.count {
             let item = items[index]
@@ -132,7 +132,7 @@ extension InventoryPouch {
 
     /// Clears all item slots with a quantity of zero and shifts any subsequent item slot up.
     /// - remark: Originally `ClearCount0`
-    mutating func clearZeroCountItems() {
+    func clearZeroCountItems() {
         var counter = 0
         for index in 0 ..< items.count {
             if items[index].count != 0 {
@@ -149,14 +149,14 @@ extension InventoryPouch {
 
     /// Clears all items in the pouch.
     /// - remark: Omitted variants in original that accept a predicate, as they do not appear to be used.
-    mutating func removeAll() {
+    func removeAll() {
         for index in 0 ..< items.count {
             items[index].clear()
         }
     }
 
     /// Changes all item quantities to `count`, using pouch rules.
-    mutating func modifyAllCount(bag: any PlayerBag, count: Int = -1) {
+    func modifyAllCount(bag: any PlayerBag, count: Int = -1) {
         for index in 0 ..< items.count {
             if items[index].index != 0 {
                 items[index].count = bag.clamp(type: type, itemIndex: items[index].index, requestVal: count)
@@ -164,8 +164,8 @@ extension InventoryPouch {
         }
     }
 
-    mutating func giveItem(itemID: Int, bag: any PlayerBag, count: Int = -1) {
-        var adjustedCount = count <= 0 ? bag.getMaxCount(type: type, itemIndex: itemID) : count
+    func giveItem(itemID: Int, bag: any PlayerBag, count: Int = -1) {
+        let adjustedCount = count <= 0 ? bag.getMaxCount(type: type, itemIndex: itemID) : count
 
         let existingIndex = findIndexFirstMatchingSlot(itemID)
         if existingIndex != nil {
@@ -182,7 +182,7 @@ extension InventoryPouch {
         items[emptyIndex!].setNewDetails(count: bag.clamp(type: type, itemIndex: itemID, requestVal: adjustedCount))
     }
 
-    mutating func giveAllItems(_ newItemIDs: [Int], bag: any PlayerBag, count: Int = -1) {
+    func giveAllItems(_ newItemIDs: [Int], bag: any PlayerBag, count: Int = -1) {
         for index in 0 ..< items.count {
             items[index].clear()
         }
@@ -223,21 +223,21 @@ extension InventoryPouch {
 
 extension Collection where Element: InventoryPouch {
     func loadAll(data: Data) {
-        for var pouch in self {
+        for pouch in self {
             pouch.getPouch(data: data)
         }
     }
 
     func saveAll(data: inout Data) {
-        for var pouch in self {
+        for pouch in self {
             pouch.setPouch(data: &data)
         }
     }
 }
 
-struct NullPouch: InventoryPouch {
+class NullPouch: InventoryPouch {
     let id = "NullPouch"
-    
+
     var type: InventoryType
 
     var info: any ItemStorage
@@ -250,7 +250,16 @@ struct NullPouch: InventoryPouch {
 
     var items: [InventoryItem]
 
-    init(type: InventoryType) {
+    required init(type: InventoryType, storage: any ItemStorage, maxCount: Int, offset: Int, size: Int) {
+        self.type = type
+        self.info = storage
+        self.maxCount = maxCount
+        self.offset = offset
+        self.pouchDataSize = size
+        self.items = []
+    }
+
+    convenience init(type: InventoryType) {
         self.init(type: type, storage: NullItemStorage(), maxCount: 0, offset: 0, size: 0)
     }
 
