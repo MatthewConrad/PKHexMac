@@ -1,9 +1,9 @@
-﻿
+
 Zafiro
 Rubí
 Esmeralda
-RojoFuego
-VerdeHoja
+Rojo Fuego
+Verde Hoja
 
 Oro HeartGold
 Plata SoulSilver
@@ -14,7 +14,7 @@ Platino
 
 
 Colosseum/XD
-
+Battle Revolution
 
 
 
@@ -50,3 +50,9 @@ Diamante Brillante
 Perla Reluciente
 Escarlata
 Púrpura
+Leyendas: Z-A
+Champions
+Viento
+Oleaje
+Rojo Fuego [NX]
+Verde Hoja [NX]
