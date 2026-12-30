@@ -139,7 +139,7 @@ enum LocationsHOME {
             return LocationRemapState.Remapped
         }
 
-        let generation = original.generation()
+        let generation = original.generation
         if generation < 8 {
             return LocationRemapState.Original
         } else if generation == 8 {

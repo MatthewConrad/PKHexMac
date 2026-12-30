@@ -109,7 +109,7 @@ extension PKMProtocol {
     }
 
     var format: UInt8 {
-        UInt8(self.context.generation())
+        UInt8(self.context.generation)
     }
 
     var statNature: Nature {

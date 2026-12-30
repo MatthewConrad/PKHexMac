@@ -182,7 +182,7 @@ enum HiddenPower {
         var bestIndexFlaws = 6
         
         repeat {
-            var flaws = getFlawedBitCount(ivs: ivs, bitValue: index)
+            let flaws = getFlawedBitCount(ivs: ivs, bitValue: index)
             if flaws >= bestIndexFlaws {
                 continue
             }

@@ -17,46 +17,42 @@ struct ContentView: View {
         var id: AppArea { self }
     }
     
-    @State private var selectedItem: AppArea? = AppArea.party
+    @State private var selectedItem: AppArea? = .party
+    @Environment(Sav1.self) private var redSave
+    @Environment(GameStrings.self) private var gameStrings
     
     var body: some View {
-        let saveFile = ResourceUtil.getByteTest()
-        
-        let redSave = Sav1(buffer: saveFile!)
-        let gameStrings = GameStrings(languagePrefix: "en")
-        
         NavigationSplitView {
             List(selection: $selectedItem) {
                 ForEach(AppArea.allCases) { area in
-                    NavigationLink {
-                        VStack {
-                            Text(area.rawValue)
-                            Text("\(saveFile?.span.count ?? 0)")
-                            Text("\(redSave.OT)")
-                            
-                            ForEach(0 ..< 6) { index in
-                                Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
-                            }
-                            
-                            Text("Pouches: \(redSave.inventory.pouches.count)")
-                            
-                            ForEach(redSave.inventory.pouches) { pouch in
-                                Text("Pouch: \(pouch.type) (\(pouch.count) items)")
-                                ForEach(pouch.items) { item in
-                                    if item.count > 0 {
-                                        Text("Item: \(gameStrings.g1Items[item.index] ?? "Unknown") x\(item.count)")
-                                    }
-                                }
-                            }
-                        }
-                    } label: {
-                        Text(area.rawValue)
-                    }.tag(area.rawValue)
+                    NavigationLink(area.rawValue, value: area)
                 }
             }
             
         } detail: {
-            Text("Pick something")
+            if let area = selectedItem {
+                VStack {
+                    Text(area.rawValue)
+                    Text("\(redSave.OT)")
+                    
+                    ForEach(0 ..< 6) { index in
+                        Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
+                    }
+                    
+                    Text("Pouches: \(redSave.inventory.pouches.count)")
+                    
+                    ForEach(redSave.inventory.pouches) { pouch in
+                        Text("Pouch: \(pouch.type) (\(pouch.count) items)")
+                        ForEach(pouch.items) { item in
+                            if item.count > 0 {
+                                Text("Item: \(gameStrings.g1Items[item.index] ?? "Unknown") x\(item.count)")
+                            }
+                        }
+                    }
+                }
+            } else {
+                Text("Pick something")
+            }
         }
     }
 }

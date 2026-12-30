@@ -24,7 +24,7 @@ enum HeldItemLumpImage: Int, CaseIterable, Comparable {
 
     /// Checks if the `item` should show a lumped sprite.
     static func getIsLump(item: Int, context: EntityContext) -> HeldItemLumpImage {
-        let gen = context.generation()
+        let gen = context.generation
 
         return if gen <= 4 && (0328...0419).contains(item) {
             // Gen 2/3/4 TM

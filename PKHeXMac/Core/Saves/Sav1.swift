@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Sav1: SaveFile, LanguageDeviantSave {
+@Observable class Sav1: SaveFile, LanguageDeviantSave {
     var buffer: Data
     
     /// Chunk of memory to store unpacked box, party, etc. data
@@ -111,7 +111,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         // unpack day care
     }
     
-    init(language: LanguageID, version: GameVersion = .RBY) {
+    convenience init(language: LanguageID, version: GameVersion = .RBY) {
         let buffer = Data(capacity: SaveSize.gen1)
         
         self.init(buffer: buffer, language: language, version: version, isExportable: false)
@@ -264,11 +264,11 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         getDexFlag(region: offsets.dexCaught, species: species)
     }
     
-    mutating func setIsSeen(species: Species, isSeen: Bool) {
+    func setIsSeen(species: Species, isSeen: Bool) {
         setDexFlag(region: offsets.dexSeen, species: species, value: isSeen)
     }
     
-    mutating func setIsCaught(species: Species, isCaught: Bool) {
+    func setIsCaught(species: Species, isCaught: Bool) {
         setDexFlag(region: offsets.dexCaught, species: species, value: isCaught)
     }
     
@@ -357,7 +357,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
     
     func setPKM(pk: inout PKMProtocol, isParty: Bool) {}
     
-    mutating func setDex(pk: PKMProtocol) {
+    func setDex(pk: PKMProtocol) {
         let species = pk.species
         if !canSetDex(species) {
             return
@@ -367,7 +367,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         setIsCaught(species: species, isCaught: true)
     }
     
-    mutating func setRecord(pk: PKMProtocol) {}
+    func setRecord(pk: PKMProtocol) {}
     
     // MARK: Party Data
     
@@ -468,7 +468,7 @@ struct Sav1: SaveFile, LanguageDeviantSave {
         return getFlag(offset: region + offset, bitIndex: bit & 7)
     }
     
-    mutating func setDexFlag(region: Int, species: Species, value: Bool) {
+    func setDexFlag(region: Int, species: Species, value: Bool) {
         let bit = species.rawValue - 1
         let offset = bit >> 3
         setFlag(offset: region + offset, bitIndex: bit & 7, value: value)

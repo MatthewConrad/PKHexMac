@@ -279,7 +279,7 @@ enum Sanitizer {
     static func sanitizeMetGen6(_ set: inout LocationSet6, lang: LanguageID, npc: String, eggName: String) {
         // Add in the sub-location if available.
         for index in stride(from: 8, through: 136, by: 2) {
-            var nextLoc = set.met0[index + 1]
+            let nextLoc = set.met0[index + 1]
             if nextLoc.count != 0 {
                 set.met0[index + 1] = ""
                 set.met0[index] += " (\(nextLoc))"
@@ -314,7 +314,7 @@ enum Sanitizer {
                 continue // Skip unused Island names
             }
 
-            var nextLoc = set.met0[index + 1]
+            let nextLoc = set.met0[index + 1]
             if nextLoc.count != 0 {
                 set.met0[index + 1] = ""
                 set.met0[index] += " (\(nextLoc))"
@@ -362,7 +362,7 @@ enum Sanitizer {
     static func sanitizeMetGen8(_ set: inout LocationSet6, npc: String, eggName: String) {
         // Sw/Sh duplicates
         for index in stride(from: 88, to: set.met0.count, by: 2) {
-            var nextLoc = set.met0[index + 1]
+            let nextLoc = set.met0[index + 1]
             if nextLoc.count != 0 {
                 set.met0[index + 1] = ""
                 set.met0[index] += " (\(nextLoc))"
@@ -546,7 +546,7 @@ enum Sanitizer {
                 continue
             }
 
-            var count = counts[key] ?? 0
+            let count = counts[key] ?? 0
 
             if count > 0 {
                 list[index] += " (\(count + 1))"

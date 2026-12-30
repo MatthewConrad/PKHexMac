@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct GameStrings: BasicStrings {
+@Observable class GameStrings: BasicStrings {
     // MARK: PKM Info
     
     var species: [String]
@@ -47,13 +47,21 @@ struct GameStrings: BasicStrings {
     
     // MARK: Met Locations
 
-    var locationsGen2, locationsGen3, locationsCXD: LocationSet0
+    var locationsGen2: LocationSet0
+    var locationsGen3: LocationSet0
+    var locationsCXD: LocationSet0
     
     var locationsGen4: LocationSet4
     
-    var locationsGen5, locationsGen6, locationsGen7, locationsGen7b: LocationSet6
-    var locationsGen8, locationsGen8a, locationsGen8b: LocationSet6
-    var locationsGen9, locationsGen9a: LocationSet6
+    var locationsGen5: LocationSet6
+    var locationsGen6: LocationSet6
+    var locationsGen7: LocationSet6
+    var locationsGen7b: LocationSet6
+    var locationsGen8: LocationSet6
+    var locationsGen8a: LocationSet6
+    var locationsGen8b: LocationSet6
+    var locationsGen9: LocationSet6
+    var locationsGen9a: LocationSet6
     
     // MARK: Miscellaneous
     
@@ -108,45 +116,56 @@ struct GameStrings: BasicStrings {
         
         let get = GameStrings.generateGetForPrefix(languagePrefix)
         
-        species = get("species")
-        items = get("items")
+        let speciesList = get("Species")
+        species = speciesList
         
-        moves = get("moves")
+        let itemsList = get("Items")
+        items = itemsList
+        
+        var movesList = get("Moves")
+        
         for index in 622 ..< 658 {
+            debugPrint("fuck? \(index) | count \(movesList.count)")
             let isPhysicalZMove = (index & 1) == 0
-            moves[index] += isPhysicalZMove ? " (P)" : " (S)"
+            movesList[index] += isPhysicalZMove ? " (P)" : " (S)"
         }
         
-        abilities = get("abilities")
-        types = get("types")
-        natures = get("natures")
-        forms = get("forms")
-        eggName = species[0]
+        moves = movesList
         
-        memories = get("memories")
-        generalLocations = get("genloc")
-        feelingsGen6 = get("feeling6")
-        feelingsGen8 = get("feeling8")
-        intensities = get("intensity")
+        abilities = get("Abilities")
+        types = get("Types")
+        natures = get("Natures")
+        forms = get("Forms")
+        eggName = speciesList[0]
         
-        trainingBags = get("trainingbag")
-        trainingStages = get("supertraining")
-        characteristics = get("characteristics")
+        memories = get("Memories")
+        generalLocations = get("GenLoc")
+        feelingsGen6 = get("Feeling6")
+        feelingsGen8 = get("Feeling")
+        intensities = get("Intensity")
         
-        groundTileTypes = get("groundtile")
+        trainingBags = get("TrainingBag")
+        trainingStages = get("SuperTraining")
+        characteristics = get("Character")
+        
+        groundTileTypes = get("GroundTile")
         
         let ballIDs = GameStrings.ballItemIDs
-        balls = Array(repeating: "", count: ballIDs.count)
+        var ballsList = Array(repeating: "", count: ballIDs.count)
         for index in 0 ..< ballIDs.count {
-            balls[index] = items[ballIDs[index]]
+            ballsList[index] = itemsList[ballIDs[index]]
         }
         
-        games = get("games")
-        pokeBlocks = get("pokeblock")
-        ribbons = get("ribbons")
+        balls = ballsList
         
-        wallpaperNames = get("wallpaper")
-        puffs = get("puff")
+        games = get("Games")
+        pokeBlocks = get("Pokeblock")
+        
+        let ribbonsList = get("Ribbons")
+        ribbons = ribbonsList
+        
+        wallpaperNames = get("Wallpaper")
+        puffs = get("Puff")
         walkerCourses = get("walkercourses")
         
         undergroundGoods = get("uggoods")
@@ -175,10 +194,11 @@ struct GameStrings: BasicStrings {
         g2Items = get("ItemsG2")
         g3Items = get("ItemsG3")
         
-        g3Items = get("ItemsG3")
-        g3ColoItems = GameStrings.combineGen3GCItems(gen3Items: g3Items, gcItems: get("ItemsG3Colosseum"))
-        g3XDItems = GameStrings.combineGen3GCItems(gen3Items: g3Items, gcItems: get("ItemsG3XD"))
-        g4Items = GameStrings.combineGen4MailItems(items: items, mailItems: get("Mail4"))
+        let g3ItemsList = get("ItemsG3")
+        g3Items = g3ItemsList
+        g3ColoItems = GameStrings.combineGen3GCItems(gen3Items: g3ItemsList, gcItems: get("ItemsG3Colosseum"))
+        g3XDItems = GameStrings.combineGen3GCItems(gen3Items: g3ItemsList, gcItems: get("ItemsG3XD"))
+        g4Items = GameStrings.combineGen4MailItems(items: itemsList, mailItems: get("Mail4"))
         
         locationsGen2 = LocationSet0(met0: get("gsc_00000"))
         locationsGen3 = LocationSet0(met0: get("rsefrlg_00000"))
@@ -190,20 +210,22 @@ struct GameStrings: BasicStrings {
         locationsGen4 = GameStrings.getGen4Locations("hgss", get: get)
         locationsGen5 = GameStrings.getGen6Locations("bw2", get: get)
         locationsGen6 = GameStrings.getGen6Locations("xy", get: get)
-        locationsGen7 = GameStrings.getGen6Locations("sm", get: get)
-        locationsGen7b = GameStrings.getGen6Locations("gg", met3: locationsGen7.met3, met6: locationsGen7.met6, get: get)
+        
+        let locGen7 = GameStrings.getGen6Locations("sm", get: get)
+        locationsGen7 = locGen7
+        locationsGen7b = GameStrings.getGen6Locations("gg", met3: locGen7.met3, met6: locGen7.met6, get: get)
         locationsGen8 = GameStrings.getGen6Locations("swsh", get: get)
         locationsGen8a = GameStrings.getGen6Locations("la", get: get)
         locationsGen8b = GameStrings.getGen6Locations("bdsp", get: get)
         locationsGen9 = GameStrings.getGen6Locations("sv", get: get)
         locationsGen9a = GameStrings.getGen6Locations("za", get: get)
         
-        ribbonStrings = RibbonStrings(lines: ribbons)
+        ribbonStrings = RibbonStrings(lines: ribbonsList)
         
         sanitize()
     }
     
-    mutating func sanitize() {
+    func sanitize() {
         Sanitizer.sanitizeItemNames(&items, lang: language)
         Sanitizer.sanitizeItemsColosseum(&g3ColoItems)
         
@@ -249,7 +271,7 @@ struct GameStrings: BasicStrings {
     func getItemStrings8b() -> [String] {
         var strings = Array(items)
         
-        var tm = strings[419].prefix(2)
+        let tm = strings[419].prefix(2)
         
         for index in 420 ... 427 {
             strings[index] = "\(tm)\(index - 420 + 93)"

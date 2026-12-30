@@ -35,7 +35,7 @@ protocol FormArgument {
 extension FormArgument {
     /// Gets the maximum value the FormArgument can be.
     static func getFormArgumentMax(species: Species, form: UInt8, context: EntityContext) -> Int {
-        let gen = context.generation()
+        let gen = context.generation
 
         if gen <= 5 {
             return 0
@@ -117,7 +117,7 @@ extension FormArgument {
         let maxVal = Self.getFormArgumentMax(species: species, form: form, context: context)
         self.formArgumentRemain = UInt8(value)
 
-        if context.generation() >= 8 {
+        if context.generation >= 8 {
             if value == maxVal || (value == 0 && species == .Hoopa && form == 1) {
                 self.formArgumentElapsed = 0
                 self.formArgumentMaximum = 0

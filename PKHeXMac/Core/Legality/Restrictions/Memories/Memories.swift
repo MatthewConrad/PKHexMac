@@ -35,7 +35,7 @@ enum Memories {
     }
 
     static func getContext(context: EntityContext) -> MemoryContext {
-        let gen = context.generation()
+        let gen = context.generation
 
         return if gen <= 7 {
             MemoryContext6.instance

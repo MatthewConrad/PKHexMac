@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
+protocol SaveFile: AnyObject, TrainerInfo, GameValueLimitable, StringConvertable {
     associatedtype Bag: PlayerBag
     associatedtype Table: PersonalTable
     associatedtype Save: SaveFile
@@ -45,8 +45,8 @@ protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
 
     func getIsSeen(species: Species) -> Bool
     func getIsCaught(species: Species) -> Bool
-    mutating func setIsSeen(species: Species, isSeen: Bool)
-    mutating func setIsCaught(species: Species, isCaught: Bool)
+    func setIsSeen(species: Species, isSeen: Bool)
+    func setIsCaught(species: Species, isCaught: Bool)
 
     // MARK: Slot Writing & Storage
 
@@ -76,8 +76,8 @@ protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
     func conditionForSlot(pk: inout PKMProtocol, isParty: Bool) -> EntityWriteChanges
 
     func setPKM(pk: inout PKMProtocol, isParty: Bool)
-    mutating func setDex(pk: PKMProtocol)
-    mutating func setRecord(pk: PKMProtocol)
+    func setDex(pk: PKMProtocol)
+    func setRecord(pk: PKMProtocol)
 
     /// Serializes `pk` into a party slot span. When `isRaw`, writes verbatim without refreshing checksum
     func writeSlotParty(pk: PKMProtocol, destination: inout Data, isRaw: Bool)
@@ -103,7 +103,7 @@ protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
 
     /// Writes `pk` to the party slot at `index` according to `settings`, returning bitflags describing any automatic
     /// modifications that were applied
-    mutating func setPartySlotAtIndex(pk: inout PKMProtocol, index: Int, settings: EntityImportSettings) -> EntityWriteChanges
+    func setPartySlotAtIndex(pk: inout PKMProtocol, index: Int, settings: EntityImportSettings) -> EntityWriteChanges
 
     // MARK: Box Data
 
@@ -126,7 +126,7 @@ protocol SaveFile: TrainerInfo, GameValueLimitable, StringConvertable {
     // MARK: Flags
 
     func getFlag(offset: Int, bitIndex: Int) -> Bool
-    mutating func setFlag(offset: Int, bitIndex: Int, value: Bool)
+    func setFlag(offset: Int, bitIndex: Int, value: Bool)
 }
 
 extension SaveFile {
@@ -159,7 +159,7 @@ extension SaveFile {
 
     // MARK: Container handling
 
-    mutating func setData(input: [UInt8], offset: Int) {
+    func setData(input: [UInt8], offset: Int) {
         buffer.replaceSubrange(offset..., with: input)
         state.isEdited = true
     }
@@ -202,7 +202,7 @@ extension SaveFile {
         return .none
     }
 
-    mutating func applyWriteFlags(pk: inout PKMProtocol, isParty: Bool, flags: EntityImportFlags) -> EntityWriteChanges {
+    func applyWriteFlags(pk: inout PKMProtocol, isParty: Bool, flags: EntityImportFlags) -> EntityWriteChanges {
         if pk.species == .None || flags == .none {
             return .none
         }
@@ -266,7 +266,7 @@ extension SaveFile {
         writeSlotStored(pk: pk, destination: &destination, isRaw: isRaw)
     }
 
-    mutating func writeEntityToSlot(pk: inout PKMProtocol, data: inout Data, kind: SlotWriteKind, isParty: Bool, settings: EntityImportSettings) -> EntityWriteChanges {
+    func writeEntityToSlot(pk: inout PKMProtocol, data: inout Data, kind: SlotWriteKind, isParty: Bool, settings: EntityImportSettings) -> EntityWriteChanges {
         // TODO: check that PKM is correct type for save file?
 
         let flags = settings.resolve(defaults: defaultImportFlags)
@@ -318,17 +318,17 @@ extension SaveFile {
         partyBuffer[getPartyOffset(slot: index)...]
     }
 
-    mutating func setPartySlotBuffer(newData: Data, index: Int) {
+    func setPartySlotBuffer(newData: Data, index: Int) {
         let offset = getPartyOffset(slot: index)
 
         partyBuffer.replaceSubrange(offset ..< offset + sizePartySlot, with: newData)
     }
 
-    mutating func setPartyBuffer(newData: Data, index: Int) {
+    func setPartyBuffer(newData: Data, index: Int) {
         partyBuffer.replaceSubrange(getPartyOffset(slot: index)..., with: newData)
     }
 
-    mutating func setPartyData(pks: [PKMProtocol], settings: EntityImportSettings) {
+    func setPartyData(pks: [PKMProtocol], settings: EntityImportSettings) {
         if pks.count > maxPartyCount {
             fatalError("Expected 0-6, got \(pks.count)")
         }
@@ -369,7 +369,7 @@ extension SaveFile {
     }
 
     /// Writes raw at-rest bytes directly into the party slot at `index` without adaptation, conditioning, etc.
-    mutating func setPartySlotRaw(source: Data, index: Int, updatePartyCount: Bool = true) {
+    func setPartySlotRaw(source: Data, index: Int, updatePartyCount: Bool = true) {
         guard index <= maxPartyCount else {
             fatalError("Party index must be less than \(maxPartyCount)")
         }
@@ -403,7 +403,7 @@ extension SaveFile {
 
     /// Restores a raw snapshot without running adapation, conditioning, etc.
     /// - remark: Originally `RestorePartyRaw`
-    mutating func restorePartyRawFromSnapshot(slots: Data, count: Int) {
+    func restorePartyRawFromSnapshot(slots: Data, count: Int) {
         guard slots.count < maxPartyCount * sizePartySlot else {
             fatalError("Raw slots Data exceeded size of party buffer")
         }
@@ -419,7 +419,7 @@ extension SaveFile {
     }
 
     /// Swaps two occupied party slots at the byte level with other modification
-    mutating func swapPartySlots(slot1: Int, slot2: Int) -> Bool {
+    func swapPartySlots(slot1: Int, slot2: Int) -> Bool {
         guard hasParty else {
             return false
         }
@@ -439,7 +439,7 @@ extension SaveFile {
     }
 
     /// Reorders an occupied party slot to `destination` (clamped to the occupied party range) by shifting slot bytes verbatim
-    mutating func movePartySlot(source: Int, destination: Int) -> Bool {
+    func movePartySlot(source: Int, destination: Int) -> Bool {
         guard hasParty else {
             return false
         }
@@ -470,11 +470,11 @@ extension SaveFile {
         return true
     }
 
-    mutating func setSlotFormatParty(pk: inout PKMProtocol, data: inout Data, settings: EntityImportSettings) -> EntityWriteChanges {
+    func setSlotFormatParty(pk: inout PKMProtocol, data: inout Data, settings: EntityImportSettings) -> EntityWriteChanges {
         writeEntityToSlot(pk: &pk, data: &data, kind: .party, isParty: true, settings: settings)
     }
 
-    mutating func setPartySlotAtIndex(pk: inout PKMProtocol, index: Int, settings: EntityImportSettings) -> EntityWriteChanges {
+    func setPartySlotAtIndex(pk: inout PKMProtocol, index: Int, settings: EntityImportSettings) -> EntityWriteChanges {
         if index > maxPartyCount - 1 {
             fatalError("Cannot set party slot outside of max party size")
         }
@@ -493,7 +493,7 @@ extension SaveFile {
         return .none
     }
 
-    mutating func deletePartySlot(index: Int) {
+    func deletePartySlot(index: Int) {
         let newCount = partyCount - 1
         if index > newCount {
             return
@@ -538,7 +538,7 @@ extension SaveFile {
         FlagUtil.getFlag(data: buffer, offset: offset, bitIndex: bitIndex)
     }
 
-    mutating func setFlag(offset: Int, bitIndex: Int, value: Bool) {
+    func setFlag(offset: Int, bitIndex: Int, value: Bool) {
         FlagUtil.setFlag(data: &buffer, offset: offset, bitIndex: bitIndex, value: value)
         state.isEdited = true
     }

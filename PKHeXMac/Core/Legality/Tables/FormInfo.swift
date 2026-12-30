@@ -160,7 +160,7 @@ enum FormInfo {
         if [.Deerling, .Sawsbuck].contains(species) {
             return if origin == .gen5 {
                 true // BW, B2W2 change via seasons
-            } else if current.generation() >= 8 {
+            } else if current.generation >= 8 {
                 true // SV change via in-game province on startup
             } else {
                 false
