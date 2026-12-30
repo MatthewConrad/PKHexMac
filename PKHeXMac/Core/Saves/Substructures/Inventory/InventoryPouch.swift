@@ -9,6 +9,8 @@ import Foundation
 
 /// Represents the data in a pouch pocket containing items of a similar type.
 protocol InventoryPouch: AnyObject, Identifiable {
+    var id: String { get }
+    
     var type: InventoryType { get set }
 
     /// Valid IDs that may be stored in the pouch

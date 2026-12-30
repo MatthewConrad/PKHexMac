@@ -16,8 +16,8 @@ class InventoryPouchGB: InventoryPouch {
     var pouchDataSize: Int
     var items: [InventoryItem]
 
-    var id: InventoryType {
-        type
+    var id: String {
+        String(describing: type)
     }
 
     required init(type: InventoryType, storage: any ItemStorage, maxCount: Int, offset: Int, size: Int) {
@@ -57,7 +57,6 @@ class InventoryPouchGB: InventoryPouch {
         }
 
         self.items = items
-        
     }
 
     func setPouch(data: inout Data) {

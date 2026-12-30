@@ -1913,6 +1913,7 @@
 		FFCFD49130E424AF00FC80DB /* RibbonStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFD49030E424AF00FC80DB /* RibbonStrings.swift */; };
 		FFCFD49330E4283100FC80DB /* HiddenPower.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFD49230E4283100FC80DB /* HiddenPower.swift */; };
 		FFCFD49530E43D0C00FC80DB /* Sanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFD49430E43D0C00FC80DB /* Sanitizer.swift */; };
+		FFCFD49D30E496AA00FC80DB /* ItemsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFCFD49C30E496AA00FC80DB /* ItemsView.swift */; };
 		FFDA55CE2B9E1DF000376E0E /* Ganbaru.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */; };
 		FFDA55D02B9E27F500376E0E /* BattleStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55CF2B9E27F500376E0E /* BattleStats.swift */; };
 		FFDA55D22B9E332600376E0E /* Gigantamaxable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */; };
@@ -3911,6 +3912,7 @@
 		FFCFD49030E424AF00FC80DB /* RibbonStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RibbonStrings.swift; sourceTree = "<group>"; };
 		FFCFD49230E4283100FC80DB /* HiddenPower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenPower.swift; sourceTree = "<group>"; };
 		FFCFD49430E43D0C00FC80DB /* Sanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sanitizer.swift; sourceTree = "<group>"; };
+		FFCFD49C30E496AA00FC80DB /* ItemsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemsView.swift; sourceTree = "<group>"; };
 		FFDA55CD2B9E1DF000376E0E /* Ganbaru.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ganbaru.swift; sourceTree = "<group>"; };
 		FFDA55CF2B9E27F500376E0E /* BattleStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleStats.swift; sourceTree = "<group>"; };
 		FFDA55D12B9E332600376E0E /* Gigantamaxable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gigantamaxable.swift; sourceTree = "<group>"; };
@@ -4316,6 +4318,7 @@
 		FF4A9D5A2B71BD1E00C4B5F5 /* PKHeXMac */ = {
 			isa = PBXGroup;
 			children = (
+				FFCFD49B30E4968600FC80DB /* Views */,
 				FF4A9D642B71BD1F00C4B5F5 /* PKHeXMac.entitlements */,
 				FF4A9D5D2B71BD1E00C4B5F5 /* ContentView.swift */,
 				FF4A9D5B2B71BD1E00C4B5F5 /* PKHeXMacApp.swift */,
@@ -7094,6 +7097,14 @@
 			path = saves;
 			sourceTree = "<group>";
 		};
+		FFCFD49B30E4968600FC80DB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FFCFD49C30E496AA00FC80DB /* ItemsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		FFDA55D92B9E341000376E0E /* Abstractions */ = {
 			isa = PBXGroup;
 			children = (
@@ -9333,6 +9344,7 @@
 				FF31D31F2B74777700EB420C /* ResourceUtil.swift in Sources */,
 				FF5067FE2B8A4C1900DF64A8 /* ItemStorage6.swift in Sources */,
 				FF0CAC012C3A320F0061F415 /* EvolutionForwardPersonal.swift in Sources */,
+				FFCFD49D30E496AA00FC80DB /* ItemsView.swift in Sources */,
 				FFDA56412BCCC72700376E0E /* LevelRange.swift in Sources */,
 				FF0CAC0E2C3C6F300061F415 /* EvolutionReversal.swift in Sources */,
 				FF31D31B2B7470A600EB420C /* GameLanguage.swift in Sources */,

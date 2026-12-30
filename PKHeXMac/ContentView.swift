@@ -31,22 +31,16 @@ struct ContentView: View {
             
         } detail: {
             if let area = selectedItem {
-                VStack {
-                    Text(area.rawValue)
-                    Text("\(redSave.OT)")
-                    
-                    ForEach(0 ..< 6) { index in
-                        Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
-                    }
-                    
-                    Text("Pouches: \(redSave.inventory.pouches.count)")
-                    
-                    ForEach(redSave.inventory.pouches) { pouch in
-                        Text("Pouch: \(pouch.type) (\(pouch.count) items)")
-                        ForEach(pouch.items) { item in
-                            if item.count > 0 {
-                                Text("Item: \(gameStrings.g1Items[item.index] ?? "Unknown") x\(item.count)")
-                            }
+                switch area {
+                case .items:
+                    ItemsView(bag: redSave.inventory)
+                default:
+                    VStack {
+                        Text(area.rawValue)
+                        Text("\(redSave.OT)")
+                        
+                        ForEach(0 ..< 6) { index in
+                            Text("\(redSave.getPartySlot(index: index).species) - \(redSave.getPartySlot(index: index).species.rawValue)")
                         }
                     }
                 }
