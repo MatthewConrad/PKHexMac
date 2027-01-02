@@ -8,9 +8,21 @@
 import Foundation
 import System
 
+enum SaveExtensions {
+    static let custom: [String] = [
+        "sav", // standard,
+        "dat", // Virtual Console data
+        "gci", // Dolphin GameCubeImage
+        "dsv", // DeSuMe
+        "srm", // RetroArch
+        "fla", // flash
+        "SaveRAM" // BizHawk
+    ]
+}
+
 /// Tracks information about where a `SaveFile` originated from, and provides logic for saving to a file.
-struct SaveFileMetadata {
-    let save: any SaveFile?
+struct SaveFileMetadata<Pk: PKMProtocol> {
+    let save: SaveFile<Pk>?
     
     /// Full path where `save` originated from.
     var filePath: FilePath?
@@ -40,16 +52,6 @@ struct SaveFileMetadata {
         ".bak" // TODO: interpolate save.shortSummary
     }
     
-    static let customSaveExtensions: [String] = [
-        "sav", // standard,
-        "dat", // Virtual Console data
-        "gci", // Dolphin GameCubeImage
-        "dsv", // DeSuMe
-        "srm", // RetroArch
-        "fla", // flash
-        "SaveRAM" // BizHawk
-    ]
-    
     /// File dialog filter to help save the file.
     var filter: String {
         let noFilter = "All Files|*.*"
@@ -63,7 +65,7 @@ struct SaveFileMetadata {
         return "|*\(other)|\(noFilter)" // TODO: interpolate save.getType().name, other
     }
 
-    init(save: any SaveFile?) {
+    init(save: SaveFile<Pk>?) {
         self.save = save
     }
     
@@ -176,7 +178,7 @@ struct SaveFileMetadata {
         return flags
     }
     
-    func cloneInternal(saveFile: any SaveFile) -> SaveFileMetadata {
+    func cloneInternal(saveFile: SaveFile<Pk>) -> SaveFileMetadata {
         var clone = SaveFileMetadata(save: saveFile)
         clone.filePath = filePath
         clone.fileName = fileName

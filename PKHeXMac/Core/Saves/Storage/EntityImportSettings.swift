@@ -41,6 +41,8 @@ struct EntityImportFlags: OptionSet {
 
     /// All automatic adaptation, conditioning, checksum refresh, Pokedex, and record updates enabled.
     static let all: EntityImportFlags = [.adapt, .condition, .checksum, .dex, .records]
+
+    static var defaultFlags: EntityImportFlags = .all
 }
 
 /// Per-operation override mask over ``SaveFile/defaultImportFlags`` when adapting or writing a ``PKMProtocol``
@@ -61,6 +63,8 @@ struct EntityImportSettings {
     /// Enables all automatic modifications.
     static let all: EntityImportSettings = .init(enable: .all, disable: .none)
 
+    static let defaultSettings: EntityImportSettings = fromFlags(EntityImportFlags.defaultFlags)
+
     /// Creates settings explicitly forcing every flag to match `flags`, disabling any flag not set
     static func fromFlags(_ flags: EntityImportFlags) -> EntityImportSettings {
         .init(enable: flags, disable: .all.subtracting(flags))
@@ -80,4 +84,6 @@ struct EntityImportSettings {
     func resolve(defaults: EntityImportFlags) -> EntityImportFlags {
         [defaults.subtracting(disable), enable]
     }
+
+    // TODO: ToString()
 }

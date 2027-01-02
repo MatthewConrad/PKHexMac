@@ -1454,7 +1454,7 @@
 - [X] EntityImportSettings
 - [X] EntityWriteChanges
 - [ ] SlotPointerUtil
-- [ ] StorageSlotSource
+- [X] StorageSlotSource
 
 ### Substructures
 
@@ -1872,8 +1872,8 @@
 
 #### Misc
 
-- [ ] IBoxDetailName
-- [ ] IBoxDetailWallpaper
+- [X] IBoxDetailName
+- [X] IBoxDetailWallpaper
 - [ ] IChatter
 - [ ] IGameSync
 - [ ] IPokeGroup

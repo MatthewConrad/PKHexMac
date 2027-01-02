@@ -76,3 +76,62 @@ extension PersonalInfo {
         }
     }
 }
+
+struct BasePersonalInfo: PersonalInfo {
+    func write() -> [UInt8] {
+        []
+    }
+
+    var gender: Int = 0
+
+    var expGrowth: Int = 0
+
+    var HP: Int = 0
+    var ATK: Int = 0
+    var DEF: Int = 0
+    var SPA: Int = 0
+    var SPD: Int = 0
+    var SPE: Int = 0
+    var EV_HP: Int = 0
+    var EV_ATK: Int = 0
+    var EV_DEF: Int = 0
+    var EV_SPA: Int = 0
+    var EV_SPD: Int = 0
+    var EV_SPE: Int = 0
+
+    var formStatsIndex: Int = 0
+
+    let abilityCount: Int = 0
+
+    func getIndex(ability: Ability) -> Int {
+        0
+    }
+
+    func getAbility(index: Int) -> Ability {
+        .None
+    }
+
+    func getAbilities() -> [Ability] {
+        []
+    }
+
+    var group1: Int = 0
+    var group2: Int = 0
+
+    var baseEXP: Int = 0
+
+    var hatchCycles: Int = 0
+    var catchRate: Int = 0
+    var escapeRate: Int = 0
+
+    var baseFriendship: Int = 0
+
+    var type1: Int = 0
+    var type2: Int = 0
+
+    var evoStage: Int = 0
+
+    var color: Int = 0
+    var height: Int = 0
+    var weight: Int = 0
+}

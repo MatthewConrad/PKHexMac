@@ -8,6 +8,11 @@
 import Foundation
 
 struct PK1: PKMProtocol, PersonalType {
+    let uuid: UUID = .init()
+    var id: String {
+        uuid.uuidString
+    }
+    
     var abilityNumber: Int
     
     let format: Int
@@ -100,7 +105,7 @@ struct PK1: PKMProtocol, PersonalType {
     
     let sizeStored: Int
     
-    let personalInfo: any PersonalInfo
+    let personalInfo: PersonalInfo1
     
     var buffer: Data
     

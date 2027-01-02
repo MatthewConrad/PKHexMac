@@ -28,6 +28,9 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
+         contextName = "GameStrings.initialize():GameStrings.swift">
+      </ContextState>
+      <ContextState
          contextName = "PK1.init(data:trainerData:nicknameData:):PK1.swift">
          <PersistentStrings>
             <PersistentString
@@ -68,6 +71,23 @@
          </PersistentStrings>
       </ContextState>
       <ContextState
+         contextName = "BaseSaveFile.getPartySlot(buffer:):SaveFile.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "buffer.startIndex">
+            </PersistentString>
+            <PersistentString
+               value = "buffer[buffer.startIndex]">
+            </PersistentString>
+            <PersistentString
+               value = "sizeParty">
+            </PersistentString>
+            <PersistentString
+               value = "buffer.prefix(upTo: 69)">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
          contextName = "Sav1.getPKM(data:):Sav1.swift">
          <PersistentStrings>
             <PersistentString
@@ -100,6 +120,17 @@
       </ContextState>
       <ContextState
          contextName = "Collection&lt;&gt;.loadAll(data:):InventoryPouch.swift">
+      </ContextState>
+      <ContextState
+         contextName = "BaseSaveFile.getPartyBuffer(index:):SaveFile.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "slice.startIndex">
+            </PersistentString>
+            <PersistentString
+               value = "slice[16560]">
+            </PersistentString>
+         </PersistentStrings>
       </ContextState>
       <ContextState
          contextName = "ContentView.body.getter:ContentView.swift">

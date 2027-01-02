@@ -9,8 +9,8 @@ import Foundation
 
 protocol TrainerInfo: TrainerID32, GameVersionable, Generational, Contextual {
     var OT: String { get }
-    var gender: Int { get }
-    var language: Int { get }
+    var gender: Gender { get }
+    var language: LanguageID { get }
 }
 
 extension TrainerInfo {
@@ -29,8 +29,8 @@ extension TrainerInfo {
         pk.originalTrainerName = self.OT
         pk.TID16 = self.TID16
         pk.SID16 = pk.format < 3 || pk.VC ? 0 : self.SID16
-        pk.originalTrainerGender = self.gender
-        pk.language = self.language
+        pk.originalTrainerGender = self.gender.rawValue
+        pk.language = self.language.rawValue
         pk.version = self.version
 
         guard var pkOrigin = pk as? RegionOrigin else {
@@ -55,7 +55,7 @@ extension TrainerInfo {
             false
         } else if pk.format == 3 {
             true // Gen3 does not check OT Gender nor Pokemon Version
-        } else if self.gender != pk.originalTrainerGender {
+        } else if self.gender.rawValue != pk.originalTrainerGender {
             if pk.format == 2, let cd = pk as? CatchableGen2 {
                 cd.caughtData == 0
             } else {
@@ -72,7 +72,7 @@ extension TrainerInfo {
             false
         } else if self.ID32 != pk.ID32 {
             false
-        } else if self.gender != pk.originalTrainerGender {
+        } else if self.gender.rawValue != pk.originalTrainerGender {
             false
         } else if self.version != pk.version {
             // TODO: restore after PK9

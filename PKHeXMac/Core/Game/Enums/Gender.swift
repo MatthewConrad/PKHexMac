@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Gender a PKM can have
+/// Gender a PKM can have.
 enum Gender: Int, CaseIterable {
     case male = 0,
          female = 1,

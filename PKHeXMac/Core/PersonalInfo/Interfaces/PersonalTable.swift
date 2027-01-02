@@ -29,3 +29,33 @@ protocol PersonalTable {
     func isSpeciesInGame(species: Species) -> Bool
     func isPresentInGame(species: Species, form: Int) -> Bool
 }
+
+struct BasePersonalTable: PersonalTable {
+    typealias T = BasePersonalInfo
+    
+    subscript(index: Int) -> BasePersonalInfo {
+        BasePersonalInfo()
+    }
+    
+    subscript(species: Species, form: Int) -> BasePersonalInfo {
+        BasePersonalInfo()
+    }
+    
+    func getFormEntry(species: Species, form: Int) -> BasePersonalInfo {
+        BasePersonalInfo()
+    }
+    
+    let maxSpecies: Species = .MAX_COUNT
+    
+    func getFormIndex(species: Species, form: Int) -> Int {
+        0
+    }
+    
+    func isSpeciesInGame(species: Species) -> Bool {
+        false
+    }
+    
+    func isPresentInGame(species: Species, form: Int) -> Bool {
+        false
+    }
+}

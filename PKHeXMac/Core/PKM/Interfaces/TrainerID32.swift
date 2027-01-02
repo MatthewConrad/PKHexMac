@@ -26,9 +26,9 @@ protocol TrainerID32Readable: TrainerID16Readable {
 
 /// Stores a 32-bit Trainer ID
 protocol TrainerID32: TrainerID32Readable, TrainerID16 {
-    // 32-bit trainer ID (0-4,294,967,295)
+    /// 32-bit trainer ID (0-4,294,967,295)
     var ID32: Int { get set }
-    // 16-bit secret id (0-65535)
+    /// 16-bit secret id (0-65535)
     var SID16: Int { get set }
 }
 
@@ -49,20 +49,52 @@ extension TrainerID32Readable {
 }
 
 extension TrainerID32 {
-    func getTrainerTID7() -> Int {
-        return ID32 % 1000000
+    var trainerTID7: Int {
+        get {
+            ID32 % 1000000
+        }
+        set {
+            ID32 = ((ID32 / 1000000) * 1000000) + newValue
+        }
     }
 
-    func getTrainerSID7() -> Int {
-        return ID32 / 1000000
+    var trainerSID7: Int {
+        get {
+            ID32 / 1000000
+        }
+        set {
+            ID32 = (newValue * 1000000) + (ID32 % 1000000)
+        }
     }
 
-    mutating func setTrainerTID7(value: Int) {
-        ID32 = ((ID32 / 1000000) * 1000000) + value
+    var displayTID: Int {
+        get {
+            switch trainerIDDisplayFormat {
+                case .sixDigit: return self.trainerTID7
+                default: return TID16
+            }
+        }
+        set {
+            switch trainerIDDisplayFormat {
+                case .sixDigit: self.trainerTID7 = newValue
+                default: TID16 = newValue
+            }
+        }
     }
 
-    mutating func setTrainerSID7(value: Int) {
-        ID32 = (value * 1000000) + (ID32 % 1000000)
+    var displaySID: Int {
+        get {
+            switch trainerIDDisplayFormat {
+                case .sixDigit: return self.trainerSID7
+                default: return SID16
+            }
+        }
+        set {
+            switch trainerIDDisplayFormat {
+                case .sixDigit: self.trainerSID7 = newValue
+                default: SID16 = newValue
+            }
+        }
     }
 
     mutating func setTrainerID16(tid16: Int, sid16: Int) {
@@ -75,34 +107,6 @@ extension TrainerID32 {
 
     func isValidTrainerID7(tid7: Int, sid7: Int) -> Bool {
         sid7 * 1000000 + tid7 <= UInt.max
-    }
-
-    func getDisplayTID() -> Int {
-        switch trainerIDDisplayFormat {
-            case .sixDigit: return self.getTrainerTID7()
-            default: return TID16
-        }
-    }
-
-    func getDisplaySID() -> Int {
-        switch trainerIDDisplayFormat {
-            case .sixDigit: return self.getTrainerSID7()
-            default: return SID16
-        }
-    }
-
-    mutating func setDisplayTID(value: Int) {
-        switch trainerIDDisplayFormat {
-            case .sixDigit: self.setTrainerTID7(value: value)
-            default: TID16 = value
-        }
-    }
-
-    mutating func setDisplaySID(value: Int) {
-        switch trainerIDDisplayFormat {
-            case .sixDigit: self.setTrainerSID7(value: value)
-            default: SID16 = value
-        }
     }
 
     mutating func setDisplayID(tid: Int, sid: Int) {

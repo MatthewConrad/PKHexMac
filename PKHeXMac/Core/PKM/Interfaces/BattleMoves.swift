@@ -30,39 +30,43 @@ extension BattleMoves {
     func getMove(index: Int) -> Move {
         switch index {
         case 0:
-            return self.move1
+            return move1
         case 1:
-            return self.move2
+            return move2
         case 2:
-            return self.move3
+            return move3
         case 3:
-            return self.move4
+            return move4
         default:
             return .None
         }
     }
 
     func getMoves() -> [Move] {
-        [self.move1, self.move2, self.move3, self.move4]
+        [move1, move2, move3, move4]
+    }
+    
+    func getMovePPs() -> [Int] {
+        [move1PP, move2PP, move3PP, move4PP]
     }
     
     // TODO: add setMoves overload with Moveset arg
 
     mutating func setMoves(moves: [Move]) {
         if moves.count > 0 {
-            self.move1 = moves[0]
+            move1 = moves[0]
         }
 
         if moves.count > 1 {
-            self.move2 = moves[1]
+            move2 = moves[1]
         }
 
         if moves.count > 2 {
-            self.move3 = moves[2]
+            move3 = moves[2]
         }
 
         if moves.count > 3 {
-            self.move4 = moves[3]
+            move4 = moves[3]
         }
 
         // TODO: set maximum PP after MoveApplicator

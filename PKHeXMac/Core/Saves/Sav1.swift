@@ -7,21 +7,11 @@
 
 import Foundation
 
-@Observable class Sav1: SaveFile, LanguageDeviantSave {
-    var buffer: Data
-    
+@Observable class Sav1: SaveFile<PK1>, SaveFileDetails, LanguageDeviantSave {
     /// Chunk of memory to store unpacked box, party, etc. data
     let reserved: Data = .init(count: 0x8000)
     
-    var state: SaveFileState
-    var metadata: SaveFileMetadata
-    
     private var offsets: Sav1Offsets
-    
-    let fileExtension: String = ".sav"
-    var shortSummary: String {
-        "\(OT) (\(version)) - \(playTime)"
-    }
     
     var isVirtualConsole: Bool {
         guard let fileName = metadata.fileName else {
@@ -31,7 +21,7 @@ import Foundation
         return state.isExportable && fileName.hasPrefix("sav") && fileName.contains(".dat")
     }
     
-    var japanese: Bool
+    var japanese: Bool = false
     let korean: Bool = false
     var saveRevision: Int {
         japanese ? 0 : 1
@@ -41,18 +31,25 @@ import Foundation
         "\(japanese ? "-J" : "-U") \(isVirtualConsole ? "[VC]" : "[GB]")"
     }
     
+    var stringLength: Int {
+        // TODO: replace with constants from GBPKML
+        japanese ? 6 : 11
+    }
+    
     init(buffer: Data, language: LanguageID = .english, version: GameVersion = .RBY, isExportable: Bool = true) {
-        self.buffer = buffer
-        self.state = SaveFileState(isExportable: isExportable)
-        self.metadata = SaveFileMetadata(save: nil)
-        
-        self.language = language.rawValue
-        
         let japanese = language == .japanese
-        self.japanese = japanese
-        
         let offsets = japanese ? Sav1Offsets.japanese : Sav1Offsets.intl
+        
         self.offsets = offsets
+        self.japanese = japanese
+        self.inventory = PlayerBag1(data: buffer, offsets: offsets)
+        
+        super.init(buffer: buffer, isExportable: isExportable)
+        
+        self.limits = GameValueLimit(maxSpecies: Legal.MaxSpeciesID_1, maxMove: Legal.MaxMoveID_1, maxItemID: Legal.MaxItemID_1, maxAbility: Legal.MaxAbilityID_1, maxBall: .none, maxIV: 15, maxEV: EffortValues.maxGens12, maxMoney: 999999, maxCoins: 9999, maxLengthOT: japanese ? 5 : 7, maxLengthNickname: japanese ? 5 : 10, maxGameVersion: .RBY, minGameVersion: .anyGame)
+        
+        self.language = language
+        self.japanese = japanese
         
         let starter = Species(intValue: Int(buffer[offsets.starter]))
         
@@ -69,12 +66,6 @@ import Foundation
         }
         self.version = adjustedVersion
         
-        self.personalTable = adjustedVersion == .yellow ? PersonalTables.yellow : PersonalTables.redBlue
-        
-        self.inventory = PlayerBag1(data: buffer, offsets: offsets)
-        
-        self.defaultImportFlags = .all
-        
         self.partyBuffer = reserved
         self.boxBuffer = reserved
         
@@ -84,10 +75,10 @@ import Foundation
                     continue
                 }
                 
-                let offset = getBoxRawDataOffset(box: index)
+                let offset = getBoxRawDataOffset(index: index)
                 let src = buffer[offset ..< offset + sizeBoxList]
 
-                let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+                let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: slotPerBoxCount, isParty: false)
                 let boxStartOffset = index * sizeBoxAsSingles
                 
                 boxBuffer.replaceSubrange(boxStartOffset ..< boxStartOffset + unpacked.count, with: unpacked)
@@ -96,7 +87,7 @@ import Foundation
         
         if currentBox < boxCount {
             let src = buffer[offsets.currentBox ..< offsets.currentBox + sizeBoxList]
-            let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: boxSlotCount, isParty: false)
+            let unpacked = PokeList1.unpack(src, stringLength: stringLength, capacity: slotPerBoxCount, isParty: false)
             let currentBoxStartOffset = currentBox * sizeBoxAsSingles
             
             boxBuffer.replaceSubrange(currentBoxStartOffset ..< currentBoxStartOffset + unpacked.count, with: unpacked)
@@ -117,377 +108,148 @@ import Foundation
         self.init(buffer: buffer, language: language, version: version, isExportable: false)
     }
     
-    func cloneInternal() -> Sav1 {
-        // implement me
-        return self
+    override var pkmExtensions: [String] {
+        EntityFileExtension.getExtensionsAtOrBelow(threshold: 2)
     }
     
-    func copyChangesFrom(save: Sav1) {
-        // TOOD
+    var personalTable: PersonalTable1 {
+        version == .yellow ? PersonalTables.yellow : PersonalTables.redBlue
     }
     
-    // MARK: Metadata & Validity
+    // MARK: From TrainerInfo
     
-    var miscSaveInfo: String { "" }
-    var isVersionValid: Bool { true }
-    var areChecksumsValid: Bool {
-        // TODO:
-        return true
+    override var generation: Int {
+        1
     }
     
-    var checksumInfo: String {
-        areChecksumsValid ? "Checksum valid" : "Checksum invalid"
-    }
-    
-    func setChecksums() {}
-    
-    // MARK: Version-specific data
-    
-    let personalTable: PersonalTable1
-    var heldItems: [Int] { [] }
-    var limits: GameValueLimit {
-        GameValueLimit(maxSpecies: Legal.MaxSpeciesID_1, maxMove: Legal.MaxMoveID_1, maxItemID: Legal.MaxItemID_1, maxAbility: Legal.MaxAbilityID_1, maxBall: .none, maxIV: 15, maxEV: EffortValues.maxGens12, maxMoney: 999999, maxCoins: 9999, maxLengthOT: japanese ? 5 : 7, maxLengthNickname: japanese ? 5 : 10, maxGameVersion: .RBY, minGameVersion: .anyGame)
-    }
-    
-    var maxStringLengthTrainer: Int {
-        japanese ? 5 : 7
-    }
-    
-    var maxStringLengthNickname: Int {
-        japanese ? 5 : 10
-    }
-    
-    // MARK: Trainer Info
+    // MARK: Other Player Info
     
     var inventory: PlayerBag1
     
-    // TODO: fix
-    var playTime: PlayTime {
-        get { PlayTime(playedHours: 0, playedMinutes: 0, playedSeconds: 0, playedFrames: 0, hasPlayedMax: false, secondsToStart: 0, secondsToFame: 0)
-        }
-        set {}
-    }
+    // MARK: General PKM/Slot Storage
     
-    var money: Int {
-        get {
-            // TODO: read big endian
-            return 0
-        }
-        set {
-            // TODO: set big endian
-        }
-    }
-    
-    var coin: Int {
-        get {
-            // TODO: read big endian
-            return 0
-        }
-        set {
-            // TODO: set big endian
-        }
-    }
-    
-    var OT: String {
-        get {
-            getString(data: buffer.subdata(in: offsets.OT ..< offsets.OT + maxStringLengthTrainer))
-        }
-        set {
-            // TODO: set string
-        }
-    }
-    
-    let gender: Int = 0
-    var language: Int
-    
-    var version: GameVersion
-    let generation: Int = 1
-    let context: EntityContext = .gen1
-    
-    var ID32: Int {
-        get {
-            TID16
-        }
-        
-        set {
-            TID16 = newValue
-        }
-    }
-    
-    var SID16: Int {
-        get {
-            0
-        }
-        
-        set {}
-    }
-    
-    var TID16: Int {
-        get {
-            // TODO: read big endian
-            return 0
-        }
-        set {
-            // TODO: set big endian
-        }
-    }
-    
-    var trainerIDDisplayFormat: TrainerIDFormat {
-        trainerIDFormat
-    }
-    
-    var starter: Species {
-        get {
-            Species(rawValue: Int(buffer[offsets.starter])) ?? .None
-        }
-        set {
-            buffer[offsets.starter] = UInt8(newValue.rawValue)
-        }
-    }
-    
-    var rivalStarter: Species {
-        get {
-            Species(rawValue: Int(buffer[offsets.starter - 2])) ?? .None
-        }
-        set {
-            buffer[offsets.starter - 2] = UInt8(newValue.rawValue)
-        }
-    }
-    
-    // MARK: Pokedex
-    
-    func getIsSeen(species: Species) -> Bool {
-        getDexFlag(region: offsets.dexSeen, species: species)
-    }
-    
-    func getIsCaught(species: Species) -> Bool {
-        getDexFlag(region: offsets.dexCaught, species: species)
-    }
-    
-    func setIsSeen(species: Species, isSeen: Bool) {
-        setDexFlag(region: offsets.dexSeen, species: species, value: isSeen)
-    }
-    
-    func setIsCaught(species: Species, isCaught: Bool) {
-        setDexFlag(region: offsets.dexCaught, species: species, value: isCaught)
-    }
-    
-    func canSetDex(_ species: Species) -> Bool {
-        if species == .None {
-            return false
-        }
-        
-        if species > limits.maxSpecies {
-            return false
-        }
-        
-        if version == .invalidGame {
-            return false
-        }
-        
-        return true
-    }
-    
-    // MARK: Slot Writing & Storage
-    
-    var stringLength: Int {
-        // TODO: move numbers to GB1PKM?
-        japanese ? 6 : 11
-    }
-    
-    var sizeStored: Int {
+    override var sizeStored: Int {
         japanese ? PokeCrypto.SIZE_1JLIST : PokeCrypto.SIZE_1ULIST
     }
     
-    var sizeParty: Int {
+    override var sizeParty: Int {
         sizeStored
-    }
-    
-    var sizeBoxAsSingles: Int {
-        boxSlotCount * sizeStored
-    }
-    
-    var sizeBoxList: Int {
-        (((stringLength * 2) + PokeCrypto.SIZE_1STORED + 1) * boxSlotCount) + 2
     }
     
     var sizePartyList: Int {
         (((stringLength * 2) + PokeCrypto.SIZE_1PARTY + 1) * maxPartyCount) + 2
     }
     
-    var blankPKM: PKMProtocol {
-        PK1()
+    var sizeBoxAsSingles: Int {
+        slotPerBoxCount * sizeStored
     }
     
-    var defaultImportFlags: EntityImportFlags
-    
-    var updateSettings: EntityImportSettings {
-        .fromFlags(defaultImportFlags)
+    var sizeBoxList: Int {
+        (((stringLength * 2) + PokeCrypto.SIZE_1STORED + 1) * slotPerBoxCount) + 2
     }
     
-    func getPKM(data: Data) -> PKMProtocol {
+    override var blankPKM: PK1 {
+        get { PK1() }
+        set {}
+    }
+    
+    override var pkmType: PK1.Type {
+        PK1.self
+    }
+    
+    override func getPKM(from data: Data) -> PK1 {
         if data.count == sizeStored {
             return PokeList1.readFromlist(data, stringLength: stringLength)
         }
+        
         return PK1(data: data)
     }
     
-    func decryptPKM(data: Data) {}
+    override func decryptPKM(buffer: inout Data) {}
+
+    // MARK: Party
     
-    func isPKMPresent(data: Data) -> Bool {
-        // TODO:
-        // EntityDetection.isPresentGB(data)
-        return true
-    }
-    
-    func getStoredSlot(from: Data) -> PKMProtocol {
-        // TODO:
-        return blankPKM
-    }
-    
-    func getBoxSlot(offset: Int) -> PKMProtocol {
-        // TODO:
-        return blankPKM
-    }
-    
-    func conditionForSlot(pk: inout PKMProtocol, isParty: Bool) -> EntityWriteChanges {
-        // TODO:
-        return .none
-    }
-    
-    func setPKM(pk: inout PKMProtocol, isParty: Bool) {}
-    
-    func setDex(pk: PKMProtocol) {
-        let species = pk.species
-        if !canSetDex(species) {
-            return
+    override var partyCount: Int {
+        get {
+            Int(buffer[offsets.party])
         }
-        
-        setIsSeen(species: species, isSeen: true)
-        setIsCaught(species: species, isCaught: true)
+        set {
+            buffer[offsets.party] = UInt8(newValue)
+        }
     }
     
-    func setRecord(pk: PKMProtocol) {}
-    
-    // MARK: Party Data
-    
-    var partyBuffer: Data
-    var partyOffset: Int {
-        getPartyOffset(slot: 0)
+    override var hasParty: Bool {
+        true
     }
     
-    let hasParty: Bool = true
-    
-    var partyCount: Int {
-        get { Int(buffer[offsets.party]) }
-        set { buffer[offsets.party] = UInt8(newValue) }
-    }
-    
-    let maxPartyCount: Int = 6
-    
-    func getPartyOffset(slot: Int) -> Int {
+    override func getPartyOffset(slot: Int) -> Int {
         (boxCount * sizeBoxAsSingles) + (slot * sizeStored)
     }
     
-    // MARK: Box Data
+    // MARK: Boxes
     
-    var boxBuffer: Data
-    var boxOffset: Int { 0 }
-    let hasBox: Bool = true
-    
-    var boxCount: Int {
+    override var boxCount: Int {
         japanese ? 8 : 12
     }
     
-    var boxSlotCount: Int {
+    override var slotPerBoxCount: Int {
         japanese ? 30 : 20
-    }
-    
-    var boxesUnlocked: Int {
-        get { 0 }
-        set {}
-    }
-    
-    var boxFlags: [Int] {
-        get { [] }
-        set {}
     }
     
     var currentBox: Int {
         get {
             Int(buffer[offsets.currentBoxIndex] & 0x7f)
         }
+        
         set {
             buffer[offsets.currentBoxIndex] = (buffer[offsets.currentBoxIndex] & 0x80) | UInt8(newValue & 0x7f)
         }
     }
     
-    var boxData: [PKMProtocol] {
-        // TODO:
-        get { [] }
-        set {}
-    }
-    
-    func getBoxOffset(box: Int) -> Int {
-        // TODO:
-        return 0
-    }
-    
-    func getBoxData(box: Int) -> [PKMProtocol] {
-        // TODO:
-        return [blankPKM]
-    }
-    
-    func getBoxData(box: Int, slot: Int) -> [PKMProtocol] {
-        // TODO:
-        return [blankPKM]
-    }
-    
     var areBoxesInitialized: Bool {
         get {
-            buffer[offsets.currentBoxIndex] & 0x80 != 0
+            (buffer[offsets.currentBoxIndex] & 0x80) != 0
         }
         set {
-            buffer[offsets.currentBoxIndex] = (buffer[offsets.currentBoxIndex] & 0x7f) | (newValue ? 0x80 : 0x0)
+            buffer[offsets.currentBoxIndex] = UInt8(currentBox) | UInt8(newValue ? 0x80 : 0)
         }
     }
     
-    private func getBoxRawDataOffset(box: Int) -> Int {
-        if boxOffset < boxCount / 2 {
-            return 0x4000 + (boxOffset * sizeBoxList)
+    func getBoxRawDataOffset(index: Int) -> Int {
+        if index < (boxCount / 2) {
+            return 0x4000 + (index * sizeBoxList)
         }
         
-        return 0x6000 + ((boxOffset - (boxCount / 2)) * sizeBoxList)
+        return 0x6000 + ((index - (boxCount / 2)) * sizeBoxList)
     }
+    
+    override func getBoxOffset(box: Int) -> Int {
+        box * sizeBoxAsSingles
+    }
+    
+    // MARK: Box Flags & Protections
+    
+    // MARK: Box Binaries
+    
+    // MARK: Pokedex
+    
+    // MARK: Records
+    
+    // MARK: Writing
+    
+    // MARK: Metadata
+    
+    override var fileExtension: String {
+        ".sav"
+    }
+
+    override var shortSummary: String {
+        "\(OT) (\(version)) - \(playTime)"
+    }
+    
+    // MARK: Savedata Container Handling
     
     // MARK: Flags
     
-    func getDexFlag(region: Int, species: Species) -> Bool {
-        let bit = species.rawValue - 1
-        let offset = bit >> 3
-        return getFlag(offset: region + offset, bitIndex: bit & 7)
-    }
-    
-    func setDexFlag(region: Int, species: Species, value: Bool) {
-        let bit = species.rawValue - 1
-        let offset = bit >> 3
-        setFlag(offset: region + offset, bitIndex: bit & 7, value: value)
-    }
-    
-    // MARK: String Conversion
-
-    func getString(data: Data) -> String {
-        StringConverter1.getString(data, isJapanese: japanese)
-    }
-    
-    func loadString(data: Data, text: inout [Character]) -> Int {
-        let (chars, count) = StringConverter1.loadString(data, isJapanese: japanese)
-        
-        text = chars
-        return count
-    }
-    
-    func setString(data: Data, text: [Character], length: Int, option: StringConverterOption) {
-        // implement me
-    }
+    // MARK: From StringConvertable
 }

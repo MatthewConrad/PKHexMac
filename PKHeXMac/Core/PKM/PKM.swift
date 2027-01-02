@@ -7,13 +7,17 @@
 
 import Foundation
 
-protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, Nicknamable, GameValueLimitable, FatefulEncounterable, NatureSettable {
+protocol PKMProtocol: SpeciesFormSettable, BattleStats, BattleMoves, Ganbaru, TrainerID32, Meetable, Hatchable, Shinyable, Nicknamable, GameValueLimitable, FatefulEncounterable, NatureSettable, Identifiable {
     // TODO: figure out proper way to handle readonly Extensions, Extension
+    
+    associatedtype Info: PersonalInfo
+
+    var id: String { get }
 
     var sizeParty: Int { get }
     var sizeStored: Int { get }
 
-    var personalInfo: PersonalInfo { get }
+    var personalInfo: Info { get }
 
     var buffer: Data { get set }
     var extraBytes: [UInt16] { get }
@@ -250,4 +254,194 @@ extension PKMProtocol {
     mutating func healPP() {
         // TODO: write me!
     }
+
+    var arePartyStatsPresent: Bool {
+        statHPMax != 0
+    }
+
+    func resetPartyStats() {
+        // TODO:
+    }
+}
+
+struct BasePKM: PKMProtocol {
+    var abilityNumber: Int = 0
+    
+    let id: String = ""
+    
+    let sizeParty: Int = 0
+    
+    let sizeStored: Int = 0
+    
+    let personalInfo: BasePersonalInfo = .init()
+    
+    var buffer: Data = .init(count: 0)
+    
+    init() {}
+    init(data: Data) {}
+    init(size: Int) {}
+    
+    func encrypt() -> [UInt8] {
+        []
+    }
+    
+    let isChecksumValid: Bool = false
+    
+    func updateChecksum() {}
+    
+    var valid: Bool = false
+    
+    let nicknameTrash: [UInt8] = []
+    
+    let originalTrainerTrash: [UInt8] = []
+    
+    let context: EntityContext = .none
+    
+    var version: GameVersion = .unknown
+    
+    let trainerIDDisplayFormat: TrainerIDFormat = .none
+    
+    var gender: Int = 0
+    
+    var ability: Ability = .None
+    
+    var exp: Int = 0
+    
+    var originalTrainerName: String = ""
+    
+    var originalTrainerGender: Int = 0
+    
+    var ball: Ball = .none
+    
+    var metLevel: Int = 0
+    
+    var encryptionConstant: UInt = 0
+    
+    var PID: Int = 0
+    
+    var language: Int = 0
+    
+    let TSV: UInt = 0
+    
+    let PSV: UInt = 0
+    
+    func writeEncryptedDataParty(to: inout Data) {}
+    func writeEncryptedDataPartyRaw(to: inout Data) {}
+    func writeEncryptedDataBox(to: inout Data) {}
+    func writeEncryptedDataBoxRaw(to: inout Data) {}
+    func writeEncryptedDataStored(to: inout Data) {}
+    func writeEncryptedDataStoredRaw(to: inout Data) {}
+    
+    var species: Species = .None
+    
+    var form: Int = 0
+    
+    var statLevel: Int = 0
+    
+    var statHPMax: Int = 0
+     
+    var statHPCurrent: Int = 0
+    
+    var statATK: Int = 0
+    
+    var statDEF: Int = 0
+    
+    var statSPE: Int = 0
+    
+    var statSPA: Int = 0
+    
+    var statSPD: Int = 0
+    
+    var stats: [Int] = []
+    
+    var move1: Move = .None
+    
+    var move2: Move = .None
+    
+    var move3: Move = .None
+    
+    var move4: Move = .None
+    
+    var move1PP: Int = 0
+    
+    var move2PP: Int = 0
+    
+    var move3PP: Int = 0
+    
+    var move4PP: Int = 0
+    
+    var move1PPUps: Int = 0
+    
+    var move2PPUps: Int = 0
+    
+    var move3PPUps: Int = 0
+    
+    var move4PPUps: Int = 0
+    
+    var gvHP: UInt8 = 0
+    
+    var gvATK: UInt8 = 0
+    
+    var gvDEF: UInt8 = 0
+    
+    var gvSPE: UInt8 = 0
+    
+    var gvSPA: UInt8 = 0
+    
+    var gvSPD: UInt8 = 0
+    
+    var ID32: Int = 0
+    
+    var SID16: Int = 0
+    
+    var metLocation: UInt16 = 0
+    
+    var isEgg: Bool = false
+    
+    var eggLocation: UInt16 = 0
+    
+    var eggMetDate: Date = .init()
+    
+    let nickname: String = ""
+    
+    let isNicknamed: Bool = false
+    
+    let limits: GameValueLimit = .init(maxSpecies: .None, maxMove: .None, maxItemID: 0, maxAbility: .None, maxBall: .none, maxIV: 0, maxEV: 0, maxMoney: 0, maxCoins: 0, maxLengthOT: 0, maxLengthNickname: 0, maxGameVersion: .anyGame, minGameVersion: .anyGame)
+    
+    var fatefulEncounter: Bool = false
+    
+    var nature: Nature = .naive
+    
+    var evHP: Int = 0
+    
+    var evATK: Int = 0
+    
+    var evDEF: Int = 0
+    
+    var evSPE: Int = 0
+    
+    var evSPA: Int = 0
+    
+    var evSPD: Int = 0
+    
+    let maxEV: Int = 0
+    
+    var ivHP: Int = 0
+    
+    var ivATK: Int = 0
+    
+    var ivDEF: Int = 0
+    
+    var ivSPE: Int = 0
+    
+    var ivSPA: Int = 0
+    
+    var ivSPD: Int = 0
+    
+    let maxIV: Int = 0
+    
+    var TID16: Int = 0
+    
+    let generation: Int = 0
+    let format: Int = 0
 }
